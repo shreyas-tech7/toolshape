@@ -1,6 +1,19 @@
 # Decisions
 
 One line for each choice: what I picked, what I weighed, and why.
+New entries use the numbered format, newest on top, right after the --- line.
+
+---
+
+## D-001: December 2026 cleanup
+- Date: 2026-12-02
+- Status: Accepted
+- Decision: December 2026 cleanup: standard files, CI checks, fixes listed in PR.
+- Why: Every repo gets the same agent rules (AGENTS.md), a runbook, a scope file for agent and model work, line-ending rules and a secret scan in CI. Agents and the owner find the same things in the same place.
+- Options we skipped: Leave the repo as it was (no shared rules, no secret scan in CI). Rewrite the README by hand (it would break the generated tables and the README tests).
+- Undo cost: low. Revert the merge commit.
+
+## Earlier choices (2026-11-20 build)
 
 - 2026-11-20 Name: package and command are `toolcut`. Checked `toolshape`: PyPI 404 but npm 200 (an unrelated package that converts tool definitions between providers), so it is not free by the brief's rule. `toolcut`: PyPI 404, npm 404, and a web search found no well-known GitHub project. The repo stays `shreyas-tech7/toolshape`. Renaming it is optional and listed in docs/HUMAN_STEPS.md.
 - 2026-11-20 Branch: origin had no `main` and no commits, so `claude/build-toolshape` starts from a fresh first commit. I did not create `main`.
