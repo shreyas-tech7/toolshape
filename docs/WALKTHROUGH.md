@@ -70,6 +70,7 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `tests/test_metrics.py`, `tests/test_report.py`, `tests/test_readme_sync.py` and `tests/test_cli.py` check the numbers and the pages.
 - `tests/test_shape_guide.py` runs the shape guide's example.
 - `tests/test_repo_quality.py` checks the files, the writing rules, the study kit and the hand-off.
+- `tests/test_standard_files.py` checks the standard files from the December 2026 cleanup and runs the sandbox eval cases.
 
 ## 9. Scripts and pages
 
@@ -82,7 +83,8 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 ## 10. Project files
 
 - `init.sh` installs, lints and tests. `pyproject.toml` declares the package. `.github/workflows/ci.yml` runs the same steps on GitHub. The issue templates live under `.github/ISSUE_TEMPLATE/`.
-- `.env.example` names the key variables. `.gitignore` keeps keys and build output out. `.pre-commit-config.yaml` runs gitleaks.
+- `.env.example` names the key variables. `.gitignore` keeps keys and build output out. `.pre-commit-config.yaml` runs gitleaks. `.gitattributes` keeps line endings as LF and marks images as binary.
+- `AGENTS.md` holds the shared agent rules and the project commands. `RUNBOOK.md` says how to run, roll back and fix common errors. `SCOPE.md` says what the agent may and must never do. `evals/cases.jsonl` lists run_code scripts with the verdict the sandbox must give.
 - `LICENSE` is MIT. `CHANGELOG.md`, `CONTRIBUTING.md`, `docs/GITHUB_ABOUT.md` and `docs/topics.txt` are for the GitHub page.
 - `CLAUDE.md`, `PROJECT_CONTEXT.md`, `PROGRESS.md`, `feature_list.json`, `HANDOVER.md`, `DECISIONS.md` and `BLOCKERS.md` let a new session pick up the work.
 - `docs/PLAN.md` and `docs/ENVIRONMENT.md` record the plan and the machine. `docs/build/BUILD_PROMPT.md` is the prompt the build followed.

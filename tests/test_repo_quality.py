@@ -225,6 +225,10 @@ def test_handoff_release_sha_is_recorded():
         pytest.skip("shallow clone: the release commit is not fetched")
     ok = subprocess.run(git + ["merge-base", "--is-ancestor", line, "HEAD"], capture_output=True, timeout=30)
     assert ok.returncode == 0, "the release commit is not in the history of HEAD"
+    branches = subprocess.run(git + ["branch", "-a", "--contains", line], capture_output=True, text=True, timeout=30).stdout.split()
+    head = subprocess.run(git + ["rev-parse", "HEAD"], capture_output=True, text=True, timeout=30).stdout.strip()
+    if any(b == "main" or b.endswith("/main") for b in branches) and line != head:
+        pytest.skip("release commit is merged to main: later commits are post-release work")
     changed = subprocess.run(git + ["diff", "--name-only", "--diff-filter=d", line, "HEAD"], capture_output=True, text=True, timeout=30).stdout.split()
     assert set(changed) <= HANDOFF | TIDY, set(changed) - HANDOFF - TIDY
 

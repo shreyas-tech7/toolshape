@@ -2,7 +2,7 @@
 
 **What:** toolcut (repo `toolshape`). A benchmark that holds one fake API fixed (TaskDesk, 25 operations) and changes only the shape of its MCP tools: A one tool per endpoint, B task-sized tools, C `search_api` plus `run_code`. It measures success, tool calls, definition tokens, round-trip tokens and latency.
 
-**Status:** see PROGRESS.md and feature_list.json.
+**Status:** Maintain. Finished portfolio piece. v0.1.0-rc1 is merged to `main`, the repo is public and CI is green. See PROGRESS.md and feature_list.json.
 
 **Stack:** Python 3.11+, `mcp==2.3.0` (official SDK, low-level server), standard library for everything else, pytest, ruff.
 
@@ -42,3 +42,9 @@ superpowers test-driven-development, systematic-debugging, verification-before-c
 ## Do not read
 
 `.venv/`, `logs/`, `fixtures/` (large JSON), `docs/build/BUILD_PROMPT.md` unless you need the brief.
+
+## Next work
+
+- Run record mode once against a free model with a key the owner adds (docs/HUMAN_STEPS.md).
+- Tag v0.1.0-rc1 if wanted (owner step).
+- Review the `mcp` pin for a newer minor release, with tests green.

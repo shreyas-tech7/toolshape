@@ -11,3 +11,9 @@ dist/
 /out/
 .env
 runs/scratch/
+.env.*
+!.env.example
+node_modules/
+settings.local.json
+*.pem
+*.key

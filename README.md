@@ -146,6 +146,16 @@ export GROQ_API_KEY=...      # never commit it
 
 To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE.md).
 
+## Status, tests and upkeep
+
+- **Status:** finished portfolio piece, in maintenance. CI runs on every push and pull request.
+- **Test:** `./init.sh` installs, runs ruff and every test offline. `.venv/bin/toolcut readme --check` confirms the README tables match the results files.
+- **Deploy:** nothing to host. It is a command-line benchmark you install from the repo.
+- **Env vars:** only record mode reads a key, from the variable you name with `--key-env` (for example `GROQ_API_KEY`). Names are in [.env.example](.env.example).
+- **Folders:** `src/toolcut/` (package), `tests/`, `runs/`, `results/`, `scripts/`, `docs/`, `evals/`.
+- **Known issues:** see [Limits](#limits) below and [BLOCKERS.md](BLOCKERS.md).
+- **For agents and maintainers:** [AGENTS.md](AGENTS.md), [RUNBOOK.md](RUNBOOK.md), [SCOPE.md](SCOPE.md).
+
 ## Limits
 
 - **No real model yet:** this machine had no provider key and could not reach any model host, so every token number comes from the scripted run. Those numbers are a floor. They leave out wrong turns, retries and the model's own reasoning. See [BLOCKERS.md](BLOCKERS.md).
