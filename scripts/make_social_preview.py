@@ -117,11 +117,22 @@ def render() -> bytes:
     return img.png()
 
 
+def pixels(png: bytes) -> bytes:
+    """The decoded image rows. Compressed bytes differ between zlib builds, so --check compares these."""
+    i, idat = 8, b""
+    while i < len(png):
+        n = struct.unpack(">I", png[i : i + 4])[0]
+        if png[i + 4 : i + 8] == b"IDAT":
+            idat += png[i + 8 : i + 8 + n]
+        i += 12 + n
+    return zlib.decompress(idat)
+
+
 def main(argv: list[str]) -> int:
     out = ROOT / "docs" / "social-preview.png"
     png = render()
     if "--check" in argv:
-        ok = out.exists() and out.read_bytes() == png
+        ok = out.exists() and pixels(out.read_bytes()) == pixels(png)
         print(
             "docs/social-preview.png matches the results files"
             if ok

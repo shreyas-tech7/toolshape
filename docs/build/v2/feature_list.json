@@ -1,0 +1,281 @@
+[
+  {
+    "id": "R00",
+    "phase": "A",
+    "area": "setup",
+    "description": "First-run files exist: BASELINE.md, SCOPE.md, feature_list.json, PROGRESS.md, BLOCKERS.md, DECISIONS.md, PLAN.md. Baseline failures fixed. docs/ENVIRONMENT.md has the host probes and docs/TOOLING.md lists the tools.",
+    "steps": [
+      "./init.sh",
+      "test -f docs/build/v2/PLAN.md"
+    ],
+    "passes": false
+  },
+  {
+    "id": "R01",
+    "phase": "A",
+    "area": "record",
+    "description": "Run metadata: seed, temperature, model tag and digest, context length and token source go into each run's state and into the request payload when set. Existing fixtures still replay.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_record_meta.py",
+      ".venv/bin/toolcut replay --out out/ci-replay"
+    ],
+    "passes": false
+  },
+  {
+    "id": "R02",
+    "phase": "A",
+    "area": "record",
+    "description": "A run's fixtures pack into one gzipped bundle. Replay reads a bundle or a folder. Committed bundles stay under 20 MB.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_record_cache.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "R03",
+    "phase": "A",
+    "area": "record",
+    "description": "`toolcut record` takes --seed, --temperature, --ollama and --shard. `scripts/record_matrix.py` turns record/request.json into a job matrix. Tests cover both.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_record_matrix.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "R04",
+    "phase": "A",
+    "area": "record",
+    "description": ".github/workflows/record.yml runs Ollama from a pinned container, matrix by model, seed and shape, with a collect job that merges, packs, writes status.json and commits `record: <run_id>`. actionlint and zizmor are clean.",
+    "steps": [
+      "actionlint .github/workflows/record.yml",
+      "zizmor --min-severity medium .github/workflows"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P01",
+    "phase": "A",
+    "area": "mcp",
+    "description": "Each shape is served by an MCP server built with the official MCP Python SDK. The harness connects as an MCP client. A test lists tools over MCP and checks the bytes match the README.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_mcp_servers.py tests/test_readme_sync.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P02",
+    "phase": "A",
+    "area": "record",
+    "description": "Real runs are committed. The README has a table per shape and model with success and interval, mean tool calls, provider input and output tokens and wall time.",
+    "steps": [
+      ".venv/bin/toolcut readme --check",
+      ".venv/bin/python -m pytest -q tests/test_record_results.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S01",
+    "phase": "A",
+    "area": "real-numbers",
+    "description": "The record workflow ran on two model families. Results and the replay cache are committed. The README headline uses real-model numbers with intervals. Scripted numbers sit in their own table.",
+    "steps": [
+      ".venv/bin/toolcut readme --check",
+      ".venv/bin/python -m pytest -q tests/test_record_cache.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S02",
+    "phase": "B",
+    "area": "outside-check",
+    "description": "README has an Outside check section comparing at least one number with a reference this repo did not make, with the gap and a reason.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_outside_check.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P03",
+    "phase": "B",
+    "area": "stats",
+    "description": "Paired comparisons A vs B, A vs C, B vs C with paired bootstrap intervals, from real episodes.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_paired_real.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P04",
+    "phase": "B",
+    "area": "taxonomy",
+    "description": "Every failed real episode is tagged (wrong tool, bad arguments, gave up, loop, bad code, invented field). A table and three example transcripts.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_taxonomy.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P05",
+    "phase": "B",
+    "area": "second-api",
+    "description": "A second API from a real public OpenAPI spec, served by a local mock with the spec's examples. At least 20 tasks with gold end states written by code. Shapes A and C generated from the spec. Real runs on it.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_second_api.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P06",
+    "phase": "B",
+    "area": "fourth-shape",
+    "description": "A fourth shape suggested by the failure taxonomy, measured the same way.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_shape_d.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S03",
+    "phase": "C",
+    "area": "before-after",
+    "description": "docs/build/v2/BASELINE.md and a README table compare v0.1 and v0.2: tests, coverage, mutation score, type check state and headline numbers.",
+    "steps": [
+      ".venv/bin/toolcut readme --check"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S04",
+    "phase": "C",
+    "area": "package",
+    "description": "Version 0.2.0. python -m build and twine check pass. CI installs the wheel in a fresh venv and runs a CLI smoke test. release.yml publishes to PyPI only when PUBLISH_PYPI is true.",
+    "steps": [
+      "python -m build",
+      "twine check dist/*",
+      "actionlint .github/workflows/release.yml"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S05",
+    "phase": "C",
+    "area": "engineering",
+    "description": "Coverage 85% or more on src/ with a CI floor. Hypothesis property tests. A mutmut score on the shape generator and sandbox policy. mypy --strict src/ passes. CodeQL, Scorecard and Dependabot. Actions pinned by SHA. zizmor clean at medium.",
+    "steps": [
+      ".venv/bin/python -m pytest --cov=src/toolcut --cov-fail-under=85",
+      ".venv/bin/mypy --strict src/",
+      "zizmor --min-severity medium .github/workflows"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S06",
+    "phase": "C",
+    "area": "docs-site",
+    "description": "A GitHub Pages site built by a workflow with mkdocs-material: home, quickstart, results, design, reference. docs/DESIGN.md is a design doc. RUNBOOK.md covers running, the record lane and recovery.",
+    "steps": [
+      "mkdocs build --strict"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S07",
+    "phase": "C",
+    "area": "writeup",
+    "description": "docs/writeup.md, 800 to 1,500 words, plain first-person-plural voice, every number linked to a results file.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_writeup.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S08",
+    "phase": "C",
+    "area": "demo",
+    "description": "A terminal recording of a real replay run near the top of the README, made by a script in scripts/.",
+    "steps": [
+      "test -f docs/demo.svg"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S09",
+    "phase": "C",
+    "area": "clean-repo",
+    "description": "Root holds only the allowed files. v1 build files move to docs/build/v1/ with links fixed. README is at most about 250 lines. Issue templates exist. 3 to 5 issues opened or written to docs/ISSUES.md.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_repo_quality.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S10",
+    "phase": "C",
+    "area": "stack-link",
+    "description": "README ends with 'Part of the agent reliability stack' with the five flagships and the owner's profile link.",
+    "steps": [
+      "grep -n 'agent reliability stack' README.md"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P07",
+    "phase": "C",
+    "area": "audit",
+    "description": "`toolcut audit <openapi.json>` prints tool-list size per shape, likely failure risks and a suggested shape. Tested on both APIs.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_audit.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P08",
+    "phase": "C",
+    "area": "rules",
+    "description": "Tool design rules page on the docs site, each rule backed by a number from this repo.",
+    "steps": [
+      "test -f docs/rules.md"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P09",
+    "phase": "C",
+    "area": "viewer",
+    "description": "Interactive side-by-side transcript viewer on the Pages site from committed real transcripts.",
+    "steps": [
+      "test -f docs/viewer/index.html"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S11",
+    "phase": "D",
+    "area": "study-kit",
+    "description": "docs/WALKTHROUGH.md and docs/INTERVIEW_QA.md updated for v2, with at least 5 new answers tied to a file and a number.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_repo_quality.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "P10",
+    "phase": "D",
+    "area": "outside-check",
+    "description": "Outside check section: shape C savings against public claims by link and number, plus a stock MCP client lists the generated tools without errors.",
+    "steps": [
+      ".venv/bin/python -m pytest -q tests/test_outside_check.py"
+    ],
+    "passes": false
+  },
+  {
+    "id": "S12",
+    "phase": "D",
+    "area": "release",
+    "description": "Release check and hand-off done. A pull request into main is open, or its text is in docs/HUMAN_STEPS.md.",
+    "steps": [
+      "gh api repos/shreyas-tech7/toolshape/pulls --jq '.[].head.ref'"
+    ],
+    "passes": false
+  }
+]

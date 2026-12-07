@@ -87,6 +87,6 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `AGENTS.md` holds the shared agent rules and the project commands. `RUNBOOK.md` says how to run, roll back and fix common errors. `SCOPE.md` says what the agent may and must never do. `evals/cases.jsonl` lists run_code scripts with the verdict the sandbox must give.
 - `LICENSE` is MIT. `CHANGELOG.md`, `CONTRIBUTING.md`, `docs/GITHUB_ABOUT.md` and `docs/topics.txt` are for the GitHub page.
 - `CLAUDE.md`, `PROJECT_CONTEXT.md`, `PROGRESS.md`, `feature_list.json`, `HANDOVER.md`, `DECISIONS.md` and `BLOCKERS.md` let a new session pick up the work.
-- `docs/PLAN.md` and `docs/ENVIRONMENT.md` record the plan and the machine. `docs/build/BUILD_PROMPT.md` is the prompt the build followed.
+- `docs/PLAN.md` and `docs/ENVIRONMENT.md` record the plan and the machine. `docs/build/BUILD_PROMPT.md` is the prompt the build followed. `docs/build/v2/UPGRADE_PROMPT.md` is the brief for the v0.2.0 upgrade. `docs/build/v2/SCOPE.md`, `PLAN.md`, `BASELINE.md`, `DECISIONS.md`, `BLOCKERS.md`, `PROGRESS.md` and `feature_list.json` in that folder are its working files. `docs/TOOLING.md` lists the tools the upgrade uses.
 - `docs/ADDING_A_SHAPE.md` is the shape guide. `docs/SECURITY_CHECKS.md` covers the scanner and the sandbox.
 - `docs/INTERVIEW_QA.md` and this WALKTHROUGH.md are the study kit. `docs/RELEASE_CHECK.md` and `docs/HUMAN_STEPS.md` are the hand-off.

@@ -17,3 +17,5 @@ node_modules/
 settings.local.json
 *.pem
 *.key
+.coverage
+htmlcov/
