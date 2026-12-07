@@ -56,10 +56,12 @@ def ollama_digest(base_url: str, model: str, timeout: float = 10.0) -> str:
     root = base_url.rstrip("/").removesuffix("/v1")
     try:
         with urllib.request.urlopen(root + "/api/tags", timeout=timeout) as resp:  # noqa: S310 - scheme checked above
-            models = json.loads(resp.read()).get("models", [])
+            body = json.loads(resp.read())
     except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError):
         return ""
-    return next((m.get("digest", "") for m in models if m.get("name") == model), "")
+    models = [m for m in body.get("models", []) if isinstance(m, dict)] if isinstance(body, dict) else []
+    wanted = {model, model + ":latest"} if ":" not in model else {model}  # an untagged pull is listed as :latest
+    return next((m.get("digest", "") for m in models if m.get("name") in wanted), "")
 
 
 class HttpChat:
@@ -168,7 +170,7 @@ class ReplayChat:
 
 
 def run_agent(task: Task, session: Session, chat, model: str, max_turns: int = 20, temperature: float = 0.0,
-              seed: int | None = None) -> dict:
+              seed: int | None = None, max_tokens: int | None = None) -> dict:
     """Drive the session with a model until it stops calling tools. Returns token and turn counts."""
     tools = openai_tools(session.list_tools())
     tools_tokens = est_tokens(json.dumps(tools, separators=(",", ":")))
@@ -179,6 +181,8 @@ def run_agent(task: Task, session: Session, chat, model: str, max_turns: int = 2
         payload = {"model": model, "messages": messages, "tools": tools, "temperature": temperature}
         if seed is not None:  # added only when set, so the request hash of older fixtures does not change
             payload["seed"] = seed
+        if max_tokens is not None:
+            payload["max_tokens"] = max_tokens
         t0 = time.perf_counter()
         resp = chat.complete(payload)
         stats["model_seconds"] += time.perf_counter() - t0

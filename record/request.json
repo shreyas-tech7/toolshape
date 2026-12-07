@@ -5,6 +5,7 @@
   "tasks": 6,
   "shapes": ["A", "B", "C"],
   "max_turns": 30,
+  "max_tokens": 1024,
   "num_ctx": 32768,
   "temperature": 0
 }

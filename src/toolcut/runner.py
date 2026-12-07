@@ -40,6 +40,7 @@ class RunConfig:
     seed: int | None = None
     temperature: float = 0.0
     num_ctx: int | None = None
+    max_tokens: int | None = None
     model_digest: str = ""
     lane: str = ""
 
@@ -70,7 +71,7 @@ class RunState:
         meta = {"model": cfg.model, "mode": cfg.mode, "provider": cfg.provider_label, "transport": cfg.transport,
                 "max_turns": cfg.max_turns, "created": time.strftime("%Y-%m-%d", time.gmtime())}
         if cfg.mode == "record":
-            meta.update(seed=cfg.seed, temperature=cfg.temperature, num_ctx=cfg.num_ctx, model_digest=cfg.model_digest, lane=cfg.lane)
+            meta.update(seed=cfg.seed, temperature=cfg.temperature, num_ctx=cfg.num_ctx, max_tokens=cfg.max_tokens, model_digest=cfg.model_digest, lane=cfg.lane)
         st = cls(path, meta, {k: {"status": PENDING, "attempts": 0} for k in keys})
         st.scope = set(keys)
         return st
@@ -125,7 +126,7 @@ def run(cfg: RunConfig, chat_factory=None, limit: int | None = None, log=print) 
                     sessions[shape] = open_session(shape, server.url, cfg.transport)
 
                 def agent(task, session, chat=chat):
-                    stats = run_agent(task, session, chat, cfg.model, max_turns=cfg.max_turns, temperature=cfg.temperature, seed=cfg.seed)
+                    stats = run_agent(task, session, chat, cfg.model, max_turns=cfg.max_turns, temperature=cfg.temperature, seed=cfg.seed, max_tokens=cfg.max_tokens)
                     if isinstance(chat, ReplayChat):
                         chat.check_used()
                     return stats

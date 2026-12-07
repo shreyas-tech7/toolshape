@@ -126,8 +126,8 @@ def cmd_record(a) -> int:
     digest = ollama_digest(a.base_url, a.model) if local and a.lane == "ollama" else ""
     cfg = RunConfig(Path(a.run_dir), model=a.model, provider_label="ollama on the runner" if a.lane == "ollama" else a.base_url,
                     shapes=tuple(a.shapes), reps=a.reps, transport=a.transport, max_turns=a.max_turns, seed=a.seed,
-                    temperature=a.temperature, num_ctx=a.num_ctx, model_digest=digest, lane=a.lane, **extra)
-    state = run(cfg, lambda: HttpChat(a.base_url, a.model, key_env=a.key_env, wait=a.wait), limit=a.limit)
+                    temperature=a.temperature, num_ctx=a.num_ctx, max_tokens=a.max_tokens, model_digest=digest, lane=a.lane, **extra)
+    state = run(cfg, lambda: HttpChat(a.base_url, a.model, key_env=a.key_env, wait=a.wait, timeout=a.request_timeout), limit=a.limit)
     print(f"{a.run_dir}: {state.counts()}")
     return 1 if state.counts()["failed"] else 0
 
@@ -150,7 +150,8 @@ def cmd_replay(a) -> int:
     cfg = RunConfig(dst, model=meta["meta"]["model"], mode="replay", task_ids=tuple(sorted({k.split("|")[0] for k in keys})),
                     shapes=tuple(sorted({k.split("|")[1] for k in keys})), reps=1 + max(int(k.split("|")[2]) for k in keys),
                     transport=meta["meta"]["transport"], max_turns=meta["meta"]["max_turns"], provider_label="replay of " + str(src),
-                    seed=meta["meta"].get("seed"), temperature=meta["meta"].get("temperature", 0.0))
+                    seed=meta["meta"].get("seed"), temperature=meta["meta"].get("temperature", 0.0),
+                    max_tokens=meta["meta"].get("max_tokens"))
     state = run(cfg, log=(lambda *_: None))
     diff = [k for k in keys if state.items.get(k, {}).get("episode", {}).get("passed") != meta["items"][k]["episode"]["passed"]]
     print(f"replayed {state.counts()['done']} items, {len(diff)} outcome differences")
@@ -246,6 +247,8 @@ def main(argv=None) -> int:
     r.add_argument("--seed", type=int, default=None, help="sent as the seed of every request")
     r.add_argument("--temperature", type=float, default=0.0)
     r.add_argument("--num-ctx", type=int, default=None, help="context length the server was started with. A label only, a /v1 request cannot set it")
+    r.add_argument("--max-tokens", type=int, default=None, help="cap on the tokens of each reply, sent with every request")
+    r.add_argument("--request-timeout", type=float, default=120.0, help="seconds to wait for one reply. A CPU server needs more")
     r.add_argument("--lane", default="", help="label stored with the run, for example ollama")
     r.add_argument("--shapes", nargs="+", default=["A", "B", "C"])
     r.add_argument("--tasks", nargs="*")

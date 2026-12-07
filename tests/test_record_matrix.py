@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def req(**kw):
     base = {"run_id": "r1", "models": [{"tag": "qwen2.5:3b", "family": "qwen"}, {"tag": "llama3.2:3b", "family": "llama"}],
-            "seeds": [1, 2], "tasks": "all", "shapes": ["A", "B", "C"], "max_turns": 30, "num_ctx": 32768, "temperature": 0}
+            "seeds": [1, 2], "tasks": "all", "shapes": ["A", "B", "C"], "max_turns": 30, "max_tokens": 1024, "num_ctx": 32768, "temperature": 0}
     base.update(kw)
     return base
 
@@ -26,7 +26,7 @@ def test_matrix_has_one_job_per_model_seed_shape():
     assert {"model", "family", "seed", "shape", "tasks", "slug", "name"} <= set(job)
     assert job["slug"] == "qwen2.5-3b" and job["name"] == "qwen2.5-3b-s1-A"
     assert len({j["name"] for j in m["include"]}) == len(m["include"])
-    assert (m["run_id"], m["max_turns"], m["num_ctx"], m["temperature"]) == ("r1", 30, 32768, 0)
+    assert (m["run_id"], m["max_turns"], m["max_tokens"], m["num_ctx"], m["temperature"]) == ("r1", 30, 1024, 32768, 0)
 
 
 def test_all_tasks_and_an_explicit_list():
@@ -43,8 +43,10 @@ def test_stratified_sample_covers_every_category():
 
 
 @pytest.mark.parametrize("bad", [
-    dict(run_id="a;rm -rf"), dict(run_id=""), dict(run_id="x" * 41), dict(models=[]), dict(seeds=[]),
-    dict(shapes=["A", "Z"]), dict(tasks=["t99"]), dict(tasks=0), dict(tasks=41), dict(max_turns=0),
+    dict(run_id="a;rm -rf"), dict(run_id=".."), dict(run_id="."), dict(run_id="-x"),
+    dict(seeds=[1, 1]), dict(shapes=["A", "A"]), dict(models=[{"tag": "qwen2.5:3b", "family": "q"}, {"tag": "qwen2.5-3b", "family": "q"}]),
+    dict(seeds=list(range(300))), dict(run_id=""), dict(run_id="x" * 41), dict(models=[]), dict(seeds=[]),
+    dict(shapes=["A", "Z"]), dict(tasks=["t99"]), dict(tasks=0), dict(tasks=41), dict(max_turns=0), dict(max_tokens=0),
     dict(models=[{"tag": "q;id", "family": "q"}]), dict(models=[{"tag": "ok:1b"}]), dict(temperature=-1),
 ])
 def test_bad_requests_are_refused(bad):

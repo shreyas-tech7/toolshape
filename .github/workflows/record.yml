@@ -1,0 +1,180 @@
+name: record
+
+# Real-model runs. A push that changes record/request.json starts a run, and so does a manual dispatch.
+# Open models run with Ollama on the runner. Each shard is one (model, seed, shape). The collect job
+# merges the shards and commits results/record/<run_id>/ to the branch. It is the only job that can write.
+
+on:
+  push:
+    paths:
+      - "record/request.json"
+  workflow_dispatch:
+
+concurrency:
+  group: record-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  OLLAMA_IMAGE: ollama/ollama:0.40.21@sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd
+
+jobs:
+  plan:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      full: ${{ steps.plan.outputs.full }}
+      run_id: ${{ steps.plan.outputs.run_id }}
+      max_turns: ${{ steps.plan.outputs.max_turns }}
+      max_tokens: ${{ steps.plan.outputs.max_tokens }}
+      num_ctx: ${{ steps.plan.outputs.num_ctx }}
+      temperature: ${{ steps.plan.outputs.temperature }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Read the request and build the matrix
+        id: plan
+        run: |
+          PYTHONPATH=src python -m toolcut.record_request --request record/request.json > "$RUNNER_TEMP/full.json"
+          {
+            echo "full=$(jq -c . "$RUNNER_TEMP/full.json")"
+            echo "matrix=$(jq -c '{include: .include}' "$RUNNER_TEMP/full.json")"
+            for k in run_id max_turns max_tokens num_ctx temperature; do
+              echo "$k=$(jq -r ".$k" "$RUNNER_TEMP/full.json")"
+            done
+          } >> "$GITHUB_OUTPUT"
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      MODEL: ${{ matrix.model }}
+      SEED: ${{ matrix.seed }}
+      SHAPE: ${{ matrix.shape }}
+      TASKS: ${{ matrix.tasks }}
+      NAME: ${{ matrix.name }}
+      MAX_TURNS: ${{ needs.plan.outputs.max_turns }}
+      MAX_TOKENS: ${{ needs.plan.outputs.max_tokens }}
+      NUM_CTX: ${{ needs.plan.outputs.num_ctx }}
+      TEMPERATURE: ${{ needs.plan.outputs.temperature }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install toolcut
+        run: python -m pip install -e .
+      - name: Restore the model cache
+        id: models
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.ollama
+          key: ollama-${{ matrix.slug }}-v1
+      - name: Start Ollama
+        run: |
+          mkdir -p "$HOME/.ollama"
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 -v "$HOME/.ollama:/root/.ollama" \
+            -e OLLAMA_CONTEXT_LENGTH="$NUM_CTX" -e OLLAMA_NUM_PARALLEL=1 -e OLLAMA_KEEP_ALIVE=24h "$OLLAMA_IMAGE"
+          for _ in $(seq 1 60); do
+            curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          curl -sf http://127.0.0.1:11434/api/tags >/dev/null
+          mkdir -p "out/$NAME"
+          docker exec ollama ollama --version > "out/$NAME/ollama_version.txt" 2>&1 || true
+      - name: Pull the model
+        run: docker exec ollama ollama pull "$MODEL"
+      - name: Record
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            # shellcheck disable=SC2086
+            toolcut record --lane ollama --base-url http://127.0.0.1:11434/v1 --model "$MODEL" \
+              --seed "$SEED" --temperature "$TEMPERATURE" --num-ctx "$NUM_CTX" --max-tokens "$MAX_TOKENS" \
+              --max-turns "$MAX_TURNS" --shapes "$SHAPE" --tasks $TASKS --transport mcp --request-timeout 900 \
+              --run-dir "out/$NAME" 2>&1 | tee -a "out/$NAME.log" && break
+          done
+      - name: Write the job result
+        if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          mkdir -p "out/$NAME"
+          printf '{"name": "%s", "result": "%s"}\n' "$NAME" "$JOB_STATUS" > "out/$NAME/job.json"
+          tail -n 50 "out/$NAME.log" > "out/$NAME/tail.log" 2>/dev/null || true
+          docker logs --tail 20 ollama >> "out/$NAME/tail.log" 2>&1 || true
+          sudo chown -R "$(id -u):$(id -g)" "$HOME/.ollama" || true
+      - name: Upload the shard
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: shard-${{ matrix.name }}
+          path: out/${{ matrix.name }}
+          if-no-files-found: warn
+          overwrite: true
+          retention-days: 14
+
+  collect:
+    needs: [plan, shard]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      RUN_ID: ${{ needs.plan.outputs.run_id }}
+      FULL: ${{ needs.plan.outputs.full }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - name: Install toolcut
+        run: python -m pip install -e .
+      - name: Download the shards
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: ${{ runner.temp }}/shards
+          pattern: shard-*
+      - name: Merge, rebuild the generated files and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$FULL" > "$RUNNER_TEMP/full.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          git_auth() { git -c "http.extraheader=AUTHORIZATION: basic $AUTH" "$@"; }
+          # Only git sees the token. The Python steps below run without it.
+          for attempt in 1 2 3; do
+            git_auth fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" "origin/$BRANCH"
+            env -u GH_TOKEN python -m toolcut.record_collect --shards "$RUNNER_TEMP/shards" --matrix "$RUNNER_TEMP/full.json" --out "results/record/$RUN_ID"
+            env -u GH_TOKEN toolcut report
+            env -u GH_TOKEN toolcut readme
+            env -u GH_TOKEN python scripts/make_site.py
+            env -u GH_TOKEN python scripts/make_social_preview.py
+            git add -A results docs README.md
+            git commit -m "record: $RUN_ID"
+            if git_auth push origin "HEAD:$BRANCH"; then exit 0; fi
+            git reset --hard "origin/$BRANCH"
+          done
+          exit 1
