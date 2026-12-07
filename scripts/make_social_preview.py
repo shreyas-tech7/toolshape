@@ -113,7 +113,10 @@ def render() -> bytes:
     img.centered("ONE TOOL PER ENDPOINT, TASK-SIZED TOOLS, OR SEARCH PLUS RUN CODE", 375, 3, MUTED)
     img.centered(f"TOOL DEFINITION BYTES: A {sizes['A']['bytes']:,}, B {sizes['B']['bytes']:,}, C {sizes['C']['bytes']:,}", 450, 3, ACCENT)
     img.centered(f"ORACLE: {passed} OF {len(orc)} TASK RUNS PASS. WRONG AGENTS: {wrong}", 500, 3, ACCENT)
-    img.centered("FAKE API, SCRIPTED RUNS. NO REAL MODEL YET.", 590, 3, MUTED)
+    if any((ROOT / "results" / "record").glob("*/status.json")):
+        img.centered("FAKE API. REAL OPEN MODELS RUN IN GITHUB ACTIONS.", 590, 3, MUTED)
+    else:
+        img.centered("FAKE API, SCRIPTED RUNS. NO REAL MODEL YET.", 590, 3, MUTED)
     return img.png()
 
 

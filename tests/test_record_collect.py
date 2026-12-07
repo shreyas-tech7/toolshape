@@ -15,7 +15,8 @@ FIXED = "2026-12-07T12:00:00Z"
 
 def make_shard(shards, name, shape, prov, digest="sha256:aa", result="success"):
     d = shards / f"shard-{name}"
-    cfg = RunConfig(d, model="fake:1b", task_ids=("t01", "t12"), shapes=(shape,), max_turns=50, seed=1, model_digest=digest, lane="ollama")
+    seed = int(name.split("-s")[-1].split("-")[0])
+    cfg = RunConfig(d, model="fake:1b", task_ids=("t01", "t12"), shapes=(shape,), max_turns=50, seed=seed, model_digest=digest, lane="ollama", provider_label="ollama on the runner")
     run(cfg, lambda: HttpChat(prov.url, "fake:1b"), log=lambda *_: None)
     (d / "job.json").write_text(json.dumps({"name": name, "result": result}))
     (d / "tail.log").write_text("\n".join(f"line {i}" for i in range(80)))

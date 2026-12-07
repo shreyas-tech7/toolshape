@@ -56,5 +56,7 @@ def test_numbers_follow_the_results_file(tmp_path, monkeypatch):
     assert "4,321" in (repo / "README.md").read_text()
 
 
-def test_model_block_says_blocked_without_a_model_run():
-    assert "No run with a real model yet" in sections(ROOT)["model"]
+def test_model_block_says_blocked_without_a_model_run(tmp_path):
+    from toolcut.report import model_status
+
+    assert "No run with a real model yet" in model_status(tmp_path)
