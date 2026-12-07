@@ -1,0 +1,33 @@
+{
+ "expected": 3,
+ "finished": "2026-12-07T14:57:24Z",
+ "jobs": [
+  {
+   "done": 6,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 6,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-B",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 6,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  }
+ ],
+ "missing": [],
+ "run_id": "pilot-1",
+ "warnings": []
+}
