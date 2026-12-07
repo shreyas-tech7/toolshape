@@ -6,7 +6,7 @@
 **Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-07. `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%]. `qwen2.5:3b` passes A 20% [10%, 35%], B 34% [21%, 49%], C 0% [0%, 9%]. `qwen2.5:7b` passes A 20% [10%, 35%], B 56% [41%, 70%], C 4% [1%, 15%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 240. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
 <!-- toolcut:status:end -->
 
-toolcut holds one API fixed and changes only the shape of the MCP tools that an agent uses to reach it. Then it measures what each shape costs. Every number on this page is written by `toolcut readme` from a file in `results/` or `runs/`. No real model has run yet, so read the Limits part before you quote a number.
+toolcut holds one API fixed and changes only the shape of the MCP tools that an agent uses to reach it. Then it measures what each shape costs. Every number on this page is written by `toolcut readme` from a file in `results/` or `runs/`. Real model numbers come only from `results/record/`. The scripted numbers have their own tables. Read the Limits part before you quote a number.
 
 ## The problem
 
@@ -170,9 +170,9 @@ To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE
 
 ## Limits
 
-- **No real model yet:** this machine had no provider key and could not reach any model host, so every token number comes from the scripted run. Those numbers are a floor. They leave out wrong turns, retries and the model's own reasoning. See [BLOCKERS.md](BLOCKERS.md).
+- **Small open models only:** the real runs use `qwen2.5:3b`, `qwen2.5:7b` and `llama3.2:3b` on a CPU runner in GitHub Actions, with temperature 0 and two seeds. At temperature 0 two seeds are close to one sample, so the task is the unit of analysis and the intervals are over tasks. Small models fail in ways that larger or hosted models may not, so these numbers say little about how those models would rank the shapes. The scripted numbers are a floor. They leave out wrong turns, retries and the model's own reasoning. See [BLOCKERS.md](BLOCKERS.md).
 - **One fake API:** TaskDesk is small and invented. Its data is synthetic and seeded. A real API has more endpoints, rate limits and messier errors, and the gaps between shapes would likely be larger.
-- **One model, when there is one:** a single model's results say how that model handles these shapes. They do not rank the shapes for every model.
+- **Three models:** each model's results say how that model handles these shapes. They do not rank the shapes for every model.
 - **Tokens are estimated:** the scripted run counts tokens as bytes / 4. A real run uses the provider's usage field when it has one and marks each episode with where its count came from.
 - **The oracle's scripts are long:** in shape C the oracle sends its whole helper library with every script, a few kilobytes of code. A model would write a shorter script, so shape C's output tokens in the scripted run are higher than a model's would be. The script also sits in the history that the next turn sends.
 - **One call per turn:** the scripted run makes one tool call per model turn. Real models can make several calls in one turn, which would help shapes A and B.
@@ -203,10 +203,10 @@ To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE
 
 ## How this was built
 
-AI agents wrote most of this code under Shreyas's direction, from the build prompt in [docs/build/BUILD_PROMPT.md](docs/build/BUILD_PROMPT.md). Choices made during the build are in [DECISIONS.md](DECISIONS.md) and open problems are in [BLOCKERS.md](BLOCKERS.md).
+AI agents wrote most of this code under the owner's direction, from the build prompt in [docs/build/BUILD_PROMPT.md](docs/build/BUILD_PROMPT.md). Choices made during the build are in [DECISIONS.md](DECISIONS.md) and open problems are in [BLOCKERS.md](BLOCKERS.md).
 
 Human checks, not done yet:
 
 - A person has read the code and the tests.
 - A person has run the 10-minute guide on a clean machine.
-- A person has recorded a run with a real model.
+- A person has read the recorded real-model episodes. An agent started the runs and a workflow recorded them.
