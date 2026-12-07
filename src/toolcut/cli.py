@@ -144,7 +144,8 @@ def cmd_replay(a) -> int:
     keys = [k for k, it in meta["items"].items() if it["status"] == "done"]
     cfg = RunConfig(dst, model=meta["meta"]["model"], mode="replay", task_ids=tuple(sorted({k.split("|")[0] for k in keys})),
                     shapes=tuple(sorted({k.split("|")[1] for k in keys})), reps=1 + max(int(k.split("|")[2]) for k in keys),
-                    transport=meta["meta"]["transport"], max_turns=meta["meta"]["max_turns"], provider_label="replay of " + str(src))
+                    transport=meta["meta"]["transport"], max_turns=meta["meta"]["max_turns"], provider_label="replay of " + str(src),
+                    seed=meta["meta"].get("seed"), temperature=meta["meta"].get("temperature", 0.0))
     state = run(cfg, log=(lambda *_: None))
     diff = [k for k in keys if state.items.get(k, {}).get("episode", {}).get("passed") != meta["items"][k]["episode"]["passed"]]
     print(f"replayed {state.counts()['done']} items, {len(diff)} outcome differences")
