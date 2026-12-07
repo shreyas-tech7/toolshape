@@ -3,7 +3,7 @@
 [![CI](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml)
 
 <!-- toolcut:status:start -->
-**Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-07: `qwen2.5:3b` passes A 33% [10%, 70%], B 33% [10%, 70%], C 0% [0%, 39%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 240. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
+**Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-07: `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%]; `qwen2.5:3b` passes A 20% [10%, 35%], B 34% [21%, 49%], C 0% [0%, 9%]; `qwen2.5:7b` passes A 20% [10%, 35%], B 56% [41%, 70%], C 4% [1%, 15%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 240. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
 <!-- toolcut:status:end -->
 
 toolcut holds one API fixed and changes only the shape of the MCP tools that an agent uses to reach it. Then it measures what each shape costs. Every number on this page is written by `toolcut readme` from a file in `results/` or `runs/`. No real model has run yet, so read the Limits part before you quote a number.
@@ -74,11 +74,17 @@ Results with a real model:
 <!-- toolcut:model:start -->
 | Model | Shape | Episodes | Pass rate [95% CI] | Tool calls per task [95% CI] | Input tokens per task [95% CI] | Output tokens per task | Seconds per task |
 |---|---|---:|---|---|---|---:|---:|
-| qwen2.5:3b | A: one tool per endpoint | 6 | 33% [10%, 70%] | 2.0 [1.0, 3.7] | 5,227 [4,153, 7,028] | 76 | 25 |
-| qwen2.5:3b | B: task-sized tools | 6 | 33% [10%, 70%] | 1.3 [1.0, 2.0] | 3,376 [2,735, 4,632] | 249 | 45 |
-| qwen2.5:3b | C: search_api + run_code | 6 | 0% [0%, 39%] | 1.5 [0.0, 4.5] | 2,879 [468, 7,693] | 126 | 16 |
+| llama3.2:3b | A: one tool per endpoint | 80 | 18% [9%, 32%] | 1.3 [1.0, 1.6] | 2,407 [2,332, 2,502] | 74 | 15 |
+| llama3.2:3b | B: task-sized tools | 80 | 15% [7%, 29%] | 1.0 [0.8, 1.1] | 1,594 [1,564, 1,622] | 91 | 15 |
+| llama3.2:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 0.5 [0.3, 0.7] | 645 [591, 706] | 110 | 13 |
+| qwen2.5:3b | A: one tool per endpoint | 80 | 20% [10%, 35%] | 1.6 [1.3, 2.0] | 5,013 [4,514, 5,584] | 78 | 14 |
+| qwen2.5:3b | B: task-sized tools | 80 | 34% [21%, 49%] | 2.7 [1.7, 3.9] | 5,760 [3,775, 8,491] | 145 | 19 |
+| qwen2.5:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 3.2 [1.4, 5.3] | 9,665 [3,012, 18,455] | 182 | 43 |
+| qwen2.5:7b | A: one tool per endpoint | 80 | 20% [10%, 35%] | 3.4 [2.0, 5.5] | 6,291 [5,186, 7,587] | 144 | 48 |
+| qwen2.5:7b | B: task-sized tools | 80 | 56% [41%, 70%] | 2.3 [1.8, 2.8] | 4,643 [3,897, 5,460] | 102 | 40 |
+| qwen2.5:7b | C: search_api + run_code | 80 | 4% [1%, 15%] | 3.1 [1.9, 4.4] | 4,082 [2,369, 6,361] | 229 | 63 |
 
-Source: `results/record/pilot-1/`, finished 2026-12-07, lane ollama on the runner over MCP stdio, models `qwen2.5:3b` (digest 357c53fb659c), seeds 1, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
+Source: `results/record/full-1/`, finished 2026-12-07, lane ollama on the runner over MCP stdio, models `llama3.2:3b` (digest a80c4f17acd5), `qwen2.5:3b` (digest 357c53fb659c), `qwen2.5:7b` (digest 845dbda0ea48), seeds 1 and 2, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
 <!-- toolcut:model:end -->
 
 The full report, with every task, is in [docs/REPORT.md](docs/REPORT.md). The results page is [docs/index.html](docs/index.html).

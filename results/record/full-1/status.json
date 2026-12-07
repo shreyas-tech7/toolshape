@@ -1,0 +1,153 @@
+{
+ "expected": 18,
+ "finished": "2026-12-07T15:57:40Z",
+ "jobs": [
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-B",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-3b-s2-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-3b-s2-B",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-3b-s2-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-7b-s1-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-7b-s1-B",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-7b-s1-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-7b-s2-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-7b-s2-B",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "qwen2.5-7b-s2-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "llama3.2-3b-s1-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "llama3.2-3b-s1-B",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "llama3.2-3b-s1-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "llama3.2-3b-s2-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "llama3.2-3b-s2-B",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 40,
+   "failed": 0,
+   "name": "llama3.2-3b-s2-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  }
+ ],
+ "missing": [],
+ "run_id": "full-1",
+ "warnings": []
+}
