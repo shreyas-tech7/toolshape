@@ -55,7 +55,13 @@ Computed from the oracle run and the scripted agent run. A real model adds wrong
 
 ## Real model run
 
-No run with a real model yet. The build machine had no provider key and could not reach api.groq.com or openrouter.ai (see `BLOCKERS.md`). `docs/HUMAN_STEPS.md` gives the two commands that record one.
+| Model | Shape | Episodes | Pass rate [95% CI] | Tool calls per task [95% CI] | Input tokens per task [95% CI] | Output tokens per task | Seconds per task |
+|---|---|---:|---|---|---|---:|---:|
+| qwen2.5:3b | A: one tool per endpoint | 6 | 33% [10%, 70%] | 2.0 [1.0, 3.7] | 5,227 [4,153, 7,028] | 76 | 25 |
+| qwen2.5:3b | B: task-sized tools | 6 | 33% [10%, 70%] | 1.3 [1.0, 2.0] | 3,376 [2,735, 4,632] | 249 | 45 |
+| qwen2.5:3b | C: search_api + run_code | 6 | 0% [0%, 39%] | 1.5 [0.0, 4.5] | 2,879 [468, 7,693] | 126 | 16 |
+
+Source: `results/record/pilot-1/`, finished 2026-12-07, lane ollama on the runner over MCP stdio, models `qwen2.5:3b` (digest 357c53fb659c), seeds 1, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
 
 ## Per task
 
