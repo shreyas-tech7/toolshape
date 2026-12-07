@@ -1,0 +1,10 @@
+{
+  "run_id": "pilot-1",
+  "models": [{"tag": "qwen2.5:3b", "family": "qwen"}],
+  "seeds": [1],
+  "tasks": 6,
+  "shapes": ["A", "B", "C"],
+  "max_turns": 30,
+  "num_ctx": 32768,
+  "temperature": 0
+}

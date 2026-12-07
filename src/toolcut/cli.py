@@ -113,12 +113,20 @@ def cmd_scripted(a) -> int:
 
 
 def cmd_record(a) -> int:
-    from .agent import HttpChat
+    from urllib.parse import urlsplit
+
+    from .agent import HttpChat, ollama_digest
     from .runner import RunConfig, run
 
+    if not a.key_env and a.lane != "ollama":
+        print("toolcut record: --key-env is required unless --lane ollama (a local server needs no key)", file=sys.stderr)
+        raise SystemExit(2)
     extra = {"task_ids": tuple(a.tasks)} if a.tasks else {}
-    cfg = RunConfig(Path(a.run_dir), model=a.model, provider_label=a.base_url, shapes=tuple(a.shapes),
-                    reps=a.reps, transport=a.transport, max_turns=a.max_turns, **extra)
+    local = urlsplit(a.base_url).hostname in ("127.0.0.1", "localhost")
+    digest = ollama_digest(a.base_url, a.model) if local and a.lane == "ollama" else ""
+    cfg = RunConfig(Path(a.run_dir), model=a.model, provider_label="ollama on the runner" if a.lane == "ollama" else a.base_url,
+                    shapes=tuple(a.shapes), reps=a.reps, transport=a.transport, max_turns=a.max_turns, seed=a.seed,
+                    temperature=a.temperature, num_ctx=a.num_ctx, model_digest=digest, lane=a.lane, **extra)
     state = run(cfg, lambda: HttpChat(a.base_url, a.model, key_env=a.key_env, wait=a.wait), limit=a.limit)
     print(f"{a.run_dir}: {state.counts()}")
     return 1 if state.counts()["failed"] else 0
@@ -234,7 +242,11 @@ def main(argv=None) -> int:
     r.add_argument("--run-dir", default="runs/model")
     r.add_argument("--base-url", required=True, help="for example https://api.groq.com/openai/v1")
     r.add_argument("--model", required=True)
-    r.add_argument("--key-env", required=True, help="name of the env var that holds this provider's key, for example GROQ_API_KEY")
+    r.add_argument("--key-env", default=None, help="name of the env var that holds this provider's key, for example GROQ_API_KEY. Not needed with --lane ollama")
+    r.add_argument("--seed", type=int, default=None, help="sent as the seed of every request")
+    r.add_argument("--temperature", type=float, default=0.0)
+    r.add_argument("--num-ctx", type=int, default=None, help="context length the server was started with. A label only, a /v1 request cannot set it")
+    r.add_argument("--lane", default="", help="label stored with the run, for example ollama")
     r.add_argument("--shapes", nargs="+", default=["A", "B", "C"])
     r.add_argument("--tasks", nargs="*")
     r.add_argument("--reps", type=int, default=1)

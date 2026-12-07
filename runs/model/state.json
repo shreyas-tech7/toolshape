@@ -1,0 +1,498 @@
+{
+ "items": {
+  "t01|A|0": {
+   "attempts": 3,
+   "error": "ChatError: cannot reach http://127.0.0.1:1: <urlopen error [Errno 111] Connection refused>",
+   "status": "failed"
+  },
+  "t01|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t01|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t02|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t02|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t02|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t03|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t03|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t03|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t04|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t04|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t04|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t05|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t05|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t05|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t06|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t06|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t06|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t07|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t07|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t07|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t08|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t08|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t08|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t09|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t09|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t09|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t10|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t10|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t10|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t11|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t11|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t11|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t12|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t12|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t12|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t13|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t13|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t13|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t14|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t14|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t14|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t15|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t15|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t15|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t16|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t16|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t16|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t17|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t17|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t17|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t18|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t18|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t18|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t19|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t19|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t19|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t20|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t20|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t20|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t21|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t21|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t21|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t22|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t22|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t22|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t23|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t23|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t23|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t24|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t24|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t24|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t25|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t25|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t25|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t26|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t26|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t26|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t27|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t27|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t27|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t28|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t28|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t28|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t29|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t29|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t29|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t30|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t30|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t30|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t31|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t31|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t31|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t32|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t32|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t32|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t33|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t33|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t33|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t34|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t34|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t34|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t35|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t35|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t35|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t36|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t36|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t36|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t37|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t37|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t37|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t38|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t38|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t38|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t39|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t39|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t39|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t40|A|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t40|B|0": {
+   "attempts": 0,
+   "status": "pending"
+  },
+  "t40|C|0": {
+   "attempts": 0,
+   "status": "pending"
+  }
+ },
+ "meta": {
+  "created": "2026-12-07",
+  "lane": "",
+  "max_turns": 20,
+  "mode": "record",
+  "model": "m",
+  "model_digest": "",
+  "num_ctx": null,
+  "provider": "http://127.0.0.1:1",
+  "seed": null,
+  "temperature": 0.0,
+  "transport": "mcp"
+ }
+}
