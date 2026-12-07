@@ -3,7 +3,7 @@
 [![CI](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml)
 
 <!-- toolcut:status:start -->
-**Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-07: `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%]; `qwen2.5:3b` passes A 20% [10%, 35%], B 34% [21%, 49%], C 0% [0%, 9%]; `qwen2.5:7b` passes A 20% [10%, 35%], B 56% [41%, 70%], C 4% [1%, 15%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 240. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
+**Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-07. `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%]. `qwen2.5:3b` passes A 20% [10%, 35%], B 34% [21%, 49%], C 0% [0%, 9%]. `qwen2.5:7b` passes A 20% [10%, 35%], B 56% [41%, 70%], C 4% [1%, 15%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 240. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
 <!-- toolcut:status:end -->
 
 toolcut holds one API fixed and changes only the shape of the MCP tools that an agent uses to reach it. Then it measures what each shape costs. Every number on this page is written by `toolcut readme` from a file in `results/` or `runs/`. No real model has run yet, so read the Limits part before you quote a number.

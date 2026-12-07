@@ -287,7 +287,7 @@ def real_headline(run: dict) -> str:
                 rate, lo, hi = _pass_ci(done)
                 per.append(f"{k} {rate * 100:.0f}% [{lo * 100:.0f}%, {hi * 100:.0f}%]")
         parts.append(f"`{model}` passes " + ", ".join(per))
-    return "Real open models ran over MCP in GitHub Actions on " + run["status"]["finished"][:10] + ": " + "; ".join(parts) + "."
+    return "Real open models ran over MCP in GitHub Actions on " + run["status"]["finished"][:10] + ". " + " ".join(p + "." for p in parts)
 
 
 def status_line(sizes: dict, oracle: dict, run: dict | None = None) -> str:

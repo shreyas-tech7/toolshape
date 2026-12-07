@@ -70,3 +70,11 @@ def test_shape_c_run_code_uses_the_typed_client(api):
     r = c.call_tool("run_code", {"code": "taskdesk.get_task(task_id=999)"})
     assert r.is_error and "404" in r.text
     assert c.call_tool("run_code", {"code": 1}).is_error
+
+
+def test_wrong_argument_name_error_text_has_no_python_spelling_hint(api):
+    """Python 3.13 adds a spelling hint to this TypeError. Recorded runs must replay on every version."""
+    out = ShapeB(api).call_tool("comments", {"action": "list", "task_ids": [1]})
+    assert out.is_error
+    assert "Did you mean" not in out.text
+    assert "unexpected keyword argument 'task_ids'" in out.text
