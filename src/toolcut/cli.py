@@ -126,8 +126,7 @@ def cmd_record(a) -> int:
 
 def cmd_replay(a) -> int:
     """Replay a recorded run from its fixtures into a fresh state file and compare outcomes."""
-    import shutil
-
+    from .bundle import unpack_fixtures
     from .runner import RunConfig, run
 
     src = Path(a.run_dir)
@@ -137,10 +136,8 @@ def cmd_replay(a) -> int:
     if s == d or s in d.parents or d in s.parents:
         print("--out must be a separate folder from --run-dir")
         return 2
-    if (dst / "fixtures").exists():
-        shutil.rmtree(dst / "fixtures")
     (dst / "state.json").unlink(missing_ok=True)
-    shutil.copytree(src / "fixtures", dst / "fixtures")
+    unpack_fixtures(src, dst)
     keys = [k for k, it in meta["items"].items() if it["status"] == "done"]
     cfg = RunConfig(dst, model=meta["meta"]["model"], mode="replay", task_ids=tuple(sorted({k.split("|")[0] for k in keys})),
                     shapes=tuple(sorted({k.split("|")[1] for k in keys})), reps=1 + max(int(k.split("|")[2]) for k in keys),
