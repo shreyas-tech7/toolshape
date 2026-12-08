@@ -10,7 +10,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 39,
-     "model_seconds": 48.5416,
+     "model_seconds": 34.2496,
      "prompt_tokens": 4153,
      "stop": "done",
      "token_source": "provider",
@@ -20,7 +20,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 238,
-    "seconds": 48.5514,
+    "seconds": 34.2599,
     "shape": "A",
     "task": "t01",
     "tool_calls": 1,
@@ -39,7 +39,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 75,
-     "model_seconds": 20.9245,
+     "model_seconds": 57.0568,
      "prompt_tokens": 2773,
      "stop": "done",
      "token_source": "provider",
@@ -49,7 +49,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 224,
-    "seconds": 20.934,
+    "seconds": 57.0694,
     "shape": "B",
     "task": "t01",
     "tool_calls": 1,
@@ -68,7 +68,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 28,
-     "model_seconds": 12.5988,
+     "model_seconds": 20.3259,
      "prompt_tokens": 467,
      "stop": "done",
      "token_source": "provider",
@@ -80,7 +80,7 @@
      "tasks 13 status is 'todo', expected 'done'"
     ],
     "result_bytes": 0,
-    "seconds": 12.601,
+    "seconds": 20.3283,
     "shape": "C",
     "task": "t01",
     "tool_calls": 0,
@@ -98,8 +98,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 42,
-     "model_seconds": 6.5854,
+     "completion_tokens": 40,
+     "model_seconds": 6.9119,
      "prompt_tokens": 4153,
      "stop": "done",
      "token_source": "provider",
@@ -109,7 +109,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 215,
-    "seconds": 6.5926,
+    "seconds": 6.9188,
     "shape": "A",
     "task": "t02",
     "tool_calls": 1,
@@ -123,13 +123,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 5,
-    "arg_bytes": 35,
+    "arg_bytes": 143,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 42,
-     "model_seconds": 3.607,
-     "prompt_tokens": 2745,
+     "completion_tokens": 78,
+     "model_seconds": 12.5216,
+     "prompt_tokens": 2773,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -138,7 +138,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 199,
-    "seconds": 3.6148,
+    "seconds": 12.5315,
     "shape": "B",
     "task": "t02",
     "tool_calls": 1,
@@ -157,7 +157,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 28,
-     "model_seconds": 2.1348,
+     "model_seconds": 3.1461,
      "prompt_tokens": 470,
      "stop": "done",
      "token_source": "provider",
@@ -169,7 +169,7 @@
      "tasks 44 priority is 'urgent', expected 'high'"
     ],
     "result_bytes": 0,
-    "seconds": 2.1379,
+    "seconds": 3.1499,
     "shape": "C",
     "task": "t02",
     "tool_calls": 0,
@@ -188,7 +188,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 62,
-     "model_seconds": 9.0212,
+     "model_seconds": 9.8963,
      "prompt_tokens": 4184,
      "stop": "done",
      "token_source": "provider",
@@ -198,7 +198,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 217,
-    "seconds": 9.0291,
+    "seconds": 9.9035,
     "shape": "A",
     "task": "t03",
     "tool_calls": 1,
@@ -211,29 +211,27 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 0,
-    "arg_bytes": 149,
+    "api_calls": 5,
+    "arg_bytes": 140,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 104,
-     "model_seconds": 6.9965,
-     "prompt_tokens": 2762,
+     "completion_tokens": 95,
+     "model_seconds": 15.0992,
+     "prompt_tokens": 2804,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
      "turns": 2
     },
-    "passed": false,
-    "reasons": [
-     "tasks 49 due is '2026-03-11', expected '2026-03-31'"
-    ],
-    "result_bytes": 80,
-    "seconds": 7.0012,
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 207,
+    "seconds": 15.1085,
     "shape": "B",
     "task": "t03",
     "tool_calls": 1,
-    "tool_errors": 1
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -248,7 +246,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 38,
-     "model_seconds": 3.1064,
+     "model_seconds": 4.6408,
      "prompt_tokens": 481,
      "stop": "done",
      "token_source": "provider",
@@ -260,7 +258,7 @@
      "tasks 49 due is '2026-03-11', expected '2026-03-31'"
     ],
     "result_bytes": 0,
-    "seconds": 3.1088,
+    "seconds": 4.6436,
     "shape": "C",
     "task": "t03",
     "tool_calls": 0,
@@ -279,7 +277,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 43,
-     "model_seconds": 6.8486,
+     "model_seconds": 7.3491,
      "prompt_tokens": 4157,
      "stop": "done",
      "token_source": "provider",
@@ -289,7 +287,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 222,
-    "seconds": 6.8557,
+    "seconds": 7.3559,
     "shape": "A",
     "task": "t04",
     "tool_calls": 1,
@@ -308,7 +306,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 30,
-     "model_seconds": 1.8697,
+     "model_seconds": 3.67,
      "prompt_tokens": 1320,
      "stop": "done",
      "token_source": "provider",
@@ -320,7 +318,7 @@
      "task 24 lacks label 'security'"
     ],
     "result_bytes": 0,
-    "seconds": 1.8723,
+    "seconds": 3.6731,
     "shape": "B",
     "task": "t04",
     "tool_calls": 0,
@@ -338,8 +336,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 35,
-     "model_seconds": 2.6084,
+     "completion_tokens": 29,
+     "model_seconds": 3.3936,
      "prompt_tokens": 471,
      "stop": "done",
      "token_source": "provider",
@@ -351,7 +349,7 @@
      "task 24 lacks label 'security'"
     ],
     "result_bytes": 0,
-    "seconds": 2.6109,
+    "seconds": 3.3964,
     "shape": "C",
     "task": "t04",
     "tool_calls": 0,
@@ -370,7 +368,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 43,
-     "model_seconds": 6.742,
+     "model_seconds": 7.3402,
      "prompt_tokens": 4151,
      "stop": "done",
      "token_source": "provider",
@@ -380,7 +378,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 221,
-    "seconds": 6.7488,
+    "seconds": 7.3468,
     "shape": "A",
     "task": "t05",
     "tool_calls": 1,
@@ -399,7 +397,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 45,
-     "model_seconds": 3.6584,
+     "model_seconds": 8.2405,
      "prompt_tokens": 2739,
      "stop": "done",
      "token_source": "provider",
@@ -409,7 +407,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 189,
-    "seconds": 3.6659,
+    "seconds": 8.2498,
     "shape": "B",
     "task": "t05",
     "tool_calls": 1,
@@ -427,8 +425,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 17,
-     "model_seconds": 1.5233,
+     "completion_tokens": 21,
+     "model_seconds": 2.6015,
      "prompt_tokens": 471,
      "stop": "done",
      "token_source": "provider",
@@ -440,7 +438,7 @@
      "task 37 still has label 'design'"
     ],
     "result_bytes": 0,
-    "seconds": 1.5258,
+    "seconds": 2.6044,
     "shape": "C",
     "task": "t05",
     "tool_calls": 0,
@@ -459,7 +457,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 44,
-     "model_seconds": 6.5079,
+     "model_seconds": 7.348,
      "prompt_tokens": 4132,
      "stop": "done",
      "token_source": "provider",
@@ -471,7 +469,7 @@
      "comment author is 2, expected Sam Okafor"
     ],
     "result_bytes": 87,
-    "seconds": 6.5146,
+    "seconds": 7.3548,
     "shape": "A",
     "task": "t06",
     "tool_calls": 1,
@@ -490,7 +488,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 66,
-     "model_seconds": 4.8283,
+     "model_seconds": 10.4416,
      "prompt_tokens": 2745,
      "stop": "done",
      "token_source": "provider",
@@ -500,7 +498,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 87,
-    "seconds": 4.8345,
+    "seconds": 10.4488,
     "shape": "B",
     "task": "t06",
     "tool_calls": 1,
@@ -514,13 +512,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 140,
+    "arg_bytes": 178,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 99,
-     "model_seconds": 9.3409,
-     "prompt_tokens": 1650,
+     "completion_tokens": 131,
+     "model_seconds": 17.0995,
+     "prompt_tokens": 1677,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 897,
@@ -530,8 +528,8 @@
     "reasons": [
      "expected exactly one new comment on task 31, found 0"
     ],
-    "result_bytes": 166,
-    "seconds": 9.494,
+    "result_bytes": 178,
+    "seconds": 17.2639,
     "shape": "C",
     "task": "t06",
     "tool_calls": 2,
@@ -550,7 +548,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 31,
-     "model_seconds": 4.1087,
+     "model_seconds": 4.6073,
      "prompt_tokens": 4064,
      "stop": "done",
      "token_source": "provider",
@@ -560,7 +558,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 14,
-    "seconds": 4.1158,
+    "seconds": 4.6139,
     "shape": "A",
     "task": "t07",
     "tool_calls": 1,
@@ -579,7 +577,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 32,
-     "model_seconds": 2.4719,
+     "model_seconds": 5.1368,
      "prompt_tokens": 2673,
      "stop": "done",
      "token_source": "provider",
@@ -589,7 +587,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 16,
-    "seconds": 2.4775,
+    "seconds": 5.1432,
     "shape": "B",
     "task": "t07",
     "tool_calls": 1,
@@ -607,8 +605,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 29,
-     "model_seconds": 2.2485,
+     "completion_tokens": 22,
+     "model_seconds": 2.5618,
      "prompt_tokens": 465,
      "stop": "done",
      "token_source": "provider",
@@ -620,7 +618,7 @@
      "task 59 still exists"
     ],
     "result_bytes": 0,
-    "seconds": 2.2509,
+    "seconds": 2.5644,
     "shape": "C",
     "task": "t07",
     "tool_calls": 0,
@@ -639,7 +637,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 39,
-     "model_seconds": 6.2558,
+     "model_seconds": 6.7842,
      "prompt_tokens": 4153,
      "stop": "done",
      "token_source": "provider",
@@ -649,7 +647,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 217,
-    "seconds": 6.2624,
+    "seconds": 6.7905,
     "shape": "A",
     "task": "t08",
     "tool_calls": 1,
@@ -668,7 +666,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 39,
-     "model_seconds": 3.4541,
+     "model_seconds": 8.1915,
      "prompt_tokens": 2744,
      "stop": "done",
      "token_source": "provider",
@@ -678,7 +676,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 204,
-    "seconds": 3.4616,
+    "seconds": 8.2004,
     "shape": "B",
     "task": "t08",
     "tool_calls": 1,
@@ -692,28 +690,28 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 0,
+    "arg_bytes": 45,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 23,
-     "model_seconds": 1.9497,
-     "prompt_tokens": 473,
+     "completion_tokens": 62,
+     "model_seconds": 8.8382,
+     "prompt_tokens": 1018,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 299,
-     "turns": 1
+     "tool_def_tokens": 598,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
      "tasks 21 assignee_id is 8, expected None"
     ],
-    "result_bytes": 0,
-    "seconds": 1.9519,
+    "result_bytes": 102,
+    "seconds": 8.9124,
     "shape": "C",
     "task": "t08",
-    "tool_calls": 0,
-    "tool_errors": 0
+    "tool_calls": 1,
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -723,13 +721,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 31,
+    "arg_bytes": 30,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 60,
-     "model_seconds": 7.3307,
-     "prompt_tokens": 4096,
+     "completion_tokens": 44,
+     "model_seconds": 7.3226,
+     "prompt_tokens": 4161,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -737,14 +735,14 @@
     },
     "passed": false,
     "reasons": [
-     "tasks 19 assignee_id is None, expected 3"
+     "tasks 19 assignee_id is 2, expected 3"
     ],
-    "result_bytes": 45,
-    "seconds": 7.3374,
+    "result_bytes": 242,
+    "seconds": 7.3289,
     "shape": "A",
     "task": "t09",
     "tool_calls": 1,
-    "tool_errors": 1
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -758,8 +756,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 78,
-     "model_seconds": 5.4017,
+     "completion_tokens": 77,
+     "model_seconds": 11.2764,
      "prompt_tokens": 2741,
      "stop": "done",
      "token_source": "provider",
@@ -771,7 +769,7 @@
      "tasks 19 assignee_id is None, expected 3"
     ],
     "result_bytes": 114,
-    "seconds": 5.4085,
+    "seconds": 11.2844,
     "shape": "B",
     "task": "t09",
     "tool_calls": 1,
@@ -789,8 +787,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 34,
-     "model_seconds": 2.5662,
+     "completion_tokens": 38,
+     "model_seconds": 4.093,
      "prompt_tokens": 470,
      "stop": "done",
      "token_source": "provider",
@@ -802,7 +800,7 @@
      "tasks 19 assignee_id is None, expected 3"
     ],
     "result_bytes": 0,
-    "seconds": 2.5686,
+    "seconds": 4.0956,
     "shape": "C",
     "task": "t09",
     "tool_calls": 0,
@@ -816,13 +814,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 111,
+    "arg_bytes": 107,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 80,
-     "model_seconds": 9.25,
-     "prompt_tokens": 4128,
+     "completion_tokens": 76,
+     "model_seconds": 10.9377,
+     "prompt_tokens": 4126,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -832,8 +830,8 @@
     "reasons": [
      "expected exactly one new task in Data Platform, found 0"
     ],
-    "result_bytes": 49,
-    "seconds": 9.2564,
+    "result_bytes": 48,
+    "seconds": 10.9444,
     "shape": "A",
     "task": "t10",
     "tool_calls": 1,
@@ -847,13 +845,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 4,
-    "arg_bytes": 117,
+    "arg_bytes": 119,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 76,
-     "model_seconds": 5.4952,
-     "prompt_tokens": 2766,
+     "completion_tokens": 77,
+     "model_seconds": 11.9804,
+     "prompt_tokens": 2767,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -864,7 +862,7 @@
      "expected exactly one new task in Data Platform, found 0"
     ],
     "result_bytes": 175,
-    "seconds": 5.5022,
+    "seconds": 11.9892,
     "shape": "B",
     "task": "t10",
     "tool_calls": 1,
@@ -878,28 +876,28 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 0,
+    "arg_bytes": 204,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 36,
-     "model_seconds": 2.8953,
-     "prompt_tokens": 478,
+     "completion_tokens": 99,
+     "model_seconds": 14.3999,
+     "prompt_tokens": 1662,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 299,
-     "turns": 1
+     "tool_def_tokens": 897,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "expected exactly one new task in Data Platform, found 0"
     ],
-    "result_bytes": 0,
-    "seconds": 2.8975,
+    "result_bytes": 166,
+    "seconds": 14.5555,
     "shape": "C",
     "task": "t10",
-    "tool_calls": 0,
-    "tool_errors": 0
+    "tool_calls": 2,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -913,8 +911,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 60,
-     "model_seconds": 7.9227,
+     "completion_tokens": 59,
+     "model_seconds": 8.9832,
      "prompt_tokens": 4140,
      "stop": "done",
      "token_source": "provider",
@@ -924,7 +922,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 90,
-    "seconds": 7.929,
+    "seconds": 8.9897,
     "shape": "A",
     "task": "t11",
     "tool_calls": 1,
@@ -937,27 +935,29 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 1,
-    "arg_bytes": 86,
+    "api_calls": 0,
+    "arg_bytes": 53,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 80,
-     "model_seconds": 5.5834,
-     "prompt_tokens": 2751,
+     "completion_tokens": 96,
+     "model_seconds": 12.6609,
+     "prompt_tokens": 2724,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
      "turns": 2
     },
-    "passed": true,
-    "reasons": [],
-    "result_bytes": 90,
-    "seconds": 5.589,
+    "passed": false,
+    "reasons": [
+     "new users: []"
+    ],
+    "result_bytes": 46,
+    "seconds": 12.6665,
     "shape": "B",
     "task": "t11",
     "tool_calls": 1,
-    "tool_errors": 0
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -971,8 +971,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 61,
-     "model_seconds": 4.6742,
+     "completion_tokens": 40,
+     "model_seconds": 4.9131,
      "prompt_tokens": 484,
      "stop": "done",
      "token_source": "provider",
@@ -984,7 +984,7 @@
      "new users: []"
     ],
     "result_bytes": 0,
-    "seconds": 4.6764,
+    "seconds": 4.9156,
     "shape": "C",
     "task": "t11",
     "tool_calls": 0,
@@ -998,13 +998,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 36,
+    "arg_bytes": 84,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 40,
-     "model_seconds": 5.6818,
-     "prompt_tokens": 4107,
+     "completion_tokens": 63,
+     "model_seconds": 9.1542,
+     "prompt_tokens": 4100,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -1012,15 +1012,14 @@
     },
     "passed": false,
     "reasons": [
-     "projects 4 name is 'Ops', expected 'Operations'",
-     "side effect: projects 1 changed (name)"
+     "projects 4 name is 'Ops', expected 'Operations'"
     ],
-    "result_bytes": 126,
-    "seconds": 5.6882,
+    "result_bytes": 49,
+    "seconds": 9.1606,
     "shape": "A",
     "task": "t12",
     "tool_calls": 1,
-    "tool_errors": 0
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -1034,8 +1033,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 44,
-     "model_seconds": 3.5202,
+     "completion_tokens": 45,
+     "model_seconds": 7.7429,
      "prompt_tokens": 2717,
      "stop": "done",
      "token_source": "provider",
@@ -1045,7 +1044,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 130,
-    "seconds": 3.528,
+    "seconds": 7.7516,
     "shape": "B",
     "task": "t12",
     "tool_calls": 1,
@@ -1063,8 +1062,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 11,
-     "model_seconds": 1.2003,
+     "completion_tokens": 19,
+     "model_seconds": 2.4686,
      "prompt_tokens": 469,
      "stop": "done",
      "token_source": "provider",
@@ -1076,7 +1075,7 @@
      "projects 4 name is 'Ops', expected 'Operations'"
     ],
     "result_bytes": 0,
-    "seconds": 1.2026,
+    "seconds": 2.4711,
     "shape": "C",
     "task": "t12",
     "tool_calls": 0,
@@ -1090,13 +1089,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 13,
+    "arg_bytes": 17,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 29,
-     "model_seconds": 4.808,
-     "prompt_tokens": 4091,
+     "completion_tokens": 40,
+     "model_seconds": 6.2127,
+     "prompt_tokens": 4088,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -1104,15 +1103,14 @@
     },
     "passed": false,
     "reasons": [
-     "users 8 active is True, expected False",
-     "side effect: users 1 changed (active)"
+     "users 8 active is True, expected False"
     ],
-    "result_bytes": 95,
-    "seconds": 4.8154,
+    "result_bytes": 48,
+    "seconds": 6.2194,
     "shape": "A",
     "task": "t13",
     "tool_calls": 1,
-    "tool_errors": 0
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -1127,7 +1125,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 35,
-     "model_seconds": 3.0402,
+     "model_seconds": 6.6034,
      "prompt_tokens": 2699,
      "stop": "done",
      "token_source": "provider",
@@ -1137,7 +1135,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 94,
-    "seconds": 3.0466,
+    "seconds": 6.611,
     "shape": "B",
     "task": "t13",
     "tool_calls": 1,
@@ -1151,28 +1149,28 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 83,
+    "arg_bytes": 0,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 61,
-     "model_seconds": 5.7547,
-     "prompt_tokens": 1014,
+     "completion_tokens": 28,
+     "model_seconds": 3.3386,
+     "prompt_tokens": 466,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 598,
-     "turns": 2
+     "tool_def_tokens": 299,
+     "turns": 1
     },
     "passed": false,
     "reasons": [
      "users 8 active is True, expected False"
     ],
-    "result_bytes": 140,
-    "seconds": 5.7596,
+    "result_bytes": 0,
+    "seconds": 3.3409,
     "shape": "C",
     "task": "t13",
-    "tool_calls": 1,
-    "tool_errors": 1
+    "tool_calls": 0,
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -1182,13 +1180,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 85,
+    "arg_bytes": 64,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 68,
-     "model_seconds": 8.5314,
-     "prompt_tokens": 4099,
+     "completion_tokens": 65,
+     "model_seconds": 9.3098,
+     "prompt_tokens": 4095,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -1199,7 +1197,7 @@
      "users 5 role is 'member', expected 'admin'"
     ],
     "result_bytes": 45,
-    "seconds": 8.539,
+    "seconds": 9.3163,
     "shape": "A",
     "task": "t14",
     "tool_calls": 1,
@@ -1218,7 +1216,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 47,
-     "model_seconds": 3.7595,
+     "model_seconds": 8.3775,
      "prompt_tokens": 2704,
      "stop": "done",
      "token_source": "provider",
@@ -1228,7 +1226,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 96,
-    "seconds": 3.7659,
+    "seconds": 8.3846,
     "shape": "B",
     "task": "t14",
     "tool_calls": 1,
@@ -1242,27 +1240,27 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 0,
+    "arg_bytes": 13,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 32,
-     "model_seconds": 2.4802,
-     "prompt_tokens": 466,
+     "completion_tokens": 55,
+     "model_seconds": 20.0989,
+     "prompt_tokens": 1387,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 299,
-     "turns": 1
+     "tool_def_tokens": 598,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
      "users 5 role is 'member', expected 'admin'"
     ],
-    "result_bytes": 0,
-    "seconds": 2.4825,
+    "result_bytes": 1863,
+    "seconds": 20.1046,
     "shape": "C",
     "task": "t14",
-    "tool_calls": 0,
+    "tool_calls": 1,
     "tool_errors": 0
    },
    "error": null,
@@ -1273,12 +1271,12 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 32,
+    "arg_bytes": 31,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 59,
-     "model_seconds": 7.3551,
+     "completion_tokens": 57,
+     "model_seconds": 8.4364,
      "prompt_tokens": 4101,
      "stop": "done",
      "token_source": "provider",
@@ -1289,8 +1287,8 @@
     "reasons": [
      "Grace Liu is not a member of Mobile App"
     ],
-    "result_bytes": 49,
-    "seconds": 7.3622,
+    "result_bytes": 47,
+    "seconds": 8.4432,
     "shape": "A",
     "task": "t15",
     "tool_calls": 1,
@@ -1309,7 +1307,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 27,
-     "model_seconds": 1.7211,
+     "model_seconds": 3.4267,
      "prompt_tokens": 1320,
      "stop": "done",
      "token_source": "provider",
@@ -1321,7 +1319,7 @@
      "Grace Liu is not a member of Mobile App"
     ],
     "result_bytes": 0,
-    "seconds": 1.7237,
+    "seconds": 3.4296,
     "shape": "B",
     "task": "t15",
     "tool_calls": 0,
@@ -1340,7 +1338,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 28,
-     "model_seconds": 2.2469,
+     "model_seconds": 3.2207,
      "prompt_tokens": 471,
      "stop": "done",
      "token_source": "provider",
@@ -1352,7 +1350,7 @@
      "Grace Liu is not a member of Mobile App"
     ],
     "result_bytes": 0,
-    "seconds": 2.2492,
+    "seconds": 3.2238,
     "shape": "C",
     "task": "t15",
     "tool_calls": 0,
@@ -1366,13 +1364,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 93,
+    "arg_bytes": 131,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 63,
-     "model_seconds": 7.6871,
-     "prompt_tokens": 4126,
+     "completion_tokens": 82,
+     "model_seconds": 11.6258,
+     "prompt_tokens": 4120,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -1380,15 +1378,14 @@
     },
     "passed": false,
     "reasons": [
-     "projects 3 owner_id is 1, expected 6",
-     "side effect: projects 5 changed (description, name, owner_id)"
+     "projects 3 owner_id is 1, expected 6"
     ],
-    "result_bytes": 125,
-    "seconds": 7.6941,
+    "result_bytes": 49,
+    "seconds": 11.632,
     "shape": "A",
     "task": "t16",
     "tool_calls": 1,
-    "tool_errors": 0
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -1397,14 +1394,14 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 0,
-    "arg_bytes": 70,
+    "api_calls": 3,
+    "arg_bytes": 79,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 106,
-     "model_seconds": 6.7753,
-     "prompt_tokens": 2709,
+     "completion_tokens": 59,
+     "model_seconds": 9.6603,
+     "prompt_tokens": 2733,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -1412,14 +1409,15 @@
     },
     "passed": false,
     "reasons": [
-     "projects 3 owner_id is 1, expected 6"
+     "projects 3 owner_id is 1, expected 6",
+     "side effect: projects 1 changed (members, name, owner_id)"
     ],
-    "result_bytes": 80,
-    "seconds": 6.7806,
+    "result_bytes": 132,
+    "seconds": 9.6678,
     "shape": "B",
     "task": "t16",
     "tool_calls": 1,
-    "tool_errors": 1
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -1434,7 +1432,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 33,
-     "model_seconds": 2.4823,
+     "model_seconds": 3.6889,
      "prompt_tokens": 471,
      "stop": "done",
      "token_source": "provider",
@@ -1446,7 +1444,7 @@
      "projects 3 owner_id is 1, expected 6"
     ],
     "result_bytes": 0,
-    "seconds": 2.4846,
+    "seconds": 3.6912,
     "shape": "C",
     "task": "t16",
     "tool_calls": 0,
@@ -1465,7 +1463,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 42,
-     "model_seconds": 6.5061,
+     "model_seconds": 7.0793,
      "prompt_tokens": 4148,
      "stop": "done",
      "token_source": "provider",
@@ -1477,7 +1475,7 @@
      "tasks 71 assignee_id is 2, expected 9"
     ],
     "result_bytes": 220,
-    "seconds": 6.5133,
+    "seconds": 7.0861,
     "shape": "A",
     "task": "t17",
     "tool_calls": 1,
@@ -1491,13 +1489,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 3,
-    "arg_bytes": 40,
+    "arg_bytes": 138,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 59,
-     "model_seconds": 4.2183,
-     "prompt_tokens": 2717,
+     "completion_tokens": 73,
+     "model_seconds": 10.9574,
+     "prompt_tokens": 2735,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -1507,8 +1505,8 @@
     "reasons": [
      "tasks 71 assignee_id is 2, expected 9"
     ],
-    "result_bytes": 104,
-    "seconds": 4.2252,
+    "result_bytes": 114,
+    "seconds": 10.9652,
     "shape": "B",
     "task": "t17",
     "tool_calls": 1,
@@ -1522,28 +1520,28 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 0,
+    "arg_bytes": 122,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 30,
-     "model_seconds": 2.3395,
-     "prompt_tokens": 468,
+     "completion_tokens": 98,
+     "model_seconds": 13.4803,
+     "prompt_tokens": 1617,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 299,
-     "turns": 1
+     "tool_def_tokens": 897,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "tasks 71 assignee_id is 2, expected 9"
     ],
-    "result_bytes": 0,
-    "seconds": 2.3417,
+    "result_bytes": 160,
+    "seconds": 13.6393,
     "shape": "C",
     "task": "t17",
-    "tool_calls": 0,
-    "tool_errors": 0
+    "tool_calls": 2,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -1552,31 +1550,32 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 2,
-    "arg_bytes": 157,
+    "api_calls": 5,
+    "arg_bytes": 369,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 125,
-     "model_seconds": 14.7464,
-     "prompt_tokens": 4217,
+     "completion_tokens": 338,
+     "model_seconds": 49.5058,
+     "prompt_tokens": 11489,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 4508,
-     "turns": 2
+     "tool_def_tokens": 11270,
+     "turns": 5
     },
     "passed": false,
     "reasons": [
      "wrong owner",
      "tasks in the new project: []",
-     "expected exactly one new task"
+     "expected exactly one new task",
+     "side effect: tasks 7 changed (description, priority, updated_at)"
     ],
-    "result_bytes": 145,
-    "seconds": 14.7559,
+    "result_bytes": 687,
+    "seconds": 49.5253,
     "shape": "A",
     "task": "t18",
-    "tool_calls": 2,
-    "tool_errors": 1
+    "tool_calls": 5,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -1585,27 +1584,29 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 13,
-    "arg_bytes": 419,
+    "api_calls": 7,
+    "arg_bytes": 145,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 212,
-     "model_seconds": 15.3068,
-     "prompt_tokens": 6119,
+     "completion_tokens": 117,
+     "model_seconds": 18.6419,
+     "prompt_tokens": 2857,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 4980,
-     "turns": 4
+     "tool_def_tokens": 2490,
+     "turns": 2
     },
-    "passed": true,
-    "reasons": [],
-    "result_bytes": 402,
-    "seconds": 15.3245,
+    "passed": false,
+    "reasons": [
+     "tasks in the new project: []"
+    ],
+    "result_bytes": 270,
+    "seconds": 18.6539,
     "shape": "B",
     "task": "t18",
-    "tool_calls": 4,
-    "tool_errors": 2
+    "tool_calls": 2,
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -1615,29 +1616,29 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 0,
+    "arg_bytes": 632,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 76,
-     "model_seconds": 5.9059,
-     "prompt_tokens": 494,
+     "completion_tokens": 265,
+     "model_seconds": 35.5335,
+     "prompt_tokens": 2654,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 299,
-     "turns": 1
+     "tool_def_tokens": 1196,
+     "turns": 4
     },
     "passed": false,
     "reasons": [
      "expected one new project named Security Review",
      "expected exactly one new task"
     ],
-    "result_bytes": 0,
-    "seconds": 5.9082,
+    "result_bytes": 420,
+    "seconds": 35.5463,
     "shape": "C",
     "task": "t18",
-    "tool_calls": 0,
-    "tool_errors": 0
+    "tool_calls": 3,
+    "tool_errors": 3
    },
    "error": null,
    "status": "done"
@@ -1646,28 +1647,26 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 1,
-    "arg_bytes": 36,
+    "api_calls": 2,
+    "arg_bytes": 73,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 57,
-     "model_seconds": 8.4776,
-     "prompt_tokens": 4185,
+     "completion_tokens": 78,
+     "model_seconds": 13.5148,
+     "prompt_tokens": 6468,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 4508,
-     "turns": 2
+     "tool_def_tokens": 6762,
+     "turns": 3
     },
-    "passed": false,
-    "reasons": [
-     "task 71 status is 'todo', expected 'in_progress'"
-    ],
-    "result_bytes": 268,
-    "seconds": 8.4844,
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 495,
+    "seconds": 13.5246,
     "shape": "A",
     "task": "t19",
-    "tool_calls": 1,
+    "tool_calls": 2,
     "tool_errors": 0
    },
    "error": null,
@@ -1682,8 +1681,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 55,
-     "model_seconds": 5.5262,
+     "completion_tokens": 70,
+     "model_seconds": 14.4522,
      "prompt_tokens": 4289,
      "stop": "done",
      "token_source": "provider",
@@ -1693,7 +1692,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 413,
-    "seconds": 5.5396,
+    "seconds": 14.4712,
     "shape": "B",
     "task": "t19",
     "tool_calls": 2,
@@ -1707,27 +1706,27 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 0,
+    "arg_bytes": 40,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 30,
-     "model_seconds": 2.5416,
-     "prompt_tokens": 479,
+     "completion_tokens": 69,
+     "model_seconds": 24.113,
+     "prompt_tokens": 2010,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 299,
-     "turns": 1
+     "tool_def_tokens": 897,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "task 71 status is 'todo', expected 'in_progress'"
     ],
-    "result_bytes": 0,
-    "seconds": 2.5438,
+    "result_bytes": 1931,
+    "seconds": 24.1215,
     "shape": "C",
     "task": "t19",
-    "tool_calls": 0,
+    "tool_calls": 2,
     "tool_errors": 0
    },
    "error": null,
@@ -1743,7 +1742,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 60,
-     "model_seconds": 8.0347,
+     "model_seconds": 9.0765,
      "prompt_tokens": 4123,
      "stop": "done",
      "token_source": "provider",
@@ -1755,7 +1754,7 @@
      "comment 17 body is 'Looks good to me.'"
     ],
     "result_bytes": 51,
-    "seconds": 8.0413,
+    "seconds": 9.0826,
     "shape": "A",
     "task": "t20",
     "tool_calls": 1,
@@ -1774,7 +1773,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 66,
-     "model_seconds": 5.0469,
+     "model_seconds": 10.772,
      "prompt_tokens": 2735,
      "stop": "done",
      "token_source": "provider",
@@ -1786,7 +1785,7 @@
      "comment 17 body is 'Looks good to me.'"
     ],
     "result_bytes": 48,
-    "seconds": 5.0526,
+    "seconds": 10.7783,
     "shape": "B",
     "task": "t20",
     "tool_calls": 1,
@@ -1805,7 +1804,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 20,
-     "model_seconds": 1.9615,
+     "model_seconds": 3.039,
      "prompt_tokens": 481,
      "stop": "done",
      "token_source": "provider",
@@ -1817,7 +1816,7 @@
      "comment 17 body is 'Looks good to me.'"
     ],
     "result_bytes": 0,
-    "seconds": 1.9637,
+    "seconds": 3.0421,
     "shape": "C",
     "task": "t20",
     "tool_calls": 0,
@@ -1830,14 +1829,14 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 0,
-    "arg_bytes": 40,
+    "api_calls": 2,
+    "arg_bytes": 36,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 128,
-     "model_seconds": 13.7763,
-     "prompt_tokens": 4114,
+     "completion_tokens": 66,
+     "model_seconds": 10.1489,
+     "prompt_tokens": 4162,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -1849,12 +1848,12 @@
      "comment 27 still exists",
      "comment 35 still exists"
     ],
-    "result_bytes": 72,
-    "seconds": 13.782,
+    "result_bytes": 98,
+    "seconds": 10.1572,
     "shape": "A",
     "task": "t21",
-    "tool_calls": 1,
-    "tool_errors": 1
+    "tool_calls": 2,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -1869,7 +1868,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 111,
-     "model_seconds": 9.5588,
+     "model_seconds": 21.521,
      "prompt_tokens": 4476,
      "stop": "done",
      "token_source": "provider",
@@ -1883,7 +1882,7 @@
      "side effect: comments 8 was deleted"
     ],
     "result_bytes": 407,
-    "seconds": 9.5692,
+    "seconds": 21.534,
     "shape": "B",
     "task": "t21",
     "tool_calls": 3,
@@ -1902,7 +1901,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 19,
-     "model_seconds": 1.8544,
+     "model_seconds": 2.9515,
      "prompt_tokens": 479,
      "stop": "done",
      "token_source": "provider",
@@ -1916,7 +1915,7 @@
      "comment 35 still exists"
     ],
     "result_bytes": 0,
-    "seconds": 1.8567,
+    "seconds": 2.9541,
     "shape": "C",
     "task": "t21",
     "tool_calls": 0,
@@ -1935,7 +1934,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 47,
-     "model_seconds": 6.1406,
+     "model_seconds": 7.0598,
      "prompt_tokens": 4083,
      "stop": "done",
      "token_source": "provider",
@@ -1947,7 +1946,7 @@
      "projects 3 status is 'active', expected 'archived'"
     ],
     "result_bytes": 49,
-    "seconds": 6.147,
+    "seconds": 7.0663,
     "shape": "A",
     "task": "t22",
     "tool_calls": 1,
@@ -1960,27 +1959,29 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 2,
-    "arg_bytes": 47,
+    "api_calls": 1,
+    "arg_bytes": 35,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 37,
-     "model_seconds": 3.1765,
-     "prompt_tokens": 2714,
+     "completion_tokens": 53,
+     "model_seconds": 8.0364,
+     "prompt_tokens": 2695,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
      "turns": 2
     },
-    "passed": true,
-    "reasons": [],
-    "result_bytes": 146,
-    "seconds": 3.1828,
+    "passed": false,
+    "reasons": [
+     "projects 3 status is 'active', expected 'archived'"
+    ],
+    "result_bytes": 50,
+    "seconds": 8.0432,
     "shape": "B",
     "task": "t22",
     "tool_calls": 1,
-    "tool_errors": 0
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -1995,7 +1996,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 23,
-     "model_seconds": 1.8714,
+     "model_seconds": 2.6849,
      "prompt_tokens": 466,
      "stop": "done",
      "token_source": "provider",
@@ -2007,7 +2008,7 @@
      "projects 3 status is 'active', expected 'archived'"
     ],
     "result_bytes": 0,
-    "seconds": 1.8737,
+    "seconds": 2.6874,
     "shape": "C",
     "task": "t22",
     "tool_calls": 0,
@@ -2025,8 +2026,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 244,
-     "model_seconds": 30.3488,
+     "completion_tokens": 213,
+     "model_seconds": 32.0021,
      "prompt_tokens": 4456,
      "stop": "done",
      "token_source": "provider",
@@ -2039,7 +2040,7 @@
      "side effect: tasks 1 changed (labels, updated_at)"
     ],
     "result_bytes": 574,
-    "seconds": 30.3604,
+    "seconds": 32.0123,
     "shape": "A",
     "task": "t23",
     "tool_calls": 3,
@@ -2057,8 +2058,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 102,
-     "model_seconds": 7.6207,
+     "completion_tokens": 103,
+     "model_seconds": 15.7048,
      "prompt_tokens": 2827,
      "stop": "done",
      "token_source": "provider",
@@ -2070,7 +2071,7 @@
      "expected exactly one new task in Website Relaunch, found 0"
     ],
     "result_bytes": 77,
-    "seconds": 7.6275,
+    "seconds": 15.7128,
     "shape": "B",
     "task": "t23",
     "tool_calls": 1,
@@ -2084,27 +2085,27 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 23,
+    "arg_bytes": 134,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 85,
-     "model_seconds": 17.3152,
-     "prompt_tokens": 1555,
+     "completion_tokens": 105,
+     "model_seconds": 31.1334,
+     "prompt_tokens": 2445,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 598,
-     "turns": 2
+     "tool_def_tokens": 897,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "expected exactly one new task in Website Relaunch, found 0"
     ],
-    "result_bytes": 1940,
-    "seconds": 17.3202,
+    "result_bytes": 2244,
+    "seconds": 31.1421,
     "shape": "C",
     "task": "t23",
-    "tool_calls": 1,
+    "tool_calls": 2,
     "tool_errors": 0
    },
    "error": null,
@@ -2114,14 +2115,14 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 3,
-    "arg_bytes": 99,
+    "api_calls": 2,
+    "arg_bytes": 88,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 106,
-     "model_seconds": 16.6685,
-     "prompt_tokens": 4362,
+     "completion_tokens": 91,
+     "model_seconds": 13.4937,
+     "prompt_tokens": 4196,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -2129,14 +2130,15 @@
     },
     "passed": false,
     "reasons": [
-     "comment author is 1, expected Diego Alvarez"
+     "tasks 9 assignee_id is 6, expected 2",
+     "expected exactly one new comment on task 9, found 0"
     ],
-    "result_bytes": 523,
-    "seconds": 16.6817,
+    "result_bytes": 90,
+    "seconds": 13.5021,
     "shape": "A",
     "task": "t24",
-    "tool_calls": 3,
-    "tool_errors": 0
+    "tool_calls": 2,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -2145,14 +2147,14 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 8,
-    "arg_bytes": 126,
+    "api_calls": 9,
+    "arg_bytes": 142,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 93,
-     "model_seconds": 7.4876,
-     "prompt_tokens": 2860,
+     "completion_tokens": 98,
+     "model_seconds": 17.3263,
+     "prompt_tokens": 2864,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -2161,7 +2163,7 @@
     "passed": true,
     "reasons": [],
     "result_bytes": 305,
-    "seconds": 7.4978,
+    "seconds": 17.3398,
     "shape": "B",
     "task": "t24",
     "tool_calls": 2,
@@ -2175,29 +2177,29 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 3341,
+    "arg_bytes": 408,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 1178,
-     "model_seconds": 98.8571,
-     "prompt_tokens": 13919,
+     "completion_tokens": 252,
+     "model_seconds": 29.907,
+     "prompt_tokens": 1731,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 3289,
-     "turns": 11
+     "tool_def_tokens": 897,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "tasks 9 assignee_id is 6, expected 2",
      "expected exactly one new comment on task 9, found 0"
     ],
-    "result_bytes": 822,
-    "seconds": 99.4387,
+    "result_bytes": 120,
+    "seconds": 29.9158,
     "shape": "C",
     "task": "t24",
-    "tool_calls": 10,
-    "tool_errors": 10
+    "tool_calls": 2,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -2206,31 +2208,32 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 3,
-    "arg_bytes": 106,
+    "api_calls": 6,
+    "arg_bytes": 274,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 103,
-     "model_seconds": 30.6625,
-     "prompt_tokens": 7616,
+     "completion_tokens": 233,
+     "model_seconds": 46.3782,
+     "prompt_tokens": 5188,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 6762,
-     "turns": 3
+     "tool_def_tokens": 4508,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
      "task 54 lacks label 'overdue'",
      "task 60 lacks label 'overdue'",
-     "side effect: tasks 13 changed (labels, updated_at)",
-     "side effect: tasks 19 changed (labels, updated_at)"
+     "side effect: tasks 1 changed (labels, updated_at)",
+     "side effect: tasks 2 changed (labels, updated_at)",
+     "side effect: tasks 3 changed (labels, updated_at)"
     ],
-    "result_bytes": 2162,
-    "seconds": 30.6754,
+    "result_bytes": 2491,
+    "seconds": 46.3948,
     "shape": "A",
     "task": "t25",
-    "tool_calls": 3,
+    "tool_calls": 6,
     "tool_errors": 0
    },
    "error": null,
@@ -2241,29 +2244,29 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 270,
+    "arg_bytes": 52,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 413,
-     "model_seconds": 27.186,
-     "prompt_tokens": 10869,
+     "completion_tokens": 1057,
+     "model_seconds": 110.3929,
+     "prompt_tokens": 2716,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 8715,
-     "turns": 7
+     "tool_def_tokens": 2490,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
      "task 54 lacks label 'overdue'",
      "task 60 lacks label 'overdue'"
     ],
-    "result_bytes": 486,
-    "seconds": 27.202,
+    "result_bytes": 81,
+    "seconds": 110.3986,
     "shape": "B",
     "task": "t25",
-    "tool_calls": 6,
-    "tool_errors": 6
+    "tool_calls": 1,
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -2273,28 +2276,28 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 177,
+    "arg_bytes": 420,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 610,
-     "model_seconds": 81.9021,
-     "prompt_tokens": 14910,
-     "stop": "done",
+     "completion_tokens": 570,
+     "model_seconds": 425.0271,
+     "prompt_tokens": 128385,
+     "stop": "max_turns",
      "token_source": "provider",
-     "tool_def_tokens": 2990,
-     "turns": 10
+     "tool_def_tokens": 8970,
+     "turns": 30
     },
     "passed": false,
     "reasons": [
      "task 54 lacks label 'overdue'",
      "task 60 lacks label 'overdue'"
     ],
-    "result_bytes": 5357,
-    "seconds": 81.9292,
+    "result_bytes": 28965,
+    "seconds": 425.1211,
     "shape": "C",
     "task": "t25",
-    "tool_calls": 9,
+    "tool_calls": 30,
     "tool_errors": 0
    },
    "error": null,
@@ -2304,29 +2307,32 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 1,
-    "arg_bytes": 46,
+    "api_calls": 9,
+    "arg_bytes": 370,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 51,
-     "model_seconds": 9.5659,
-     "prompt_tokens": 4277,
+     "completion_tokens": 292,
+     "model_seconds": 53.3451,
+     "prompt_tokens": 8104,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 4508,
-     "turns": 2
+     "tool_def_tokens": 6762,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "task 46 lacks label 'overdue'",
-     "task 60 lacks label 'overdue'"
+     "task 60 lacks label 'overdue'",
+     "side effect: tasks 1 changed (labels, updated_at)",
+     "side effect: tasks 2 changed (labels, updated_at)",
+     "side effect: tasks 3 changed (labels, updated_at)"
     ],
-    "result_bytes": 506,
-    "seconds": 9.5728,
+    "result_bytes": 2344,
+    "seconds": 53.3696,
     "shape": "A",
     "task": "t26",
-    "tool_calls": 1,
+    "tool_calls": 9,
     "tool_errors": 0
    },
    "error": null,
@@ -2341,8 +2347,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 70,
-     "model_seconds": 4.6836,
+     "completion_tokens": 52,
+     "model_seconds": 7.5998,
      "prompt_tokens": 2716,
      "stop": "done",
      "token_source": "provider",
@@ -2355,7 +2361,7 @@
      "task 60 lacks label 'overdue'"
     ],
     "result_bytes": 14,
-    "seconds": 4.6904,
+    "seconds": 7.6085,
     "shape": "B",
     "task": "t26",
     "tool_calls": 1,
@@ -2374,7 +2380,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 68,
-     "model_seconds": 15.4035,
+     "model_seconds": 25.1165,
      "prompt_tokens": 1502,
      "stop": "done",
      "token_source": "provider",
@@ -2387,7 +2393,7 @@
      "task 60 lacks label 'overdue'"
     ],
     "result_bytes": 1972,
-    "seconds": 15.4084,
+    "seconds": 25.1218,
     "shape": "C",
     "task": "t26",
     "tool_calls": 1,
@@ -2405,8 +2411,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 59,
-     "model_seconds": 26.4666,
+     "completion_tokens": 64,
+     "model_seconds": 21.6911,
      "prompt_tokens": 4910,
      "stop": "done",
      "token_source": "provider",
@@ -2421,7 +2427,7 @@
      "side effect: users 2 changed (active)"
     ],
     "result_bytes": 2294,
-    "seconds": 26.4756,
+    "seconds": 21.6997,
     "shape": "A",
     "task": "t27",
     "tool_calls": 2,
@@ -2440,7 +2446,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 105,
-     "model_seconds": 7.7202,
+     "model_seconds": 16.5586,
      "prompt_tokens": 2823,
      "stop": "done",
      "token_source": "provider",
@@ -2453,7 +2459,7 @@
      "task 42 assignee_id is 8, expected None"
     ],
     "result_bytes": 181,
-    "seconds": 7.7313,
+    "seconds": 16.5726,
     "shape": "B",
     "task": "t27",
     "tool_calls": 3,
@@ -2467,17 +2473,17 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 3930,
+    "arg_bytes": 467,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 1591,
-     "model_seconds": 182.399,
-     "prompt_tokens": 59085,
-     "stop": "max_turns",
+     "completion_tokens": 230,
+     "model_seconds": 27.4254,
+     "prompt_tokens": 1716,
+     "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 8970,
-     "turns": 30
+     "tool_def_tokens": 897,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
@@ -2485,12 +2491,12 @@
      "task 21 assignee_id is 8, expected None",
      "task 42 assignee_id is 8, expected None"
     ],
-    "result_bytes": 4200,
-    "seconds": 182.4748,
+    "result_bytes": 200,
+    "seconds": 27.4346,
     "shape": "C",
     "task": "t27",
-    "tool_calls": 30,
-    "tool_errors": 30
+    "tool_calls": 2,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -2499,18 +2505,18 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 2,
-    "arg_bytes": 110,
+    "api_calls": 1,
+    "arg_bytes": 55,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 138,
-     "model_seconds": 16.2888,
-     "prompt_tokens": 6305,
+     "completion_tokens": 82,
+     "model_seconds": 11.731,
+     "prompt_tokens": 4126,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 6762,
-     "turns": 3
+     "tool_def_tokens": 4508,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
@@ -2518,12 +2524,12 @@
      "task 53 priority is 'low', expected 'urgent'",
      "task 69 priority is 'low', expected 'urgent'"
     ],
-    "result_bytes": 146,
-    "seconds": 16.299,
+    "result_bytes": 73,
+    "seconds": 11.7372,
     "shape": "A",
     "task": "t28",
-    "tool_calls": 2,
-    "tool_errors": 2
+    "tool_calls": 1,
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -2533,17 +2539,17 @@
    "episode": {
     "agent": "model",
     "api_calls": 2,
-    "arg_bytes": 949,
+    "arg_bytes": 59,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 1068,
-     "model_seconds": 68.9376,
-     "prompt_tokens": 21856,
+     "completion_tokens": 74,
+     "model_seconds": 10.0526,
+     "prompt_tokens": 2711,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 14940,
-     "turns": 12
+     "tool_def_tokens": 2490,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
@@ -2551,12 +2557,12 @@
      "task 53 priority is 'low', expected 'urgent'",
      "task 69 priority is 'low', expected 'urgent'"
     ],
-    "result_bytes": 824,
-    "seconds": 68.9658,
+    "result_bytes": 14,
+    "seconds": 10.0605,
     "shape": "B",
     "task": "t28",
-    "tool_calls": 11,
-    "tool_errors": 10
+    "tool_calls": 1,
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -2566,17 +2572,17 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 554,
+    "arg_bytes": 5580,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 194,
-     "model_seconds": 17.323,
-     "prompt_tokens": 1872,
-     "stop": "done",
+     "completion_tokens": 1801,
+     "model_seconds": 291.1015,
+     "prompt_tokens": 62280,
+     "stop": "max_turns",
      "token_source": "provider",
-     "tool_def_tokens": 897,
-     "turns": 3
+     "tool_def_tokens": 8970,
+     "turns": 30
     },
     "passed": false,
     "reasons": [
@@ -2584,12 +2590,12 @@
      "task 53 priority is 'low', expected 'urgent'",
      "task 69 priority is 'low', expected 'urgent'"
     ],
-    "result_bytes": 276,
-    "seconds": 17.3299,
+    "result_bytes": 4200,
+    "seconds": 291.1959,
     "shape": "C",
     "task": "t28",
-    "tool_calls": 2,
-    "tool_errors": 2
+    "tool_calls": 30,
+    "tool_errors": 30
    },
    "error": null,
    "status": "done"
@@ -2604,7 +2610,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 43,
-     "model_seconds": 5.7981,
+     "model_seconds": 6.689,
      "prompt_tokens": 4095,
      "stop": "done",
      "token_source": "provider",
@@ -2621,7 +2627,7 @@
      "task 68 status is 'in_progress', expected 'done'"
     ],
     "result_bytes": 48,
-    "seconds": 5.8051,
+    "seconds": 6.6956,
     "shape": "A",
     "task": "t29",
     "tool_calls": 1,
@@ -2635,13 +2641,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 2,
-    "arg_bytes": 128,
+    "arg_bytes": 124,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 74,
-     "model_seconds": 5.1137,
-     "prompt_tokens": 2713,
+     "completion_tokens": 72,
+     "model_seconds": 10.0306,
+     "prompt_tokens": 2707,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -2657,7 +2663,7 @@
      "task 68 status is 'in_progress', expected 'done'"
     ],
     "result_bytes": 14,
-    "seconds": 5.1199,
+    "seconds": 10.0378,
     "shape": "B",
     "task": "t29",
     "tool_calls": 1,
@@ -2676,7 +2682,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 592,
-     "model_seconds": 287.2566,
+     "model_seconds": 430.0117,
      "prompt_tokens": 132575,
      "stop": "max_turns",
      "token_source": "provider",
@@ -2693,7 +2699,7 @@
      "task 68 status is 'in_progress', expected 'done'"
     ],
     "result_bytes": 30645,
-    "seconds": 287.3368,
+    "seconds": 430.1039,
     "shape": "C",
     "task": "t29",
     "tool_calls": 30,
@@ -2707,13 +2713,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 1,
-    "arg_bytes": 73,
+    "arg_bytes": 77,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 82,
-     "model_seconds": 9.8396,
-     "prompt_tokens": 4157,
+     "completion_tokens": 83,
+     "model_seconds": 12.0603,
+     "prompt_tokens": 4156,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -2727,7 +2733,7 @@
      "task 56 still has label 'docs'"
     ],
     "result_bytes": 102,
-    "seconds": 9.8488,
+    "seconds": 12.0688,
     "shape": "A",
     "task": "t30",
     "tool_calls": 2,
@@ -2740,18 +2746,18 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 2,
-    "arg_bytes": 272,
+    "api_calls": 0,
+    "arg_bytes": 128,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 376,
-     "model_seconds": 25.1323,
-     "prompt_tokens": 10767,
+     "completion_tokens": 188,
+     "model_seconds": 25.6239,
+     "prompt_tokens": 5724,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 8715,
-     "turns": 7
+     "tool_def_tokens": 4980,
+     "turns": 4
     },
     "passed": false,
     "reasons": [
@@ -2760,12 +2766,12 @@
      "task 36 still has label 'docs'",
      "task 56 still has label 'docs'"
     ],
-    "result_bytes": 419,
-    "seconds": 25.1487,
+    "result_bytes": 243,
+    "seconds": 25.6344,
     "shape": "B",
     "task": "t30",
-    "tool_calls": 6,
-    "tool_errors": 5
+    "tool_calls": 3,
+    "tool_errors": 3
    },
    "error": null,
    "status": "done"
@@ -2775,17 +2781,17 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 94,
+    "arg_bytes": 28,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 109,
-     "model_seconds": 19.0648,
-     "prompt_tokens": 2316,
+     "completion_tokens": 51,
+     "model_seconds": 7.3906,
+     "prompt_tokens": 1008,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 897,
-     "turns": 3
+     "tool_def_tokens": 598,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
@@ -2794,11 +2800,11 @@
      "task 36 still has label 'docs'",
      "task 56 still has label 'docs'"
     ],
-    "result_bytes": 2244,
-    "seconds": 19.0719,
+    "result_bytes": 68,
+    "seconds": 7.3961,
     "shape": "C",
     "task": "t30",
-    "tool_calls": 2,
+    "tool_calls": 1,
     "tool_errors": 0
    },
    "error": null,
@@ -2808,18 +2814,18 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 3,
-    "arg_bytes": 90,
+    "api_calls": 2,
+    "arg_bytes": 61,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 158,
-     "model_seconds": 41.0394,
-     "prompt_tokens": 8150,
+     "completion_tokens": 91,
+     "model_seconds": 27.1174,
+     "prompt_tokens": 5045,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 6762,
-     "turns": 3
+     "tool_def_tokens": 4508,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
@@ -2827,12 +2833,12 @@
      "task 71 assignee_id is 2, expected 3",
      "side effect: tasks 1 changed (assignee_id, updated_at)"
     ],
-    "result_bytes": 2649,
-    "seconds": 41.0517,
+    "result_bytes": 2586,
+    "seconds": 27.1268,
     "shape": "A",
     "task": "t31",
-    "tool_calls": 3,
-    "tool_errors": 1
+    "tool_calls": 2,
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -2842,13 +2848,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 3,
-    "arg_bytes": 102,
+    "arg_bytes": 127,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 77,
-     "model_seconds": 5.3665,
-     "prompt_tokens": 2723,
+     "completion_tokens": 83,
+     "model_seconds": 11.492,
+     "prompt_tokens": 2724,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -2860,7 +2866,7 @@
      "task 71 assignee_id is 2, expected 3"
     ],
     "result_bytes": 14,
-    "seconds": 5.3727,
+    "seconds": 11.5,
     "shape": "B",
     "task": "t31",
     "tool_calls": 1,
@@ -2874,29 +2880,29 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 42,
+    "arg_bytes": 568,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 96,
-     "model_seconds": 8.13,
-     "prompt_tokens": 1021,
+     "completion_tokens": 205,
+     "model_seconds": 45.8183,
+     "prompt_tokens": 4812,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 598,
-     "turns": 2
+     "tool_def_tokens": 1495,
+     "turns": 5
     },
     "passed": false,
     "reasons": [
      "task 4 assignee_id is 2, expected 3",
      "task 71 assignee_id is 2, expected 3"
     ],
-    "result_bytes": 68,
-    "seconds": 8.1351,
+    "result_bytes": 2364,
+    "seconds": 45.8334,
     "shape": "C",
     "task": "t31",
-    "tool_calls": 1,
-    "tool_errors": 0
+    "tool_calls": 4,
+    "tool_errors": 2
    },
    "error": null,
    "status": "done"
@@ -2906,13 +2912,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 2,
-    "arg_bytes": 40,
+    "arg_bytes": 41,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 61,
-     "model_seconds": 52.2406,
-     "prompt_tokens": 9556,
+     "completion_tokens": 59,
+     "model_seconds": 38.8062,
+     "prompt_tokens": 9558,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 6762,
@@ -2920,11 +2926,11 @@
     },
     "passed": false,
     "reasons": [
-     "comment author is 7, expected Priya Raman",
+     "comment author is 10, expected Priya Raman",
      "comment body '5' is not the overdue count"
     ],
-    "result_bytes": 4806,
-    "seconds": 52.2507,
+    "result_bytes": 4807,
+    "seconds": 38.8186,
     "shape": "A",
     "task": "t32",
     "tool_calls": 2,
@@ -2937,29 +2943,28 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 17,
-    "arg_bytes": 189,
+    "api_calls": 7,
+    "arg_bytes": 208,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 131,
-     "model_seconds": 39.288,
-     "prompt_tokens": 10344,
+     "completion_tokens": 134,
+     "model_seconds": 61.4426,
+     "prompt_tokens": 6515,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 4980,
-     "turns": 4
+     "tool_def_tokens": 3735,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
-     "expected exactly one new comment on task 1, found 0",
-     "side effect: tasks 46 changed (labels, updated_at)"
+     "expected exactly one new comment on task 1, found 0"
     ],
-    "result_bytes": 7212,
-    "seconds": 39.3116,
+    "result_bytes": 3540,
+    "seconds": 61.4592,
     "shape": "B",
     "task": "t32",
-    "tool_calls": 5,
+    "tool_calls": 3,
     "tool_errors": 2
    },
    "error": null,
@@ -2975,7 +2980,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 23,
-     "model_seconds": 2.2662,
+     "model_seconds": 3.6318,
      "prompt_tokens": 489,
      "stop": "done",
      "token_source": "provider",
@@ -2987,7 +2992,7 @@
      "expected exactly one new comment on task 1, found 0"
     ],
     "result_bytes": 0,
-    "seconds": 2.2684,
+    "seconds": 3.6346,
     "shape": "C",
     "task": "t32",
     "tool_calls": 0,
@@ -3000,28 +3005,28 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 0,
-    "arg_bytes": 2,
+    "api_calls": 1,
+    "arg_bytes": 4,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 62,
-     "model_seconds": 7.1141,
-     "prompt_tokens": 4089,
+     "completion_tokens": 135,
+     "model_seconds": 46.9943,
+     "prompt_tokens": 7876,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 4508,
-     "turns": 2
+     "tool_def_tokens": 6762,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "users 2 role is 'member', expected 'admin'"
     ],
-    "result_bytes": 63,
-    "seconds": 7.1196,
+    "result_bytes": 4797,
+    "seconds": 47.0031,
     "shape": "A",
     "task": "t33",
-    "tool_calls": 1,
+    "tool_calls": 2,
     "tool_errors": 1
    },
    "error": null,
@@ -3031,30 +3036,29 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 31,
-    "arg_bytes": 1487,
+    "api_calls": 6,
+    "arg_bytes": 144,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 903,
-     "model_seconds": 88.9624,
-     "prompt_tokens": 77276,
-     "stop": "max_turns",
+     "completion_tokens": 116,
+     "model_seconds": 39.8211,
+     "prompt_tokens": 8529,
+     "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 37350,
-     "turns": 30
+     "tool_def_tokens": 6225,
+     "turns": 5
     },
     "passed": false,
     "reasons": [
-     "users 2 role is 'member', expected 'admin'",
-     "side effect: new users rows [11]"
+     "users 2 role is 'member', expected 'admin'"
     ],
-    "result_bytes": 2440,
-    "seconds": 89.0614,
+    "result_bytes": 1946,
+    "seconds": 39.8395,
     "shape": "B",
     "task": "t33",
-    "tool_calls": 30,
-    "tool_errors": 26
+    "tool_calls": 4,
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -3068,8 +3072,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 50,
-     "model_seconds": 3.7068,
+     "completion_tokens": 26,
+     "model_seconds": 3.4411,
      "prompt_tokens": 475,
      "stop": "done",
      "token_source": "provider",
@@ -3081,7 +3085,7 @@
      "users 2 role is 'member', expected 'admin'"
     ],
     "result_bytes": 0,
-    "seconds": 3.7089,
+    "seconds": 3.4436,
     "shape": "C",
     "task": "t33",
     "tool_calls": 0,
@@ -3099,9 +3103,9 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 101,
-     "model_seconds": 57.4547,
-     "prompt_tokens": 9615,
+     "completion_tokens": 70,
+     "model_seconds": 41.2729,
+     "prompt_tokens": 9613,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 6762,
@@ -3112,7 +3116,7 @@
      "expected exactly one new task in Ops, found 0"
     ],
     "result_bytes": 4940,
-    "seconds": 57.4654,
+    "seconds": 41.2828,
     "shape": "A",
     "task": "t34",
     "tool_calls": 2,
@@ -3125,30 +3129,37 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 17,
-    "arg_bytes": 953,
+    "api_calls": 35,
+    "arg_bytes": 248,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 609,
-     "model_seconds": 57.0261,
-     "prompt_tokens": 23542,
+     "completion_tokens": 163,
+     "model_seconds": 59.194,
+     "prompt_tokens": 5695,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 12450,
-     "turns": 10
+     "tool_def_tokens": 3735,
+     "turns": 3
     },
     "passed": false,
     "reasons": [
      "expected exactly one new task in Ops, found 0",
-     "side effect: tasks 5 changed (due, updated_at)"
+     "side effect: tasks 5 changed (description, due, labels, title, updated_at)",
+     "side effect: tasks 19 changed (description, due, title, updated_at)",
+     "side effect: tasks 31 changed (description, due, priority, title, updated_at)",
+     "side effect: tasks 37 changed (description, due, labels, priority, title, updated_at)",
+     "side effect: tasks 44 changed (due, priority, title, updated_at)",
+     "side effect: tasks 49 changed (due, labels, title, updated_at)",
+     "side effect: tasks 56 changed (description, due, priority, title, updated_at)",
+     "side effect: tasks 59 changed (description, due, labels, priority, title, updated_at)"
     ],
-    "result_bytes": 4040,
-    "seconds": 57.0633,
+    "result_bytes": 3124,
+    "seconds": 59.2245,
     "shape": "B",
     "task": "t34",
-    "tool_calls": 10,
-    "tool_errors": 6
+    "tool_calls": 2,
+    "tool_errors": 0
    },
    "error": null,
    "status": "done"
@@ -3158,27 +3169,27 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 13,
+    "arg_bytes": 396,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 1043,
-     "model_seconds": 85.8944,
-     "prompt_tokens": 1445,
+     "completion_tokens": 1404,
+     "model_seconds": 425.4881,
+     "prompt_tokens": 43197,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 598,
-     "turns": 2
+     "tool_def_tokens": 4186,
+     "turns": 14
     },
     "passed": false,
     "reasons": [
      "expected exactly one new task in Ops, found 0"
     ],
-    "result_bytes": 1863,
-    "seconds": 85.8987,
+    "result_bytes": 19372,
+    "seconds": 425.5348,
     "shape": "C",
     "task": "t34",
-    "tool_calls": 1,
+    "tool_calls": 13,
     "tool_errors": 0
    },
    "error": null,
@@ -3188,14 +3199,14 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 3,
-    "arg_bytes": 84,
+    "api_calls": 4,
+    "arg_bytes": 97,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 87,
-     "model_seconds": 37.7638,
-     "prompt_tokens": 5292,
+     "completion_tokens": 111,
+     "model_seconds": 35.8143,
+     "prompt_tokens": 5400,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 4508,
@@ -3204,13 +3215,13 @@
     "passed": false,
     "reasons": [
      "comment author is 2, expected Priya Raman",
-     "comment body 'Project Name' is not the busiest project's name"
+     "comment body 'ProjectName' is not the busiest project's name"
     ],
-    "result_bytes": 3237,
-    "seconds": 37.7769,
+    "result_bytes": 3456,
+    "seconds": 35.8272,
     "shape": "A",
     "task": "t35",
-    "tool_calls": 3,
+    "tool_calls": 4,
     "tool_errors": 0
    },
    "error": null,
@@ -3220,27 +3231,29 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 7,
-    "arg_bytes": 222,
+    "api_calls": 27,
+    "arg_bytes": 845,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 159,
-     "model_seconds": 14.3125,
-     "prompt_tokens": 4765,
+     "completion_tokens": 594,
+     "model_seconds": 116.6833,
+     "prompt_tokens": 44208,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 3735,
-     "turns": 3
+     "tool_def_tokens": 26145,
+     "turns": 21
     },
-    "passed": true,
-    "reasons": [],
-    "result_bytes": 641,
-    "seconds": 14.3281,
+    "passed": false,
+    "reasons": [
+     "expected exactly one new comment on task 71, found 0"
+    ],
+    "result_bytes": 1590,
+    "seconds": 116.7607,
     "shape": "B",
     "task": "t35",
-    "tool_calls": 5,
-    "tool_errors": 3
+    "tool_calls": 21,
+    "tool_errors": 14
    },
    "error": null,
    "status": "done"
@@ -3255,7 +3268,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 14,
-     "model_seconds": 1.8538,
+     "model_seconds": 2.8601,
      "prompt_tokens": 493,
      "stop": "done",
      "token_source": "provider",
@@ -3267,7 +3280,7 @@
      "expected exactly one new comment on task 71, found 0"
     ],
     "result_bytes": 0,
-    "seconds": 1.8563,
+    "seconds": 2.863,
     "shape": "C",
     "task": "t35",
     "tool_calls": 0,
@@ -3285,8 +3298,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 69,
-     "model_seconds": 52.8577,
+     "completion_tokens": 72,
+     "model_seconds": 39.9636,
      "prompt_tokens": 9604,
      "stop": "done",
      "token_source": "provider",
@@ -3299,7 +3312,7 @@
      "side effect: tasks 22 changed (updated_at)"
     ],
     "result_bytes": 4956,
-    "seconds": 52.8679,
+    "seconds": 39.974,
     "shape": "A",
     "task": "t36",
     "tool_calls": 2,
@@ -3317,8 +3330,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 73,
-     "model_seconds": 23.1403,
+     "completion_tokens": 69,
+     "model_seconds": 63.2356,
      "prompt_tokens": 6870,
      "stop": "done",
      "token_source": "provider",
@@ -3331,7 +3344,7 @@
      "side effect: tasks 22 changed (updated_at)"
     ],
     "result_bytes": 4560,
-    "seconds": 23.1535,
+    "seconds": 63.2516,
     "shape": "B",
     "task": "t36",
     "tool_calls": 2,
@@ -3345,27 +3358,27 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 119,
+    "arg_bytes": 327,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 214,
-     "model_seconds": 88.4689,
-     "prompt_tokens": 16558,
+     "completion_tokens": 617,
+     "model_seconds": 481.5585,
+     "prompt_tokens": 94864,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 2392,
-     "turns": 8
+     "tool_def_tokens": 5980,
+     "turns": 20
     },
     "passed": false,
     "reasons": [
      "tasks 19 priority is 'medium', expected 'urgent'"
     ],
-    "result_bytes": 12864,
-    "seconds": 88.4902,
+    "result_bytes": 33763,
+    "seconds": 481.6182,
     "shape": "C",
     "task": "t36",
-    "tool_calls": 7,
+    "tool_calls": 19,
     "tool_errors": 0
    },
    "error": null,
@@ -3375,30 +3388,29 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 2,
-    "arg_bytes": 65,
+    "api_calls": 1,
+    "arg_bytes": 52,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 90,
-     "model_seconds": 33.0279,
-     "prompt_tokens": 7983,
+     "completion_tokens": 51,
+     "model_seconds": 8.2444,
+     "prompt_tokens": 4131,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 6762,
-     "turns": 3
+     "tool_def_tokens": 4508,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
      "task 11 due is None, expected '2026-04-30'",
-     "task 27 due is None, expected '2026-04-30'",
-     "side effect: tasks 19 changed (due, updated_at)"
+     "task 27 due is None, expected '2026-04-30'"
     ],
-    "result_bytes": 2586,
-    "seconds": 33.0377,
+    "result_bytes": 48,
+    "seconds": 8.2513,
     "shape": "A",
     "task": "t37",
-    "tool_calls": 2,
+    "tool_calls": 1,
     "tool_errors": 0
    },
    "error": null,
@@ -3409,13 +3421,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 2,
-    "arg_bytes": 141,
+    "arg_bytes": 130,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 89,
-     "model_seconds": 6.4933,
-     "prompt_tokens": 2750,
+     "completion_tokens": 85,
+     "model_seconds": 12.5066,
+     "prompt_tokens": 2748,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -3427,7 +3439,7 @@
      "task 27 due is None, expected '2026-04-30'"
     ],
     "result_bytes": 14,
-    "seconds": 6.5,
+    "seconds": 12.5136,
     "shape": "B",
     "task": "t37",
     "tool_calls": 1,
@@ -3441,28 +3453,28 @@
    "episode": {
     "agent": "model",
     "api_calls": 0,
-    "arg_bytes": 65,
+    "arg_bytes": 117,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 91,
-     "model_seconds": 17.6671,
-     "prompt_tokens": 3491,
+     "completion_tokens": 157,
+     "model_seconds": 69.6619,
+     "prompt_tokens": 9398,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 1196,
-     "turns": 4
+     "tool_def_tokens": 2093,
+     "turns": 7
     },
     "passed": false,
     "reasons": [
      "task 11 due is None, expected '2026-04-30'",
      "task 27 due is None, expected '2026-04-30'"
     ],
-    "result_bytes": 1999,
-    "seconds": 17.6775,
+    "result_bytes": 5793,
+    "seconds": 69.6828,
     "shape": "C",
     "task": "t37",
-    "tool_calls": 3,
+    "tool_calls": 6,
     "tool_errors": 0
    },
    "error": null,
@@ -3472,18 +3484,18 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 1,
-    "arg_bytes": 40,
+    "api_calls": 0,
+    "arg_bytes": 0,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 85,
-     "model_seconds": 9.7529,
-     "prompt_tokens": 4110,
+     "completion_tokens": 30,
+     "model_seconds": 4.1651,
+     "prompt_tokens": 2027,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 4508,
-     "turns": 2
+     "tool_def_tokens": 2254,
+     "turns": 1
     },
     "passed": false,
     "reasons": [
@@ -3492,11 +3504,11 @@
      "task 59 lacks label 'customer'",
      "task 69 lacks label 'customer'"
     ],
-    "result_bytes": 48,
-    "seconds": 9.7591,
+    "result_bytes": 0,
+    "seconds": 4.1684,
     "shape": "A",
     "task": "t38",
-    "tool_calls": 1,
+    "tool_calls": 0,
     "tool_errors": 0
    },
    "error": null,
@@ -3507,12 +3519,12 @@
    "episode": {
     "agent": "model",
     "api_calls": 3,
-    "arg_bytes": 823,
+    "arg_bytes": 825,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 363,
-     "model_seconds": 27.0227,
+     "completion_tokens": 393,
+     "model_seconds": 56.773,
      "prompt_tokens": 18070,
      "stop": "done",
      "token_source": "provider",
@@ -3527,7 +3539,7 @@
      "task 69 lacks label 'customer'"
     ],
     "result_bytes": 419,
-    "seconds": 27.0497,
+    "seconds": 56.8036,
     "shape": "B",
     "task": "t38",
     "tool_calls": 10,
@@ -3540,18 +3552,18 @@
    "attempts": 1,
    "episode": {
     "agent": "model",
-    "api_calls": 0,
-    "arg_bytes": 320,
+    "api_calls": 1,
+    "arg_bytes": 471,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 131,
-     "model_seconds": 11.5625,
-     "prompt_tokens": 1704,
+     "completion_tokens": 166,
+     "model_seconds": 23.4167,
+     "prompt_tokens": 1134,
      "stop": "done",
      "token_source": "provider",
-     "tool_def_tokens": 897,
-     "turns": 3
+     "tool_def_tokens": 598,
+     "turns": 2
     },
     "passed": false,
     "reasons": [
@@ -3560,12 +3572,12 @@
      "task 59 lacks label 'customer'",
      "task 69 lacks label 'customer'"
     ],
-    "result_bytes": 120,
-    "seconds": 11.5709,
+    "result_bytes": 74,
+    "seconds": 23.4912,
     "shape": "C",
     "task": "t38",
-    "tool_calls": 2,
-    "tool_errors": 2
+    "tool_calls": 1,
+    "tool_errors": 1
    },
    "error": null,
    "status": "done"
@@ -3575,13 +3587,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 3,
-    "arg_bytes": 254,
+    "arg_bytes": 242,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 241,
-     "model_seconds": 28.9728,
-     "prompt_tokens": 6694,
+     "completion_tokens": 176,
+     "model_seconds": 27.241,
+     "prompt_tokens": 6670,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 6762,
@@ -3589,11 +3601,11 @@
     },
     "passed": false,
     "reasons": [
-     "comment author is 2, expected Priya Raman",
-     "comment body '1,2,3,4,5' is not the urgent open ids"
+     "comment author is 3, expected Priya Raman",
+     "comment body '1,2' is not the urgent open ids"
     ],
-    "result_bytes": 363,
-    "seconds": 28.9892,
+    "result_bytes": 357,
+    "seconds": 27.2581,
     "shape": "A",
     "task": "t39",
     "tool_calls": 6,
@@ -3607,13 +3619,13 @@
    "episode": {
     "agent": "model",
     "api_calls": 8,
-    "arg_bytes": 147,
+    "arg_bytes": 146,
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 157,
-     "model_seconds": 12.1454,
-     "prompt_tokens": 2964,
+     "completion_tokens": 153,
+     "model_seconds": 25.4552,
+     "prompt_tokens": 2959,
      "stop": "done",
      "token_source": "provider",
      "tool_def_tokens": 2490,
@@ -3624,7 +3636,7 @@
      "expected exactly one new comment on task 2, found 0"
     ],
     "result_bytes": 362,
-    "seconds": 12.1569,
+    "seconds": 25.47,
     "shape": "B",
     "task": "t39",
     "tool_calls": 3,
@@ -3642,8 +3654,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 72,
-     "model_seconds": 5.8294,
+     "completion_tokens": 84,
+     "model_seconds": 10.3819,
      "prompt_tokens": 505,
      "stop": "done",
      "token_source": "provider",
@@ -3655,7 +3667,7 @@
      "expected exactly one new comment on task 2, found 0"
     ],
     "result_bytes": 0,
-    "seconds": 5.8316,
+    "seconds": 10.3843,
     "shape": "C",
     "task": "t39",
     "tool_calls": 0,
@@ -3674,7 +3686,7 @@
     "extra": {
      "bad_tool_calls": 0,
      "completion_tokens": 97,
-     "model_seconds": 15.4665,
+     "model_seconds": 16.4832,
      "prompt_tokens": 4356,
      "stop": "done",
      "token_source": "provider",
@@ -3687,7 +3699,7 @@
      "Ravi Patel is not in Data Platform"
     ],
     "result_bytes": 440,
-    "seconds": 15.4778,
+    "seconds": 16.4942,
     "shape": "A",
     "task": "t40",
     "tool_calls": 3,
@@ -3705,8 +3717,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 161,
-     "model_seconds": 12.4437,
+     "completion_tokens": 172,
+     "model_seconds": 27.6207,
      "prompt_tokens": 2951,
      "stop": "done",
      "token_source": "provider",
@@ -3720,7 +3732,7 @@
      "side effect: projects 1 changed (members)"
     ],
     "result_bytes": 334,
-    "seconds": 12.4558,
+    "seconds": 27.6352,
     "shape": "B",
     "task": "t40",
     "tool_calls": 3,
@@ -3738,8 +3750,8 @@
     "error": null,
     "extra": {
      "bad_tool_calls": 0,
-     "completion_tokens": 47,
-     "model_seconds": 4.2233,
+     "completion_tokens": 37,
+     "model_seconds": 5.6991,
      "prompt_tokens": 501,
      "stop": "done",
      "token_source": "provider",
@@ -3751,7 +3763,7 @@
      "expected one new user Ravi Patel"
     ],
     "result_bytes": 0,
-    "seconds": 4.2257,
+    "seconds": 5.7017,
     "shape": "C",
     "task": "t40",
     "tool_calls": 0,
@@ -3762,7 +3774,7 @@
   }
  },
  "meta": {
-  "created": "2026-12-07",
+  "created": "2026-12-08",
   "lane": "ollama",
   "max_tokens": 1024,
   "max_turns": 30,
