@@ -108,7 +108,7 @@ def _prose(text: str) -> str:
 
 
 def _docs() -> list[Path]:
-    skip = {"BUILD_PROMPT.md", "DEMO.md"}
+    skip = {"BUILD_PROMPT.md", "UPGRADE_PROMPT.md", "DEMO.md"}
     files = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "CHANGELOG.md", ROOT / "PROJECT_CONTEXT.md"]
     files += sorted(ROOT.glob("docs/**/*.md"))
     files += [ROOT / f for f in ("DECISIONS.md", "HANDOVER.md", "BLOCKERS.md", "PROGRESS.md") if (ROOT / f).exists()]

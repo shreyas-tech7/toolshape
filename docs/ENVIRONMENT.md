@@ -27,3 +27,21 @@ No model provider key is set.
 
 - Everything except record mode runs here.
 - Record mode against a real model cannot run here. It is tested against a local fake provider. See BLOCKERS.md.
+
+## Host probes, 2026-12-07 (v2, first session)
+
+Probed once each with `curl -sS -o /dev/null -w '%{http_code}' -m 10`. The v1 build saw 403 on the model hosts. This session got answers, so v1's limits no longer apply to these hosts. Real-model runs still happen in GitHub Actions, as the upgrade brief says.
+
+| Host | Result |
+| --- | --- |
+| api.groq.com | 200 |
+| openrouter.ai | 200 |
+| huggingface.co | 200 |
+| registry.ollama.ai | 404 on the root path, which means it answers. Manifests for `qwen2.5:3b`, `qwen2.5:7b`, `llama3.2:3b` and `qwen3:4b` returned 200 |
+| api.osv.dev | 404 on the root path, which means it answers |
+| semgrep.dev | 200 |
+| pypi.org | 200 |
+| registry.hub.docker.com | 200 (used to pin the Ollama container image) |
+| github.com releases of other repos | refused by the session's GitHub scope |
+
+This session's machine: Python 3.13, uv, Go 1.24, Node 22, 4 CPUs.

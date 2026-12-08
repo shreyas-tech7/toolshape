@@ -183,15 +183,114 @@ def wins_table(oracle: dict, run: dict) -> str:
     return "\n".join(rows)
 
 
-def model_status(record_state: Path | None) -> str:
-    if record_state and Path(record_state).exists():
-        run = load(record_state)
-        return cost_table(run, source=str(record_state), note="A real model, recorded with `toolcut record`.")
+def record_run(root: Path) -> dict | None:
+    """The newest run under results/record/: its status.json and the merged state of each model and seed."""
+    found = [(load(p)["finished"], p.parent.name, p.parent) for p in (root / "results" / "record").glob("*/status.json")]
+    if not found:
+        return None
+    _, _, d = max(found)
+    return {"run_id": d.name, "dir": d, "status": load(d / "status.json"), "groups": [load(p) for p in sorted(d.glob("*/state.json"))]}
+
+
+def _model_eps(run: dict) -> dict[str, dict[str, dict]]:
+    """model tag -> shape -> {"done": [episodes], "planned": n}"""
+    out: dict[str, dict[str, dict]] = defaultdict(lambda: defaultdict(lambda: {"done": [], "planned": 0}))
+    for g in run["groups"]:
+        for key, it in g["items"].items():
+            cell = out[g["meta"]["model"]][key.split("|")[1]]
+            cell["planned"] += 1
+            if it["status"] == "done":
+                cell["done"].append(it["episode"])
+    return out
+
+
+def _task_means(eps: list[dict], f) -> list[float]:
+    """One value per task: the mean of f over that task's episodes. A task is the unit, not an episode, because repeats of a task
+    with the same model are not independent."""
+    by_task: dict[str, list[float]] = defaultdict(list)
+    for e in eps:
+        by_task[e["task"]].append(float(f(e)))
+    return [sum(v) / len(v) for _, v in sorted(by_task.items())]
+
+
+def _pass_ci(eps: list[dict]) -> tuple[float, float, float]:
+    """Pass rate over tasks, each task scored by its pass rate across seeds, with a Wilson interval on the number of tasks."""
+    rates = _task_means(eps, lambda e: e["passed"])
+    lo, hi = wilson(sum(rates), len(rates))
+    return sum(rates) / len(rates), lo, hi
+
+
+def _digest(d: str) -> str:
+    return d.removeprefix("sha256:")[:12]
+
+
+def model_table(run: dict) -> str:
+    cells = _model_eps(run)
+    rows = ["| Model | Shape | Episodes | Pass rate [95% CI] | Tool calls per task [95% CI] | Input tokens per task [95% CI] | Output tokens per task | Seconds per task |",
+            "|---|---|---:|---|---|---|---:|---:|"]
+    for model in sorted(cells):
+        for k in SHAPES:
+            c = cells[model].get(k)
+            if not c or not c["done"]:
+                continue
+            ts = c["done"]
+            calls = bootstrap_mean(_task_means(ts, lambda e: e["tool_calls"]))
+            inp = bootstrap_mean(_task_means(ts, lambda e: e["extra"]["prompt_tokens"]))
+            out = sum(e["extra"]["completion_tokens"] for e in ts) / len(ts)
+            rate, plo, phi = _pass_ci(ts)
+            secs = sum(e["seconds"] for e in ts) / len(ts)
+            n = f"{len(ts)}" if len(ts) == c["planned"] else f"{len(ts)} of {c['planned']}"
+            rows.append(f"| {model} | {SHAPE_NAMES[k]} | {n} | {rate * 100:.0f}% [{plo * 100:.0f}%, {phi * 100:.0f}%] | {_ci(*calls)} | {_ci(*inp, nd=0)} "
+                        f"| {_fmt(out, 0)} | {secs:.0f} |")
+    metas = [g["meta"] for g in run["groups"]]
+    models = sorted({(m["model"], m.get("model_digest", "")) for m in metas})
+    seeds = sorted({m.get("seed") for m in metas if m.get("seed") is not None})
+    first = metas[0]
+    src = {e["extra"].get("token_source") for m in cells.values() for c in m.values() for e in c["done"]}
+    st = run["status"]
+    unfinished = [j for j in st["jobs"] if j["result"] != "success" or j["failed"] or j["pending"]]
+    seed_text = " and ".join(map(str, seeds)) if len(seeds) <= 2 else ", ".join(map(str, seeds))
+    models_text = ", ".join(f"`{t}` (digest {_digest(d) or 'unknown'})" for t, d in models)
+    tokens_text = "the usage field of each Ollama response" if src == {"provider"} else "the provider where given and bytes / 4 otherwise"
+    rows.append("")
+    rows.append(f"Source: `results/record/{run['run_id']}/`, finished {st['finished'][:10]}, lane {first['provider']} over MCP stdio, "
+                f"models {models_text}, seeds {seed_text}, temperature {first['temperature']}, "
+                f"context length {first['num_ctx']}, at most {first.get('max_tokens') or 'unlimited'} tokens per reply. "
+                f"The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means ({BOOT_N:,} resamples, seed {BOOT_SEED}). "
+                f"Tokens come from {tokens_text}. "
+                "Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. "
+                "The numbers describe these models only and do not rank the shapes for other models.")
+    if unfinished:
+        rows.append("")
+        rows.append(f"{len(unfinished)} of {len(st['jobs'])} jobs did not finish cleanly. See `results/record/{run['run_id']}/status.json`.")
+    return "\n".join(rows)
+
+
+def model_status(root: Path) -> str:
+    run = record_run(root)
+    if run:
+        return model_table(run)
+    state = root / "runs" / "model" / "state.json"
+    if state.exists():
+        return cost_table(load(state), source=str(state.relative_to(root)), note="A real model, recorded with `toolcut record`.")
     return ("No run with a real model yet. The build machine had no provider key and could not reach api.groq.com or openrouter.ai "
             "(see `BLOCKERS.md`). `docs/HUMAN_STEPS.md` gives the two commands that record one.")
 
 
-def status_line(sizes: dict, oracle: dict, has_model: bool = False) -> str:
+def real_headline(run: dict) -> str:
+    parts = []
+    for model, shapes in sorted(_model_eps(run).items()):
+        per = []
+        for k in SHAPES:
+            done = shapes.get(k, {}).get("done", [])
+            if done:
+                rate, lo, hi = _pass_ci(done)
+                per.append(f"{k} {rate * 100:.0f}% [{lo * 100:.0f}%, {hi * 100:.0f}%]")
+        parts.append(f"`{model}` passes " + ", ".join(per))
+    return "Real open models ran over MCP in GitHub Actions on " + run["status"]["finished"][:10] + ". " + " ".join(p + "." for p in parts)
+
+
+def status_line(sizes: dict, oracle: dict, run: dict | None = None) -> str:
     orc = [e for e in oracle["episodes"] if e["agent"] == "oracle"]
     wrong = [e for e in oracle["episodes"] if e["agent"] != "oracle"]
     n = oracle["meta"]["tasks"]
@@ -199,10 +298,10 @@ def status_line(sizes: dict, oracle: dict, has_model: bool = False) -> str:
     solved = f"{per['A']} of {n} tasks in every shape" if len(set(per.values())) == 1 else ", ".join(f"{v} of {n} in {k}" for k, v in per.items())
     a, c = sizes["shapes"]["A"]["bytes"], sizes["shapes"]["C"]["bytes"]
     version = __version__.replace("rc", "-rc")
-    return (f"**Status:** v{version}, a release candidate. The oracle solves {solved} and the wrong agents solve "
-            f"{sum(e['passed'] for e in wrong)} of {len(wrong)}. Shape C's tool list is {c:,} bytes against {a:,} for shape A. "
-            + ("A run with a real model is in the Results part." if has_model else
-               "No real model has run yet, so the model results are blocked (see Limits)."))
+    scripted = f"The oracle solves {solved} and the wrong agents solve {sum(e['passed'] for e in wrong)} of {len(wrong)}. "
+    head = f"{real_headline(run)} The scripted {scripted[4:]}" if run else scripted
+    return (f"**Status:** v{version}, a release candidate. {head}Shape C's tool list is {c:,} bytes against {a:,} for shape A. "
+            + ("" if run else "No real model has run yet, so the model results are blocked (see Limits)."))
 
 
 def facts_line(sizes: dict) -> str:
@@ -220,7 +319,7 @@ def sections(root: Path) -> dict[str, str]:
     oracle = load(res / "oracle.json")
     run = load(root / "runs" / "scripted" / "state.json")
     return {
-        "status": status_line(sizes, oracle, (root / "runs" / "model" / "state.json").exists()),
+        "status": status_line(sizes, oracle, record_run(root)),
         "facts": facts_line(sizes),
         "sizes": sizes_table(sizes),
         "results": oracle_table(oracle),
@@ -228,7 +327,7 @@ def sections(root: Path) -> dict[str, str]:
         "paired": paired_table(oracle, run),
         "wins": wins_table(oracle, run),
         "per_task": per_task_table(oracle, run),
-        "model": model_status(root / "runs" / "model" / "state.json"),
+        "model": model_status(root),
     }
 
 

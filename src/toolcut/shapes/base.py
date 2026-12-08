@@ -3,9 +3,17 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 
 from ..taskdesk.client import TaskDeskError
+
+_SUGGESTION = re.compile(r"\. Did you mean '[^']*'\?$")
+
+
+def _plain(text: str) -> str:
+    """Drop the spelling hint that Python 3.13 adds to some TypeError text, so replay matches on any version."""
+    return _SUGGESTION.sub("", text)
 
 
 @dataclass
@@ -45,7 +53,7 @@ class Shape:
         except TaskDeskError as e:
             return ToolResult(json.dumps({"error": e.message, "status": e.status}), True)
         except (TypeError, ValueError, KeyError) as e:
-            return ToolResult(json.dumps({"error": str(e)}), True)
+            return ToolResult(json.dumps({"error": _plain(str(e))}), True)
         if isinstance(out, ToolResult):
             return out
         return ToolResult(json.dumps(out, separators=(",", ":")))

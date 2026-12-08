@@ -113,15 +113,29 @@ def render() -> bytes:
     img.centered("ONE TOOL PER ENDPOINT, TASK-SIZED TOOLS, OR SEARCH PLUS RUN CODE", 375, 3, MUTED)
     img.centered(f"TOOL DEFINITION BYTES: A {sizes['A']['bytes']:,}, B {sizes['B']['bytes']:,}, C {sizes['C']['bytes']:,}", 450, 3, ACCENT)
     img.centered(f"ORACLE: {passed} OF {len(orc)} TASK RUNS PASS. WRONG AGENTS: {wrong}", 500, 3, ACCENT)
-    img.centered("FAKE API, SCRIPTED RUNS. NO REAL MODEL YET.", 590, 3, MUTED)
+    if any((ROOT / "results" / "record").glob("*/status.json")):
+        img.centered("FAKE API. REAL OPEN MODELS RUN IN GITHUB ACTIONS.", 590, 3, MUTED)
+    else:
+        img.centered("FAKE API, SCRIPTED RUNS. NO REAL MODEL YET.", 590, 3, MUTED)
     return img.png()
+
+
+def pixels(png: bytes) -> bytes:
+    """The decoded image rows. Compressed bytes differ between zlib builds, so --check compares these."""
+    i, idat = 8, b""
+    while i < len(png):
+        n = struct.unpack(">I", png[i : i + 4])[0]
+        if png[i + 4 : i + 8] == b"IDAT":
+            idat += png[i + 8 : i + 8 + n]
+        i += 12 + n
+    return zlib.decompress(idat)
 
 
 def main(argv: list[str]) -> int:
     out = ROOT / "docs" / "social-preview.png"
     png = render()
     if "--check" in argv:
-        ok = out.exists() and out.read_bytes() == png
+        ok = out.exists() and pixels(out.read_bytes()) == pixels(png)
         print(
             "docs/social-preview.png matches the results files"
             if ok

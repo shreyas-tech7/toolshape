@@ -11,7 +11,7 @@ BOOT_N = 2000
 BOOT_SEED = 7
 
 
-def wilson(k: int, n: int, z: float = Z95) -> tuple[float, float]:
+def wilson(k: float, n: int, z: float = Z95) -> tuple[float, float]:
     if n == 0:
         return (0.0, 1.0)
     p = k / n

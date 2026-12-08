@@ -161,3 +161,10 @@ def test_proc_files_blocked(api):
     for path in ("/proc/self/environ", f"/proc/{os.getpid()}/environ", "/etc/hostname"):
         r = run_code(f"print(open({path!r}).read())", api.url)
         assert r.error and "file access blocked" in r.error, path
+
+
+def test_positional_call_error_text_does_not_depend_on_the_python_version(api):
+    """Broken case: Python 3.12 inlined comprehensions, so the wrapper's qualified name in this error changed between
+    3.11 and 3.12. The text is part of recorded model runs, so it must be the same on every Python."""
+    r = run_code("taskdesk.get_task(1)", api.url)
+    assert r.error == "TypeError: <dictcomp>.<lambda>.<locals>.<lambda>() takes 0 positional arguments but 1 was given (script line 1)"

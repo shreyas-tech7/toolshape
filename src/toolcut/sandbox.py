@@ -148,7 +148,18 @@ def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
 
 
 client = TaskDesk(f"http://{cfg['host']}:{cfg['port']}")
-td = types.SimpleNamespace(**{op.name: (lambda n: lambda **kw: client.call(n, kw))(op.name) for op in OPS})
+def bind(n):
+    def method(**kw):
+        return client.call(n, kw)
+
+    # Python 3.11 named this wrapper like a comprehension lambda and showed that name in the "takes 0 positional arguments"
+    # error. 3.12 changed the name. Recorded model runs contain the 3.11 text, so it is pinned for every Python.
+    method.__name__ = "<lambda>"
+    method.__qualname__ = "<dictcomp>.<lambda>.<locals>.<lambda>"
+    return method
+
+
+td = types.SimpleNamespace(**{op.name: bind(op.name) for op in OPS})
 safe_builtins = {k: v for k, v in vars(builtins).items() if k not in cfg["forbidden"] and k not in ("open", "__loader__", "__spec__")}
 safe_builtins["__import__"] = safe_import
 safe_builtins["open"] = open

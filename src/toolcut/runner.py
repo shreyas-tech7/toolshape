@@ -37,6 +37,12 @@ class RunConfig:
     max_turns: int = 20
     max_attempts: int = 3
     provider_label: str = ""
+    seed: int | None = None
+    temperature: float = 0.0
+    num_ctx: int | None = None
+    max_tokens: int | None = None
+    model_digest: str = ""
+    lane: str = ""
 
 
 class RunState:
@@ -52,9 +58,9 @@ class RunState:
         keys = [item_key(t, s, r) for t in cfg.task_ids for s in cfg.shapes for r in range(cfg.reps)]
         if path.exists():
             d = json.loads(path.read_text())
-            for field_name in ("model", "transport", "max_turns"):
-                if d["meta"].get(field_name) != getattr(cfg, field_name):
-                    raise ValueError(f"{path} was recorded with {field_name}={d['meta'].get(field_name)!r}. "
+            for field_name, old in (("model", None), ("transport", None), ("max_turns", None), ("seed", None), ("temperature", 0.0)):
+                if d["meta"].get(field_name, old) != getattr(cfg, field_name):
+                    raise ValueError(f"{path} was recorded with {field_name}={d['meta'].get(field_name, old)!r}. "
                                      "Use a new --run-dir for a different setting.")
             items = d["items"]
             for k in keys:
@@ -64,6 +70,8 @@ class RunState:
             return st
         meta = {"model": cfg.model, "mode": cfg.mode, "provider": cfg.provider_label, "transport": cfg.transport,
                 "max_turns": cfg.max_turns, "created": time.strftime("%Y-%m-%d", time.gmtime())}
+        if cfg.mode == "record":
+            meta.update(seed=cfg.seed, temperature=cfg.temperature, num_ctx=cfg.num_ctx, max_tokens=cfg.max_tokens, model_digest=cfg.model_digest, lane=cfg.lane)
         st = cls(path, meta, {k: {"status": PENDING, "attempts": 0} for k in keys})
         st.scope = set(keys)
         return st
@@ -118,7 +126,7 @@ def run(cfg: RunConfig, chat_factory=None, limit: int | None = None, log=print) 
                     sessions[shape] = open_session(shape, server.url, cfg.transport)
 
                 def agent(task, session, chat=chat):
-                    stats = run_agent(task, session, chat, cfg.model, max_turns=cfg.max_turns)
+                    stats = run_agent(task, session, chat, cfg.model, max_turns=cfg.max_turns, temperature=cfg.temperature, seed=cfg.seed, max_tokens=cfg.max_tokens)
                     if isinstance(chat, ReplayChat):
                         chat.check_used()
                     return stats

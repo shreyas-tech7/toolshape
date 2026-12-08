@@ -43,7 +43,11 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 
 - `src/toolcut/agent.py` is a tool-calling loop for any OpenAI-compatible endpoint. It sends tool results back as data, records exchanges to fixtures, replays them and counts tokens from the provider or by estimate.
 - `src/toolcut/fake_provider.py` is a local endpoint that replays the oracle's calls one per turn. It is how the loop runs with no model.
-- `src/toolcut/runner.py` is the resumable record run, a state machine over task, shape and repeat with pending, done and failed states.
+- `src/toolcut/runner.py` is the resumable record run, a state machine over task, shape and repeat with pending, done and failed states. It stores the seed, temperature, context length and model digest of each run.
+- `results/record/<run_id>/` holds one real-model run: `status.json` says which jobs finished, and each model and seed has a `state.json` and a `fixtures.json.gz` that replays offline.
+- `src/toolcut/bundle.py` packs a run's fixtures into one gzipped file and unpacks them for replay.
+- `src/toolcut/record_request.py` reads `record/request.json` and prints the job matrix of the record workflow. It refuses bad input.
+- `src/toolcut/record_collect.py` merges the shard folders of a record run, packs the fixtures and writes `status.json`.
 
 ## 7. Numbers
 
@@ -67,6 +71,7 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `tests/test_oracle.py` runs the oracle and the wrong agents on all tasks.
 - `tests/test_agent_loop.py` covers the loop, both token paths, fixtures, retries and tool output as data.
 - `tests/test_record_run.py` stops and resumes a record run.
+- `tests/test_record_meta.py` checks the seed, token cap, digest and run settings. `tests/test_record_cache.py` checks the replay bundle. `tests/test_record_matrix.py` checks the request file and the matrix. `tests/test_record_collect.py` checks the merge of shards. `tests/test_record_results.py` checks the real-model tables.
 - `tests/test_metrics.py`, `tests/test_report.py`, `tests/test_readme_sync.py` and `tests/test_cli.py` check the numbers and the pages.
 - `tests/test_shape_guide.py` runs the shape guide's example.
 - `tests/test_repo_quality.py` checks the files, the writing rules, the study kit and the hand-off.
@@ -82,11 +87,11 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 
 ## 10. Project files
 
-- `init.sh` installs, lints and tests. `pyproject.toml` declares the package. `.github/workflows/ci.yml` runs the same steps on GitHub. The issue templates live under `.github/ISSUE_TEMPLATE/`.
+- `init.sh` installs, lints and tests. `pyproject.toml` declares the package. `.github/workflows/ci.yml` runs the same steps on GitHub. `.github/workflows/record.yml` runs real open models with Ollama when `record/request.json` changes. That file holds the models, seeds, tasks and shapes of the run. The issue templates live under `.github/ISSUE_TEMPLATE/`.
 - `.env.example` names the key variables. `.gitignore` keeps keys and build output out. `.pre-commit-config.yaml` runs gitleaks. `.gitattributes` keeps line endings as LF and marks images as binary.
 - `AGENTS.md` holds the shared agent rules and the project commands. `RUNBOOK.md` says how to run, roll back and fix common errors. `SCOPE.md` says what the agent may and must never do. `evals/cases.jsonl` lists run_code scripts with the verdict the sandbox must give.
 - `LICENSE` is MIT. `CHANGELOG.md`, `CONTRIBUTING.md`, `docs/GITHUB_ABOUT.md` and `docs/topics.txt` are for the GitHub page.
 - `CLAUDE.md`, `PROJECT_CONTEXT.md`, `PROGRESS.md`, `feature_list.json`, `HANDOVER.md`, `DECISIONS.md` and `BLOCKERS.md` let a new session pick up the work.
-- `docs/PLAN.md` and `docs/ENVIRONMENT.md` record the plan and the machine. `docs/build/BUILD_PROMPT.md` is the prompt the build followed.
+- `docs/PLAN.md` and `docs/ENVIRONMENT.md` record the plan and the machine. `docs/build/BUILD_PROMPT.md` is the prompt the build followed. `docs/build/v2/UPGRADE_PROMPT.md` is the brief for the v0.2.0 upgrade. `docs/build/v2/SCOPE.md`, `PLAN.md`, `BASELINE.md`, `DECISIONS.md`, `BLOCKERS.md`, `PROGRESS.md` and `feature_list.json` in that folder are its working files. `docs/TOOLING.md` lists the tools the upgrade uses.
 - `docs/ADDING_A_SHAPE.md` is the shape guide. `docs/SECURITY_CHECKS.md` covers the scanner and the sandbox.
 - `docs/INTERVIEW_QA.md` and this WALKTHROUGH.md are the study kit. `docs/RELEASE_CHECK.md` and `docs/HUMAN_STEPS.md` are the hand-off.
