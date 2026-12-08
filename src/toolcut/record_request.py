@@ -88,9 +88,12 @@ def build_matrix(req: dict) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--request", default="record/request.json")
+    ap.add_argument("--results", help="results root, for example results/record. A run id that already has a folder there is refused")
     a = ap.parse_args(argv)
     try:
         matrix = build_matrix(json.loads(Path(a.request).read_text()))
+        if a.results and (Path(a.results) / matrix["run_id"]).exists():
+            raise ValueError(f"run {matrix['run_id']} is already recorded in {a.results}. Commit a new run_id to record again")
     except (ValueError, OSError) as e:
         print(f"bad request: {e}", file=sys.stderr)
         return 2

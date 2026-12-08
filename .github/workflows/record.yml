@@ -1,11 +1,14 @@
 name: record
 
 # Real-model runs. A push that changes record/request.json starts a run, and so does a manual dispatch.
+# A push to main never starts one, and a run id that already has results is refused, so a merge cannot re-record.
 # Open models run with Ollama on the runner. Each shard is one (model, seed, shape). The collect job
 # merges the shards and commits results/record/<run_id>/ to the branch. It is the only job that can write.
 
 on:
   push:
+    branches-ignore:
+      - "main"
     paths:
       - "record/request.json"
   workflow_dispatch:
@@ -43,7 +46,7 @@ jobs:
       - name: Read the request and build the matrix
         id: plan
         run: |
-          PYTHONPATH=src python -m toolcut.record_request --request record/request.json > "$RUNNER_TEMP/full.json"
+          PYTHONPATH=src python -m toolcut.record_request --request record/request.json --results results/record > "$RUNNER_TEMP/full.json"
           {
             echo "full=$(jq -c . "$RUNNER_TEMP/full.json")"
             echo "matrix=$(jq -c '{include: .include}' "$RUNNER_TEMP/full.json")"
