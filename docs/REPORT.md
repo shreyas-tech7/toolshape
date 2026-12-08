@@ -57,17 +57,17 @@ Computed from the oracle run and the scripted agent run. A real model adds wrong
 
 | Model | Shape | Episodes | Pass rate [95% CI] | Tool calls per task [95% CI] | Input tokens per task [95% CI] | Output tokens per task | Seconds per task |
 |---|---|---:|---|---|---|---:|---:|
-| llama3.2:3b | A: one tool per endpoint | 80 | 18% [9%, 32%] | 1.3 [1.0, 1.6] | 2,407 [2,332, 2,502] | 74 | 15 |
-| llama3.2:3b | B: task-sized tools | 80 | 15% [7%, 29%] | 1.0 [0.8, 1.1] | 1,594 [1,564, 1,622] | 91 | 15 |
-| llama3.2:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 0.5 [0.3, 0.7] | 645 [591, 706] | 110 | 13 |
-| qwen2.5:3b | A: one tool per endpoint | 80 | 20% [10%, 35%] | 1.6 [1.3, 2.0] | 5,013 [4,514, 5,584] | 78 | 14 |
-| qwen2.5:3b | B: task-sized tools | 80 | 34% [21%, 49%] | 2.7 [1.7, 3.9] | 5,760 [3,775, 8,491] | 145 | 19 |
-| qwen2.5:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 3.2 [1.4, 5.3] | 9,665 [3,012, 18,455] | 182 | 43 |
-| qwen2.5:7b | A: one tool per endpoint | 80 | 20% [10%, 35%] | 3.4 [2.0, 5.5] | 6,291 [5,186, 7,587] | 144 | 48 |
-| qwen2.5:7b | B: task-sized tools | 80 | 56% [41%, 70%] | 2.3 [1.8, 2.8] | 4,643 [3,897, 5,460] | 102 | 40 |
-| qwen2.5:7b | C: search_api + run_code | 80 | 4% [1%, 15%] | 3.1 [1.9, 4.4] | 4,082 [2,369, 6,361] | 229 | 63 |
+| llama3.2:3b | A: one tool per endpoint | 80 | 18% [9%, 32%] | 1.2 [1.0, 1.6] | 2,392 [2,330, 2,463] | 72 | 13 |
+| llama3.2:3b | B: task-sized tools | 80 | 15% [7%, 29%] | 1.0 [0.9, 1.2] | 1,597 [1,570, 1,623] | 90 | 13 |
+| llama3.2:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 0.5 [0.3, 0.7] | 645 [591, 706] | 110 | 12 |
+| qwen2.5:3b | A: one tool per endpoint | 80 | 21% [11%, 36%] | 1.9 [1.5, 2.3] | 5,293 [4,677, 5,993] | 86 | 22 |
+| qwen2.5:3b | B: task-sized tools | 80 | 30% [18%, 45%] | 2.2 [1.4, 3.5] | 4,678 [3,091, 7,272] | 128 | 24 |
+| qwen2.5:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 2.8 [1.2, 4.6] | 8,113 [2,644, 15,025] | 181 | 45 |
+| qwen2.5:7b | A: one tool per endpoint | 80 | 20% [10%, 35%] | 3.5 [2.1, 5.8] | 6,176 [5,253, 7,233] | 116 | 81 |
+| qwen2.5:7b | B: task-sized tools | 80 | 60% [45%, 74%] | 2.4 [1.9, 2.9] | 4,762 [3,953, 5,621] | 106 | 29 |
+| qwen2.5:7b | C: search_api + run_code | 80 | 2% [0%, 13%] | 2.6 [1.6, 3.7] | 3,438 [2,024, 5,218] | 209 | 52 |
 
-Source: `results/record/full-1/`, finished 2026-12-07, lane ollama on the runner over MCP stdio, models `llama3.2:3b` (digest a80c4f17acd5), `qwen2.5:3b` (digest 357c53fb659c), `qwen2.5:7b` (digest 845dbda0ea48), seeds 1 and 2, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
+Source: `results/record/full-1/`, finished 2026-12-08, lane ollama on the runner over MCP stdio, models `llama3.2:3b` (digest a80c4f17acd5), `qwen2.5:3b` (digest 357c53fb659c), `qwen2.5:7b` (digest 845dbda0ea48), seeds 1 and 2, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
 
 ## Per task
 
