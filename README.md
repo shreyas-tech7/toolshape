@@ -235,6 +235,13 @@ export GROQ_API_KEY=...      # never commit it
 .venv/bin/toolcut report && .venv/bin/toolcut readme
 ```
 
+To check your own API before you write its tools, point `toolcut audit` at its OpenAPI 3 JSON file. It prints the tool list size of the generated shapes A and C, the spec features that drew failures in the real runs here (with the count from the taxonomy), and a suggested shape.
+
+```bash
+.venv/bin/toolcut audit src/toolcut/petstore/openapi.json
+.venv/bin/toolcut export-openapi --out out/taskdesk.json && .venv/bin/toolcut audit out/taskdesk.json
+```
+
 To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE.md).
 
 ## Status, tests and upkeep

@@ -220,6 +220,20 @@ def cmd_demo(a) -> int:
     return 0
 
 
+def cmd_audit(a) -> int:
+    from .audit import main as audit_main
+
+    return audit_main([a.spec, "--context", str(a.context), *(["--json"] if a.json else [])])
+
+
+def cmd_export_openapi(a) -> int:
+    from .taskdesk.spec import openapi_spec
+
+    _write_json(Path(a.out), openapi_spec())
+    print(f"wrote {a.out}")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="toolcut", description="Compare three MCP tool shapes over one fixed fake API.")
     p.add_argument("--version", action="version", version=f"toolcut {__version__}")
@@ -285,6 +299,16 @@ def main(argv=None) -> int:
     d.add_argument("--task", default="t07")
     d.add_argument("--transport", choices=["inprocess", "mcp"], default="mcp")
     d.set_defaults(fn=cmd_demo)
+
+    au = sub.add_parser("audit", help="read an OpenAPI 3 spec: tool list sizes, likely failure risks and a suggested shape")
+    au.add_argument("spec", help="path to an OpenAPI 3 JSON file")
+    au.add_argument("--context", type=int, default=32768, help="the model's context window in tokens")
+    au.add_argument("--json", action="store_true", help="print JSON instead of text")
+    au.set_defaults(fn=cmd_audit)
+
+    eo = sub.add_parser("export-openapi", help="write TaskDesk as an OpenAPI 3 JSON file")
+    eo.add_argument("--out", default="out/taskdesk-openapi.json")
+    eo.set_defaults(fn=cmd_export_openapi)
 
     a = p.parse_args(argv)
     return a.fn(a)
