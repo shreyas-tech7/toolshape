@@ -528,6 +528,7 @@ def rules_page(root: Path) -> str:
     if not run:
         return "No real-model run yet, so no rule has evidence."
     models = sorted(_model_eps(run))
+    pet = record_run(root, "petstore")
     passed = lambda e: e["passed"]  # noqa: E731
     sizes = load(root / "results" / "tool_sizes.json")["shapes"]
     tax_path = root / "results" / "taxonomy.json"
@@ -542,9 +543,9 @@ def rules_page(root: Path) -> str:
            "Shape D was designed from the failures of the first run on the same tasks, so every rule that leans on shape D is measured in "
            "sample. A new task set or a second API would test it out of sample.", ""]
 
-    def per_model(x, y):
+    def per_model(x, y, run=run):
         parts, clear, unclear = [], [], []
-        for m in models:
+        for m in sorted(_model_eps(run)):
             c = _paired_cell(run, m, x, y, passed, 100)
             if c:
                 parts.append(f"`{m}` {_pts(c)}")
@@ -571,9 +572,11 @@ def rules_page(root: Path) -> str:
         best_c = max(_pass_ci(_model_eps(run)[m]["C"]["done"])[0] for m in models if _model_eps(run)[m].get("C", {}).get("done"))
         rules.append(("A smaller tool list is not the goal on its own. Small models fail when they must write code to use the API.",
                       f"Shape C's tool list is {(1 - c / a) * 100:.0f}% smaller than shape A's ({c:,} against {a:,} bytes), yet its best pass "
-                      f"rate with any model was {best_c * 100:.0f}%. Pass rate, C minus A: {per_model('A', 'C')} Of the failed shape C episodes, "
+                      f"rate on TaskDesk with any model was {best_c * 100:.0f}%. Pass rate on TaskDesk, C minus A: {per_model('A', 'C')} Of the failed shape C episodes, "
                       f"{tags['empty reply']['C']} ended with an empty reply, {tags['call as text']['C']} with a call written as text and "
-                      f"{tags['bad code']['C']} with code that crashed."))
+                      f"{tags['bad code']['C']} with code that crashed."
+                      + (f" On the second API (Petstore, {_src(pet)}), which no shape was designed from, C minus A: {per_model('A', 'C', pet)}"
+                         if pet and any(_model_eps(pet)[m].get("C", {}).get("done") for m in _model_eps(pet)) else "")))
     failed_by_shape = {k: sum(tags[t][k] for t in tags) for k in shapes_present}
 
     def share(tag):

@@ -5,8 +5,8 @@ Session: running since 2026-12-08T19:20Z
 | Phase | Name | State | Date |
 | --- | --- | --- | --- |
 | A | Real numbers | done | 2026-12-07 |
-| B | Depth and outside check | in progress (code done, waiting on runs full-2 and pet-2) | 2026-12-08 |
-| C | Ship | not started | |
+| B | Depth and outside check | done | 2026-12-08 |
+| C | Ship | in progress | 2026-12-08 |
 | D | Prove and polish | not started | |
 
 ## Session 1 (2026-12-07)
@@ -23,8 +23,8 @@ Session: running since 2026-12-08T19:20Z
 ## Session 2 (2026-12-08)
 
 - P03 and P04 done: paired comparisons and the failure taxonomy from real episodes.
-- P06: shape D written from the taxonomy and recorded as run `full-2` (in progress at the time of writing).
-- P05: Swagger Petstore vendored, mock, 25 tasks, generated shapes A and C, tests. Run `pet-1` was cancelled before it started after the review found two tasks that needed a guessed username. Run `pet-2` has the fixed tasks.
+- P06: shape D written from the taxonomy and recorded as run `full-2`. Done.
+- P05: Swagger Petstore vendored, mock, 25 tasks, generated shapes A and C, tests. Run `pet-1` was cancelled before it started after the review found two tasks that needed a guessed username. Run `pet-2` has the fixed tasks. Done, P05 passes.
 - S02 done: Outside check section generated from `results/outside_check.json`. Blocker B1 resolved.
 - Reviewer subagent over the whole phase B diff. Two must-fix items and four smaller ones fixed, three logged (DECISIONS.md).
 - Draft PR #5 opened from `upgrade/v2` into `main`. It stays a draft until phase D.

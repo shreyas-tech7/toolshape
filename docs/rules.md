@@ -15,7 +15,7 @@ Shape D splits each action of shape B into its own tool, and also accepts loose 
 
 ## 3. A smaller tool list is not the goal on its own. Small models fail when they must write code to use the API.
 
-Shape C's tool list is 86% smaller than shape A's (1,136 against 8,265 bytes), yet its best pass rate with any model was 2%. Pass rate, C minus A: `llama3.2:3b` -18 points [-30, -8], `qwen2.5:3b` -21 points [-34, -10], `qwen2.5:7b` -18 points [-30, -8]. Of the failed shape C episodes, 59 ended with an empty reply, 42 with a call written as text and 9 with code that crashed.
+Shape C's tool list is 86% smaller than shape A's (1,136 against 8,265 bytes), yet its best pass rate on TaskDesk with any model was 2%. Pass rate on TaskDesk, C minus A: `llama3.2:3b` -18 points [-30, -8], `qwen2.5:3b` -21 points [-34, -10], `qwen2.5:7b` -18 points [-30, -8]. Of the failed shape C episodes, 59 ended with an empty reply, 42 with a call written as text and 9 with code that crashed. On the second API (Petstore, `results/record/pet-2/`), which no shape was designed from, C minus A: `llama3.2:3b` -36 points [-56, -16], `qwen2.5:3b` -32 points [-52, -16], `qwen2.5:7b` -14 points [-32, +2]. The interval excludes 0 for `llama3.2:3b` and `qwen2.5:3b`. For `qwen2.5:7b` these runs cannot tell the shapes apart.
 
 ## 4. When a call has a wrong argument, say which arguments the tool takes.
 
