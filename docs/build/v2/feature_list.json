@@ -196,7 +196,7 @@
     "steps": [
       "test -f docs/demo.svg"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S09",

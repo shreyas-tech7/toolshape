@@ -64,6 +64,7 @@ jobs:
           .venv/bin/python scripts/make_site.py --check
           .venv/bin/python scripts/make_social_preview.py --check
           .venv/bin/python scripts/make_viewer.py --check
+          .venv/bin/python scripts/make_demo_svg.py --check
       - name: Links
         run: .venv/bin/python scripts/check_links.py
 

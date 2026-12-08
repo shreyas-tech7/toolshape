@@ -52,6 +52,7 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `src/toolcut/audit.py` is `toolcut audit`: it reads any OpenAPI 3 spec and prints the tool list size of the generated shapes A and C, risks tied to the taxonomy tags (ids that cannot be listed, integer ids, nested bodies, long optional lists, missing summaries, a tool list over budget) and a suggested shape from the real pass rates. `src/toolcut/taskdesk/spec.py` writes TaskDesk as an OpenAPI 3 document for it (`toolcut export-openapi`). `tests/test_audit.py` runs it on both APIs.
 - `docs/rules.md` is the tool design rules page. Its rules section is written by `toolcut readme` from the results files (`report.rules_page`), and `tests/test_rules.py` checks that every rule carries numbers.
 - `docs/results.md` holds the detail results: the failure taxonomy and the scripted runs (oracle, paired differences against shape A, wins by category). Its tables are written by `toolcut readme`, so the README keeps the main real model results.
+- `docs/demo.svg` is the terminal recording near the top of the README. `scripts/make_demo_svg.py` writes it by replaying one task of the committed qwen2.5:7b record runs offline, and `tests/test_demo_svg.py` checks it is current.
 - `docs/writeup.md` is the plain language write up of the study. Every number in it links to the results file it came from, and `tests/test_writeup.py` checks each one against that file or the generated tables.
 - `docs/viewer/index.html` is the transcript viewer: pick a model and a task and see every shape side by side. `docs/viewer/data.json` holds seed 1 of the merged runs, replayed offline by `scripts/make_viewer.py` (`--check` fails if it is stale). The page puts model text in the DOM with `textContent` only. `tests/test_viewer.py` checks the data against the state files and the page for HTML injection.
 - `.github/workflows/release.yml` builds the package on a published release, attaches it, and publishes to PyPI with trusted publishing only when the repo variable `PUBLISH_PYPI` is `true`. It uses no third-party action. The `wheel` job in `ci.yml` installs the built wheel in a fresh venv and runs the CLI.
@@ -94,6 +95,7 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 
 - `scripts/make_site.py` writes `docs/index.html`. `scripts/make_social_preview.py` draws `docs/social-preview.png`. Both have a `--check` mode used by CI.
 - `scripts/make_demo.sh` writes `docs/DEMO.md` from a real terminal session.
+- `scripts/make_demo_svg.py` writes `docs/demo.svg`, an animated recording of a real replay run, with no outside tool. `--check` fails if it is stale.
 - `scripts/check_links.py` checks every relative link offline.
 - `scripts/prove_sandbox_tests.py` breaks the sandbox on purpose and checks that its tests then fail.
 - `README.md` is the front page. `docs/REPORT.md` is the full report.

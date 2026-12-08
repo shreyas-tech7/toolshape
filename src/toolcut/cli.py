@@ -155,6 +155,12 @@ def cmd_replay(a) -> int:
     (dst / "state.json").unlink(missing_ok=True)
     unpack_fixtures(src, dst)
     keys = [k for k, it in meta["items"].items() if it["status"] == "done"]
+    if a.tasks:
+        want = set(a.tasks.split(","))
+        keys = [k for k in keys if k.split("|")[0] in want]
+        if not keys:
+            print("no recorded items for those tasks")
+            return 2
     cfg = RunConfig(dst, model=meta["meta"]["model"], mode="replay", task_ids=tuple(sorted({k.split("|")[0] for k in keys})),
                     shapes=tuple(sorted({k.split("|")[1] for k in keys})), reps=1 + max(int(k.split("|")[2]) for k in keys),
                     transport=meta["meta"]["transport"], max_turns=meta["meta"]["max_turns"], provider_label="replay of " + str(src),
@@ -162,6 +168,14 @@ def cmd_replay(a) -> int:
                     max_tokens=meta["meta"].get("max_tokens"), api=meta["meta"].get("api", "taskdesk"))
     state = run(cfg, log=(lambda *_: None))
     diff = [k for k in keys if state.items.get(k, {}).get("episode", {}).get("passed") != meta["items"][k]["episode"]["passed"]]
+    if a.show:
+        for k in sorted(keys):
+            ep = state.items.get(k, {}).get("episode", {})
+            task, shape, _rep = k.split("|")
+            mark = "PASS" if ep.get("passed") else "FAIL"
+            same = "same as recorded" if k not in diff else "DIFFERS from recorded"
+            print(f"{task} shape {shape} seed {meta['meta'].get('seed')}: {mark}, {ep.get('tool_calls', 0)} tool calls, "
+                  f"{ep.get('extra', {}).get('prompt_tokens', 0):,} input tokens, {same}")
     print(f"replayed {state.counts()['done']} items, {len(diff)} outcome differences")
     return 0 if not diff else 1
 
@@ -245,7 +259,7 @@ def cmd_export_openapi(a) -> int:
 
 
 def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="toolcut", description="Compare three MCP tool shapes over one fixed fake API.")
+    p = argparse.ArgumentParser(prog="toolcut", description="Compare MCP tool shapes over one fixed fake API.")
     p.add_argument("--version", action="version", version=f"toolcut {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -295,6 +309,8 @@ def main(argv=None) -> int:
     rp = sub.add_parser("replay", help="replay a recorded run from its fixtures, offline")
     rp.add_argument("--run-dir", default="runs/scripted")
     rp.add_argument("--out", default="runs/scratch/replay")
+    rp.add_argument("--tasks", help="comma separated task ids to replay (default: every recorded task)")
+    rp.add_argument("--show", action="store_true", help="print one line per replayed episode")
     rp.set_defaults(fn=cmd_replay)
 
     rep = sub.add_parser("report", help="write docs/REPORT.md from the results files")
