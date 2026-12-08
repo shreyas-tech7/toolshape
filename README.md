@@ -124,8 +124,45 @@ Every failed real episode, replayed offline from the committed cache and tagged 
 | wrong end state | 65 | 39 | 7 | 111 |
 | failed episodes | 193 | 156 | 238 | 587 |
 
-Source: `results/taxonomy.json`, every failed episode of run `full-1`, replayed offline and tagged by the rules in `src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. The rules read the transcript only, never the model's own account of what it did.
+Source: `results/taxonomy.json`, every failed episode of run `full-1` (the episodes in the model table above), replayed offline and tagged by the rules in `src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. The rules read the transcript only, never the model's own account of what it did.
 <!-- toolcut:taxonomy:end -->
+
+### A second API: Swagger Petstore
+
+The same harness on the public [Swagger Petstore](https://petstore3.swagger.io/) OpenAPI spec, served by a local mock seeded from the spec's examples. Shapes A and C are generated from the spec by `src/toolcut/openapi.py`. The tasks and their checks are in `src/toolcut/petstore/tasks.py`.
+
+<!-- toolcut:petstore:start -->
+No real-model run on Petstore is committed yet. `record/request.json` asks for one.
+<!-- toolcut:petstore:end -->
+
+## Outside check
+
+Does shape C save what others say code execution designs save? Their numbers by link, ours from the results files.
+
+<!-- toolcut:outside:start -->
+| Reference | Published | Kind | What was counted | One tool per endpoint or plain MCP | Code execution design | Change |
+|---|---|---|---|---:|---:|---|
+| [Anthropic: Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) | 2025-11-04 | illustrative | tokens for one workflow | 150,000 | 2,000 | 98.7% less |
+| [Cloudflare: Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp/) | 2026-02-20 | tool list size | tool definition tokens | 2,000,000 | 1,000 | 99.95% less |
+| [AIMultiple: Code execution with MCP benchmark](https://aimultiple.com/code-execution-with-mcp) | 2025-12-18 | measured | input tokens over 100 runs | 770,852 | 165,496 | 78.5% less |
+
+| This repo | Model | Shape A | Shape C | Change | Pass rate A | Pass rate C |
+|---|---|---:|---:|---|---:|---:|
+| tool list bytes (`results/tool_sizes.json`) | none | 8,265 | 1,136 | 86.3% less | n/a | n/a |
+| input tokens per task (40 tasks) | llama3.2:3b | 2,392 | 645 | 73.0% less | 18% | 0% |
+| input tokens per task (40 tasks) | qwen2.5:3b | 5,293 | 8,113 | 53.3% more | 21% | 0% |
+| input tokens per task (40 tasks) | qwen2.5:7b | 6,176 | 3,438 | 44.3% less | 20% | 2% |
+
+Their numbers come from `results/outside_check.json`, read on 2026-12-08. Ours come from `results/tool_sizes.json` and `results/record/full-1/`.
+
+- Anthropic: One example workflow (copy a meeting transcript from Google Drive into a Salesforce lead). The page gives no measured baseline or model.
+- Cloudflare: The Cloudflare API with over 2,500 endpoints. The page summary says one tool per endpoint would take over 2 million tokens and Code Mode takes about 1,000. The page body may give a lower baseline, so the reduction is at least 99.9% either way.
+- AIMultiple: GPT-4.1 with a 63 tool MCP server, 2 tasks run 50 times each per design. Both designs passed 100% of runs.
+
+**Tool list.** Shape C's tool list is 86.3% smaller than shape A's here, against 99.95% smaller for Cloudflare. The direction matches and the size does not. The reason is scale. Shape C costs about the same at any API size, because it has two tools whatever the API holds. Shape A grows with every endpoint. TaskDesk has 25 endpoints. The Cloudflare API has over 2,500, so the same design saves a far larger share there.
+
+**Input tokens per task.** Shape C used fewer input tokens than shape A for 2 of 3 models here (`llama3.2:3b` 73.0% less, `qwen2.5:3b` 53.3% more, `qwen2.5:7b` 44.3% less), against Anthropic 98.7% less and AIMultiple 78.5% less. The direction matches for most models and the size is smaller for every model. For `qwen2.5:3b` the paired interval of the difference includes 0, so these runs cannot tell the two shapes apart on input tokens. One likely reason for the gap is that shape C passed at most 2% of tasks here, while the measured outside run passed every run with both designs. These small CPU models seldom write working code against `search_api`. 119 of 238 failed shape C episodes ended with an empty reply, a call written as text or giving up (see the taxonomy above). So part of the saving here is the cost of stopping early, not of doing the same work more cheaply. A model that keeps going in shape C resends the whole history each turn, which is how `qwen2.5:3b` paid more on average. The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.
+<!-- toolcut:outside:end -->
 
 The full report, with every task, is in [docs/REPORT.md](docs/REPORT.md). The results page is [docs/index.html](docs/index.html).
 

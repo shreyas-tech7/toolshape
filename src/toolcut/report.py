@@ -222,7 +222,9 @@ def record_run(root: Path, api: str = "taskdesk") -> dict | None:
         g["items"].update(items)
     chosen = [r for r in runs if r["run_id"] in used]
     status = {"finished": max(r["status"]["finished"] for r in chosen), "jobs": [j for r in chosen for j in r["status"]["jobs"]]}
-    return {"run_id": used[-1], "run_ids": used, "dir": chosen[-1]["dir"], "status": status, "groups": list(groups.values()), "api": api}
+    cells = {f"{model}|{seed}|{shape}": r["run_id"] for (model, seed, shape), (_rank, r, _m, _i) in best.items()}
+    return {"run_id": used[-1], "run_ids": used, "dir": chosen[-1]["dir"], "status": status, "groups": list(groups.values()), "api": api,
+            "cells": cells, "metas": [v[2] for _k, v in sorted(best.items(), key=lambda kv: str(kv[0]))]}
 
 
 def _src(run: dict) -> str:
@@ -280,10 +282,13 @@ def model_table(run: dict) -> str:
             n = f"{len(ts)}" if len(ts) == c["planned"] else f"{len(ts)} of {c['planned']}"
             rows.append(f"| {model} | {SHAPE_NAMES[k]} | {n} | {rate * 100:.0f}% [{plo * 100:.0f}%, {phi * 100:.0f}%] | {_ci(*calls)} | {_ci(*inp, nd=0)} "
                         f"| {_fmt(out, 0)} | {secs:.0f} |")
-    metas = [g["meta"] for g in run["groups"]]
+    metas = run.get("metas") or [g["meta"] for g in run["groups"]]
     models = sorted({(m["model"], m.get("model_digest", "")) for m in metas})
     seeds = sorted({m.get("seed") for m in metas if m.get("seed") is not None})
-    first = metas[0]
+
+    def setting(key, default=None):
+        vals = sorted({str(m.get(key) if m.get(key) is not None else default) for m in metas})
+        return " and ".join(vals)
     src = {e["extra"].get("token_source") for m in cells.values() for c in m.values() for e in c["done"]}
     st = run["status"]
     unfinished = [j for j in st["jobs"] if j["result"] != "success" or j["failed"] or j["pending"]]
@@ -291,9 +296,9 @@ def model_table(run: dict) -> str:
     models_text = ", ".join(f"`{t}` (digest {_digest(d) or 'unknown'})" for t, d in models)
     tokens_text = "the usage field of each Ollama response" if src == {"provider"} else "the provider where given and bytes / 4 otherwise"
     rows.append("")
-    rows.append(f"Source: {_src(run)}, finished {st['finished'][:10]}, lane {first['provider']} over MCP stdio, "
-                f"models {models_text}, seeds {seed_text}, temperature {first['temperature']}, "
-                f"context length {first['num_ctx']}, at most {first.get('max_tokens') or 'unlimited'} tokens per reply. "
+    rows.append(f"Source: {_src(run)}, finished {st['finished'][:10]}, lane {setting('provider')} over MCP stdio, "
+                f"models {models_text}, seeds {seed_text}, temperature {setting('temperature')}, "
+                f"context length {setting('num_ctx')}, at most {setting('max_tokens', 'unlimited')} tokens per reply. "
                 f"The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means ({BOOT_N:,} resamples, seed {BOOT_SEED}). "
                 f"Tokens come from {tokens_text}. "
                 "Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. "
@@ -340,7 +345,10 @@ def taxonomy_table(root: Path) -> str:
     if not path.exists():
         return "No taxonomy yet. Run `python -m toolcut.taxonomy`."
     data = load(path)
-    return (table(data) + "\n\n" + f"Source: `results/taxonomy.json`, every failed episode of run `{data['run_id']}`, replayed offline and tagged by the rules in "
+    ids = data.get("run_ids") or [data["run_id"]]
+    runs = ("run " if len(ids) == 1 else "runs ") + " and ".join(f"`{i}`" for i in ids)
+    return (table(data) + "\n\n" + f"Source: `results/taxonomy.json`, every failed episode of {runs} (the episodes in the model table above), "
+            "replayed offline and tagged by the rules in "
             "`src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. "
             "The rules read the transcript only, never the model's own account of what it did.")
 
@@ -385,6 +393,120 @@ def taxonomy_examples(root: Path) -> str:
         parts.append(f"**Shape {k}, {top}** (`{r['model']}`, seed {r['seed']}, task {r['task']}). Tags: {', '.join(r['tags'])}. "
                      f"Scorer: {r['reasons'][0] if r['reasons'] else 'no reason given'}.\n\n```text\n" + "\n".join(body) + "\n```")
     return "\n\n".join(parts)
+
+
+def _pct_change(before: float, after: float) -> float:
+    return (after / before - 1) * 100
+
+
+def _change(p: float, less: str = "less", more: str = "more") -> str:
+    nd = 2 if abs(p) >= 99.5 else 1
+    return f"{abs(p):.{nd}f}% {less if p < 0 else more}"
+
+
+def _shape_means(run: dict | None) -> dict[str, dict[str, dict]]:
+    """model -> shape -> {"input": mean per task input tokens, "pass": pass rate over tasks}, for shapes A and C."""
+    out: dict[str, dict[str, dict]] = {}
+    if not run:
+        return out
+    for model, shapes in sorted(_model_eps(run).items()):
+        a, c = shapes.get("A", {}).get("done", []), shapes.get("C", {}).get("done", [])
+        common = {e["task"] for e in a} & {e["task"] for e in c}
+        if not common:
+            continue
+        out[model] = {}
+        for k, eps in (("A", a), ("C", c)):
+            eps = [e for e in eps if e["task"] in common]
+            inp = _task_means(eps, lambda e: e["extra"]["prompt_tokens"])
+            out[model][k] = {"input": sum(inp) / len(inp), "pass": _pass_ci(eps)[0], "tasks": len(common)}
+    return out
+
+
+def outside_check(root: Path) -> str:
+    """Shape C against shape A here, next to public claims for the same design elsewhere. Their numbers come from
+    results/outside_check.json, ours from results/tool_sizes.json and the committed real run."""
+    path = root / "results" / "outside_check.json"
+    if not path.exists():
+        return "No outside check yet."
+    ref = load(path)
+    sizes = load(root / "results" / "tool_sizes.json")["shapes"]
+    run = record_run(root)
+    means = _shape_means(run)
+    rows = ["| Reference | Published | Kind | What was counted | One tool per endpoint or plain MCP | Code execution design | Change |",
+            "|---|---|---|---|---:|---:|---|"]
+    theirs = {}
+    for r in ref["references"]:
+        theirs[r["id"]] = _pct_change(r["before"], r["after"])
+        rows.append(f"| [{r['who']}: {r['title']}]({r['url']}) | {r['published']} | {r['kind']} | {r['measure']} | {r['before']:,} | {r['after']:,} "
+                    f"| {_change(theirs[r['id']])} |")
+    rows += ["", "| This repo | Model | Shape A | Shape C | Change | Pass rate A | Pass rate C |", "|---|---|---:|---:|---|---:|---:|"]
+    tool = _pct_change(sizes["A"]["bytes"], sizes["C"]["bytes"])
+    rows.append(f"| tool list bytes (`results/tool_sizes.json`) | none | {sizes['A']['bytes']:,} | {sizes['C']['bytes']:,} | {_change(tool)} | n/a | n/a |")
+    for model, m in means.items():
+        ch = _pct_change(m["A"]["input"], m["C"]["input"])
+        rows.append(f"| input tokens per task ({m['A']['tasks']} tasks) | {model} | {m['A']['input']:,.0f} | {m['C']['input']:,.0f} | {_change(ch)} "
+                    f"| {m['A']['pass'] * 100:.0f}% | {m['C']['pass'] * 100:.0f}% |")
+    from .taskdesk.ops import OPS
+
+    cf = next((r for r in ref["references"] if r["ours"] == "tool_list"), None)
+    lines = ["", f"Their numbers come from `results/outside_check.json`, read on {ref['meta']['read']}. Ours come from `results/tool_sizes.json`"
+             + (f" and {_src(run)}." if run else ".")]
+    lines += [""] + [f"- {r['who']}: {r['setting']}" for r in ref["references"]]
+    if cf:
+        lines.append("")
+        lines.append(f"**Tool list.** Shape C's tool list is {_change(tool, 'smaller', 'larger')} than shape A's here, against "
+                     f"{_change(theirs[cf['id']], 'smaller', 'larger')} for {cf['who']}. The direction matches and the size does not. "
+                     "The reason is scale. Shape C costs about the same at any API size, because it has two tools whatever the API holds. "
+                     f"Shape A grows with every endpoint. TaskDesk has {len(OPS)} endpoints. The {cf['who']} API has over {cf['endpoints']:,}, "
+                     "so the same design saves a far larger share there.")
+    measured = [r for r in ref["references"] if r["ours"] == "real_input"]
+    if means and measured:
+        changes = {model: _pct_change(m["A"]["input"], m["C"]["input"]) for model, m in means.items()}
+        fewer = [model for model, ch in changes.items() if ch < 0]
+        unclear = []
+        for model in means:
+            eps = _model_eps(run)[model]
+            a, c = eps["A"]["done"], eps["C"]["done"]
+            common = {e["task"] for e in a} & {e["task"] for e in c}
+            _m, lo, hi = paired_diff(_task_means([e for e in a if e["task"] in common], lambda e: e["extra"]["prompt_tokens"]),
+                                     _task_means([e for e in c if e["task"] in common], lambda e: e["extra"]["prompt_tokens"]))
+            if lo <= 0 <= hi:
+                unclear.append(model)
+        best_c = max(m["C"]["pass"] for m in means.values())
+        named = " and ".join(f"{r['who']} {_change(theirs[r['id']])}" for r in measured)
+        least_outside = min(abs(theirs[r["id"]]) for r in measured)
+        size_word = ("smaller for every model" if all(-v < least_outside for v in changes.values())
+                     else "as large or larger for " + ", ".join(f"`{k}`" for k, v in changes.items() if -v >= least_outside))
+        how_many = "every model" if len(fewer) == len(changes) else "most models" if 2 * len(fewer) > len(changes) else "fewer than half the models"
+        early = ""
+        tax = root / "results" / "taxonomy.json"
+        tax_data = load(tax) if tax.exists() else None
+        if tax_data and tax_data.get("run_ids", [tax_data["run_id"]]) == run["run_ids"]:
+            failed_c = [e for e in tax_data["episodes"] if e["shape"] == "C"]
+            quit_c = [e for e in failed_c if e["primary"] in ("empty reply", "call as text", "gave up")]
+            if failed_c:
+                early = (f" {len(quit_c)} of {len(failed_c)} failed shape C episodes ended with an empty reply, a call written as text "
+                         "or giving up (see the taxonomy above).")
+        lines.append("")
+        lines.append(f"**Input tokens per task.** Shape C used fewer input tokens than shape A for {len(fewer)} of {len(changes)} models here "
+                     f"({', '.join(f'`{k}` {_change(v)}' for k, v in changes.items())}), against {named}. "
+                     f"The direction matches for {how_many} and the size is {size_word}."
+                     + (f" For {', '.join(f'`{k}`' for k in unclear)} the paired interval of the difference includes 0, so these runs cannot tell the "
+                        "two shapes apart on input tokens." if unclear else "")
+                     + f" One likely reason for the gap is that shape C passed at most {best_c * 100:.0f}% of tasks here, while the measured outside "
+                     "run passed every run with both designs. These small CPU models seldom write working code against `search_api`." + early
+                     + " So part of the saving here is the cost of stopping early, not of doing the same work more cheaply."
+                     + (" A model that keeps going in shape C resends the whole history each turn, which is how "
+                        + ", ".join(f"`{k}`" for k, v in changes.items() if v > 0) + " paid more on average." if len(fewer) < len(changes) else "")
+                     + " The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.")
+    return "\n".join(rows + lines)
+
+
+def petstore_status(root: Path) -> str:
+    run = record_run(root, "petstore")
+    if not run:
+        return "No real-model run on Petstore is committed yet. `record/request.json` asks for one."
+    return model_table(run) + "\n\n" + real_paired_table(run)
 
 
 def model_status(root: Path) -> str:
@@ -451,6 +573,8 @@ def sections(root: Path) -> dict[str, str]:
         "model": model_status(root),
         "real_paired": real_paired_table(record_run(root)) if record_run(root) else "No real-model run yet.",
         "taxonomy": taxonomy_table(root),
+        "petstore": petstore_status(root),
+        "outside": outside_check(root),
     }
 
 
@@ -468,6 +592,8 @@ def full_report(root: Path) -> str:
         "## Paired shape comparisons from the real run", "", s["real_paired"], "",
         "## Failure taxonomy", "", s["taxonomy"], "",
         "### Three example transcripts", "", taxonomy_examples(root), "",
+        "## Second API: Swagger Petstore", "", s["petstore"], "",
+        "## Outside check", "", s["outside"], "",
         "## Per task", "", s["per_task"], "",
     ]
     return "\n".join(parts)

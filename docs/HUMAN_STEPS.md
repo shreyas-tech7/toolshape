@@ -1,6 +1,6 @@
 # Human steps
 
-Steps that only Shreyas can do, in order. While Shreyas was away, Claude was allowed to open and merge the pull request, create the pre-release and set the About box and topics. Check each of those on GitHub before you redo it.
+Steps that only the owner can do, in order. While the owner was away, Claude was allowed to open and merge the pull request, create the pre-release and set the About box and topics. Check each of those on GitHub before you redo it.
 
 Release commit: 84a5e62f4580d08cabb6747a2b6eb1a6ab52cec5.
 
@@ -92,3 +92,7 @@ The name `toolcut` answered 404 on PyPI on 2026-11-20. If you want the package, 
 ## 13. Update the human checks in the README
 
 The README lists three human checks as "not done yet". Change each one only after you do it.
+
+## 14. v2: check the outside numbers
+
+The README's Outside check compares shape C with public numbers from Anthropic, Cloudflare and AIMultiple. They are stored with their links and dates in `results/outside_check.json`. Open each link and confirm the figures. The Cloudflare post gives two baselines for one tool per endpoint. The file uses the one in its summary. If you prefer the other, change `before` in that file and run `.venv/bin/toolcut readme`.
