@@ -27,4 +27,4 @@ First release candidate.
 - An agent loop for OpenAI-compatible endpoints with record mode, fixtures and offline replay.
 - A resumable record runner over task, shape and repeat.
 - A report with intervals, paired differences, a per-task breakdown and a guide to when each shape wins.
-- No run with a real model yet. See BLOCKERS.md.
+- No run with a real model yet. See docs/build/v1/BLOCKERS.md.

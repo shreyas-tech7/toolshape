@@ -6,22 +6,12 @@ on:
       - "docs/**"
       - "CHANGELOG.md"
       - "CONTRIBUTING.md"
-      - "DECISIONS.md"
-      - "BLOCKERS.md"
-      - "HANDOVER.md"
-      - "PROGRESS.md"
-      - "PROJECT_CONTEXT.md"
       - "CLAUDE.md"
   pull_request:
     paths-ignore:  # notes only. README.md is checked, so it still runs CI
       - "docs/**"
       - "CHANGELOG.md"
       - "CONTRIBUTING.md"
-      - "DECISIONS.md"
-      - "BLOCKERS.md"
-      - "HANDOVER.md"
-      - "PROGRESS.md"
-      - "PROJECT_CONTEXT.md"
       - "CLAUDE.md"
   workflow_dispatch:
 

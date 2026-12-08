@@ -47,7 +47,7 @@ The build ran it on the full history with no findings.
 
 ## 6. Record a run with a free model
 
-This is the step the build could not do. There was no key, and the proxy refused every model host (`BLOCKERS.md`). Until it is done, the README has no model numbers.
+This is the step the build could not do. There was no key, and the proxy refused every model host (`docs/build/v1/BLOCKERS.md`). Until it is done, the README has no model numbers.
 
 1. Create a free key at Groq (https://console.groq.com/keys) or OpenRouter. Check the free limits first. Only the synthetic TaskDesk data is sent.
 2. Run locally:
@@ -79,7 +79,7 @@ Settings, Pages, deploy from the `main` branch and the `/docs` folder. `docs/ind
 
 ## 10. Rename the repo (optional)
 
-The package and command are called `toolcut`, because `toolshape` is taken on npm (DECISIONS.md). The repo can stay `toolshape` or be renamed to `toolcut` in Settings, General. If you rename it, update the CI badge and clone links in the README.
+The package and command are called `toolcut`, because `toolshape` is taken on npm (docs/build/v1/DECISIONS.md). The repo can stay `toolshape` or be renamed to `toolcut` in Settings, General. If you rename it, update the CI badge and clone links in the README.
 
 ## 11. Publish to PyPI (optional)
 

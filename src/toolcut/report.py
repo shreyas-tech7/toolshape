@@ -627,7 +627,7 @@ def model_status(root: Path) -> str:
     if state.exists():
         return cost_table(load(state), source=str(state.relative_to(root)), note="A real model, recorded with `toolcut record`.")
     return ("No run with a real model yet. The build machine had no provider key and could not reach api.groq.com or openrouter.ai "
-            "(see `BLOCKERS.md`). `docs/HUMAN_STEPS.md` gives the two commands that record one.")
+            "(see `docs/build/v1/BLOCKERS.md`). `docs/HUMAN_STEPS.md` gives the two commands that record one.")
 
 
 def real_headline(run: dict) -> str:

@@ -277,12 +277,12 @@ To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE
 - **Deploy:** nothing to host. It is a command-line benchmark you install from the repo.
 - **Env vars:** only record mode reads a key, from the variable you name with `--key-env` (for example `GROQ_API_KEY`). Names are in [.env.example](.env.example).
 - **Folders:** `src/toolcut/` (package), `tests/`, `runs/`, `results/`, `scripts/`, `docs/`, `evals/`.
-- **Known issues:** see [Limits](#limits) below and [BLOCKERS.md](BLOCKERS.md).
-- **For agents and maintainers:** [AGENTS.md](AGENTS.md), [RUNBOOK.md](RUNBOOK.md), [SCOPE.md](SCOPE.md).
+- **Known issues:** see [Limits](#limits) below and [docs/build/v2/BLOCKERS.md](docs/build/v2/BLOCKERS.md).
+- **For agents and maintainers:** [AGENTS.md](AGENTS.md), [docs/RUNBOOK.md](docs/RUNBOOK.md), [docs/SCOPE.md](docs/SCOPE.md).
 
 ## Limits
 
-- **Small open models only:** the real runs use `qwen2.5:3b`, `qwen2.5:7b` and `llama3.2:3b` on a CPU runner in GitHub Actions, with temperature 0 and two seeds. At temperature 0 two seeds are close to one sample, so the task is the unit of analysis and the intervals are over tasks. Small models fail in ways that larger or hosted models may not, so these numbers say little about how those models would rank the shapes. The scripted numbers are a floor. They leave out wrong turns, retries and the model's own reasoning. See [BLOCKERS.md](BLOCKERS.md).
+- **Small open models only:** the real runs use `qwen2.5:3b`, `qwen2.5:7b` and `llama3.2:3b` on a CPU runner in GitHub Actions, with temperature 0 and two seeds. At temperature 0 two seeds are close to one sample, so the task is the unit of analysis and the intervals are over tasks. Small models fail in ways that larger or hosted models may not, so these numbers say little about how those models would rank the shapes. The scripted numbers are a floor. They leave out wrong turns, retries and the model's own reasoning. See [docs/build/v2/BLOCKERS.md](docs/build/v2/BLOCKERS.md).
 - **One fake API:** TaskDesk is small and invented. Its data is synthetic and seeded. A real API has more endpoints, rate limits and messier errors, and the gaps between shapes would likely be larger.
 - **Three models:** each model's results say how that model handles these shapes. They do not rank the shapes for every model.
 - **Tokens are estimated:** the scripted run counts tokens as bytes / 4. A real run uses the provider's usage field when it has one and marks each episode with where its count came from.
@@ -315,7 +315,7 @@ To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE
 
 ## How this was built
 
-AI agents wrote most of this code under the owner's direction, from the build prompt in [docs/build/BUILD_PROMPT.md](docs/build/BUILD_PROMPT.md). Choices made during the build are in [DECISIONS.md](DECISIONS.md) and open problems are in [BLOCKERS.md](BLOCKERS.md).
+AI agents wrote most of this code under the owner's direction, from the build prompt in [docs/build/BUILD_PROMPT.md](docs/build/BUILD_PROMPT.md). Choices made during the build are in [docs/build/v1/DECISIONS.md](docs/build/v1/DECISIONS.md) and [docs/build/v2/DECISIONS.md](docs/build/v2/DECISIONS.md), and open problems are in [docs/build/v2/BLOCKERS.md](docs/build/v2/BLOCKERS.md).
 
 Human checks, not done yet:
 

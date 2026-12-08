@@ -19,7 +19,7 @@ Run on 2026-11-20 before the v0.1.0-rc1 release commit. Each line says what ran 
 | Code review | a separate review subagent and the simplify pass (ponytail rules by hand) | See below |
 | Outside check | a separate subagent that read the repo cold and tried to break the claims | See below |
 
-The ponytail, humanizer and security-audit skills could not be installed (`BLOCKERS.md`). Their checks were done with the tools above and by hand.
+The ponytail, humanizer and security-audit skills could not be installed (`docs/build/v1/BLOCKERS.md`). Their checks were done with the tools above and by hand.
 
 ## ruff check --select S
 
