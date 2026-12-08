@@ -113,15 +113,20 @@ def transcript(cap: _Capture) -> list[dict]:
 
 def failed_transcripts(run_dir: Path) -> dict[str, tuple[dict, list[dict]]]:
     """key -> (episode, transcript) for every failed item of one committed run, replayed in process."""
+    return replay_transcripts(run_dir, lambda key, ep: not ep["passed"])
+
+
+def replay_transcripts(run_dir: Path, select) -> dict[str, tuple[dict, list[dict]]]:
+    """key -> (episode, transcript) for every done item of one committed run that select(key, episode) keeps."""
     state = json.loads((run_dir / "state.json").read_text())
     meta = state["meta"]
     bundle = json.loads(gzip.decompress((run_dir / BUNDLE).read_bytes()))
-    failed = {k: it["episode"] for k, it in state["items"].items() if it.get("status") == "done" and not it["episode"]["passed"]}
+    chosen = {k: it["episode"] for k, it in state["items"].items() if it.get("status") == "done" and select(k, it["episode"])}
     out: dict[str, tuple[dict, list[dict]]] = {}
     with TaskDeskServer() as server:
         sessions: dict = {}
         try:
-            for key in sorted(failed):
+            for key in sorted(chosen):
                 task_id, shape, _ = key.split("|")
                 if shape not in sessions:
                     sessions[shape] = open_session(shape, server.url, "inprocess")
@@ -134,9 +139,9 @@ def failed_transcripts(run_dir: Path) -> dict[str, tuple[dict, list[dict]]]:
 
                 agent.name = "model"
                 ep = run_episode(server, sessions[shape], TASKS_BY_ID[task_id], shape, agent)
-                if ep.passed != failed[key]["passed"] or ep.error:
+                if ep.passed != chosen[key]["passed"] or ep.error:
                     raise RuntimeError(f"{run_dir.name} {key}: replay does not match the record ({ep.error})")
-                out[key] = (failed[key], transcript(cap))
+                out[key] = (chosen[key], transcript(cap))
         finally:
             for s in sessions.values():
                 s.close()

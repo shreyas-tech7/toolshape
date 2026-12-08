@@ -246,7 +246,7 @@
     "steps": [
       "test -f docs/viewer/index.html"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S11",
