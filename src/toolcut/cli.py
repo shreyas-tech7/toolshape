@@ -231,7 +231,7 @@ def cmd_demo(a) -> int:
 def cmd_audit(a) -> int:
     from .audit import main as audit_main
 
-    return audit_main([a.spec, "--context", str(a.context), *(["--json"] if a.json else [])])
+    return audit_main([a.spec, "--context", str(a.context), *(["--json"] if a.json else []), *(["--results", a.results] if a.results else [])])
 
 
 def cmd_export_openapi(a) -> int:
@@ -312,6 +312,7 @@ def main(argv=None) -> int:
     au.add_argument("spec", help="path to an OpenAPI 3 JSON file")
     au.add_argument("--context", type=int, default=32768, help="the model's context window in tokens")
     au.add_argument("--json", action="store_true", help="print JSON instead of text")
+    au.add_argument("--results", default=None, help="folder that holds this repo's results/ (default: the current folder)")
     au.set_defaults(fn=cmd_audit)
 
     eo = sub.add_parser("export-openapi", help="write TaskDesk as an OpenAPI 3 JSON file")

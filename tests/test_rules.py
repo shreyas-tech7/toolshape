@@ -21,8 +21,8 @@ def test_each_rule_is_backed_by_a_number():
     rules = re.split(r"^## \d+\. ", _block(), flags=re.M)[1:]
     assert len(rules) >= 4
     for rule in rules:
-        body = rule.split("\n", 1)[1]
-        assert re.search(r"\d", body), rule.splitlines()[0]
+        body = re.sub(r"`[^`]*`", "", rule.split("\n", 1)[1])  # model names like llama3.2:3b hold digits too
+        assert re.search(r"\d[\d,]*( points|%| of \d| tokens| bytes)", body), rule.splitlines()[0]
 
 
 def test_no_run_means_no_rules(tmp_path):

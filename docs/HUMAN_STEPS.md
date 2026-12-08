@@ -102,5 +102,5 @@ The README's Outside check compares shape C with public numbers from Anthropic, 
 The version is `0.2.0`. `.github/workflows/release.yml` builds the package when you publish a GitHub release and attaches the wheel and sdist to it. It publishes to PyPI only when you turn that on.
 
 1. Merge the v2 pull request into `main`.
-2. To publish to PyPI: on pypi.org, add a pending trusted publisher for project `toolcut`, owner and repo of this GitHub repo, workflow `release.yml`, environment `pypi`. In this repo's Settings, create the environment `pypi` and the repository variable `PUBLISH_PYPI` with the value `true`. The name `toolcut` answered 404 on PyPI on 2026-12-08.
+2. To publish to PyPI: on pypi.org, add a pending trusted publisher for project `toolcut`, owner and repo of this GitHub repo, workflow `release.yml`, environment `pypi`. In this repo's Settings, create the environment `pypi`, give it yourself as a required reviewer so every publish waits for you, and create the repository variable `PUBLISH_PYPI` with the value `true`. The name `toolcut` answered 404 on PyPI on 2026-12-08.
 3. Create a release with the tag `v0.2.0` on `main`. The workflow checks that the tag matches the version.

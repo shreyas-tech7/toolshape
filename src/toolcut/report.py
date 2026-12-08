@@ -294,7 +294,9 @@ def model_table(run: dict) -> str:
     unfinished = [j for j in st["jobs"] if j["result"] != "success" or j["failed"] or j["pending"]]
     seed_text = " and ".join(map(str, seeds)) if len(seeds) <= 2 else ", ".join(map(str, seeds))
     models_text = ", ".join(f"`{t}` (digest {_digest(d) or 'unknown'})" for t, d in models)
-    tokens_text = "the usage field of each Ollama response" if src == {"provider"} else "the provider where given and bytes / 4 otherwise"
+    tokens_text = ("the usage field of each Ollama response. Ollama keeps its prompt cache between the turns of an episode and after the first "
+                   "turn counts only the tokens it had to read again, so these are tokens processed, not what an API that bills the full prompt "
+                   "on every turn would charge" if src == {"provider"} else "the provider where given and bytes / 4 otherwise")
     rows.append("")
     rows.append(f"Source: {_src(run)}, finished {st['finished'][:10]}, lane {setting('provider')} over MCP stdio, "
                 f"models {models_text}, seeds {seed_text}, temperature {setting('temperature')}, "
@@ -496,6 +498,9 @@ def outside_check(root: Path) -> str:
                      + f" One likely reason for the gap is that shape C passed at most {best_c * 100:.0f}% of tasks here, while the measured outside "
                      "run passed every run with both designs. These small CPU models seldom write working code against `search_api`." + early
                      + " So part of the saving here is the cost of stopping early, not of doing the same work more cheaply."
+                     + " The counts also differ in kind. Ollama reuses its prompt cache after the first turn of an episode and counts only new "
+                     "tokens, so the tool list is counted about once per episode here, while a count of full prompts pays it on every request. "
+                     "That makes shape A look cheaper here than per request billing would."
                      + (" A model that keeps going in shape C resends the whole history each turn, which is how "
                         + ", ".join(f"`{k}`" for k, v in changes.items() if v > 0) + " paid more on average." if len(fewer) < len(changes) else "")
                      + " The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.")
@@ -533,7 +538,9 @@ def rules_page(root: Path) -> str:
     shapes_present = [k for k in SHAPES if any(_model_eps(run)[m].get(k, {}).get("done") for m in models)]
     out = [f"Every number below comes from {_src(run)}, `results/tool_sizes.json` or `results/taxonomy.json`, and is rewritten by "
            "`toolcut readme`. Differences are paired over the same tasks with the same model, with a 95% bootstrap interval over tasks "
-           f"({BOOT_N:,} resamples). These are small open models on a CPU. The rules are what held for them, not laws for every model.", ""]
+           f"({BOOT_N:,} resamples). These are small open models on a CPU. The rules are what held for them, not laws for every model. "
+           "Shape D was designed from the failures of the first run on the same tasks, so every rule that leans on shape D is measured in "
+           "sample. A new task set or a second API would test it out of sample.", ""]
 
     def per_model(x, y):
         parts, clear, unclear = [], [], []
@@ -553,8 +560,9 @@ def rules_page(root: Path) -> str:
     if "D" in shapes_present:
         rules.append(("Shape tools around the jobs people do, not around the endpoints.",
                       f"Task tools with one job each (shape D) against one tool per endpoint (shape A), pass rate: {per_model('A', 'D')}"))
-        rules.append(("Give each tool one job. Do not hide several actions behind an action argument.",
-                      f"Shape D splits each action of shape B into its own tool. Pass rate, D minus B: {per_model('B', 'D')}"))
+        rules.append(("Prefer one job per tool to an action argument, with errors that name the valid arguments.",
+                      f"Shape D splits each action of shape B into its own tool, and also accepts loose types and lists valid arguments in its "
+                      f"errors, so this measures the bundle, not one change. Pass rate, D minus B: {per_model('B', 'D')}"))
     elif "B" in shapes_present:
         rules.append(("Shape tools around the jobs people do, not around the endpoints.",
                       f"Task tools (shape B) against one tool per endpoint (shape A), pass rate: {per_model('A', 'B')}"))
@@ -566,30 +574,36 @@ def rules_page(root: Path) -> str:
                       f"rate with any model was {best_c * 100:.0f}%. Pass rate, C minus A: {per_model('A', 'C')} Of the failed shape C episodes, "
                       f"{tags['empty reply']['C']} ended with an empty reply, {tags['call as text']['C']} with a call written as text and "
                       f"{tags['bad code']['C']} with code that crashed."))
+    failed_by_shape = {k: sum(tags[t][k] for t in tags) for k in shapes_present}
+
+    def share(tag):
+        return ", ".join(f"{k} {tags[tag][k]} of {failed_by_shape[k]}" for k in shapes_present)
+
     if tags["invented field"]:
-        counts = ", ".join(f"{k} {tags['invented field'][k]}" for k in shapes_present)
+        counts = share("invented field")
         rules.append(("When a call has a wrong argument, say which arguments the tool takes.",
-                      f"Failed episodes whose first problem was an invented argument or field, per shape: {counts}. Shape D's errors list the "
+                      f"Failed episodes whose first problem was an invented argument or field, of all failed episodes per shape: {counts}. Shape D's errors list the "
                       "valid arguments and it accepts ids sent as strings and lists sent as JSON text."))
     if tags["bad arguments"]:
-        counts = ", ".join(f"{k} {tags['bad arguments'][k]}" for k in shapes_present)
+        counts = share("bad arguments")
         top = [k for k in shapes_present if tags["bad arguments"][k] and tags["bad arguments"][k] == max(tags[t][k] for t in tags)]
         rules.append(("Expect wrong values even when the argument names are right.",
-                      f"Failed episodes whose first problem was a refused value (wrong type, missing, not found), per shape: {counts}. "
+                      f"Failed episodes whose first problem was a refused value (wrong type, missing, not found), of all failed episodes per shape: {counts}. "
                       + (f"It was the most common first failure in shape{'s' if len(top) > 1 else ''} {', '.join(top)}. " if top else "")
                       + "Shape D's error text and looser types removed invented arguments, and its not found errors name the tool that lists "
                       "real ids, but guessed values remained."))
-    a_cells = [m for m in models if _model_eps(run)[m].get("A", {}).get("done") and _model_eps(run)[m].get("C", {}).get("done")]
-    if a_cells:
-        def mean_in(m, k):
-            v = _task_means(_model_eps(run)[m][k]["done"], lambda e: e["extra"]["prompt_tokens"])
-            return sum(v) / len(v)
-
-        m = min(a_cells, key=lambda x: mean_in(x, "A"))
-        rules.append(("Count the tool list as a cost paid on every request.",
-                      f"Shape A's tool list is about {sizes['A']['est_tokens']:,} tokens (bytes / 4) and shape C's about {sizes['C']['est_tokens']:,}. "
-                      f"Each is sent with every request. `{m}` read {mean_in(m, 'A'):,.0f} input tokens per task in shape A and "
-                      f"{mean_in(m, 'C'):,.0f} in shape C."))
+    scripted_path = root / "runs" / "scripted" / "state.json"
+    if scripted_path.exists():
+        agent = _agent_eps(load(scripted_path))
+        if agent.get("A"):
+            eps = list(agent["A"].values())
+            inp = sum(e["extra"]["prompt_tokens"] for e in eps) / len(eps)
+            defs = sum(e["extra"]["tool_def_tokens"] for e in eps) / len(eps)
+            rules.append(("Count the tool list as a cost paid on every request.",
+                          f"Shape A's tool list is about {sizes['A']['est_tokens']:,} tokens (bytes / 4) and shape C's about {sizes['C']['est_tokens']:,}. "
+                          f"An API that bills the full prompt pays it on every turn. In the scripted run (`runs/scripted/state.json`, the oracle's calls "
+                          f"one per turn, counted as bytes / 4), tool definitions were {defs:,.0f} of {inp:,.0f} input tokens per task in shape A. "
+                          "Ollama's own counts in the real runs reuse a cache after the first turn, so they hide most of this repeat cost."))
     for i, (rule, why) in enumerate(rules, 1):
         out += [f"## {i}. {rule}", "", why, ""]
     return "\n".join(out).rstrip("\n")
@@ -636,7 +650,7 @@ def status_line(sizes: dict, oracle: dict, run: dict | None = None) -> str:
     version = __version__.replace("rc", "-rc")
     scripted = f"The oracle solves {solved} and the wrong agents solve {sum(e['passed'] for e in wrong)} of {len(wrong)}. "
     head = f"{real_headline(run)} The scripted {scripted[4:]}" if run else scripted
-    kind = "a release candidate" if "rc" in __version__ else "four tool shapes compared on two APIs"
+    kind = "a release candidate" if "rc" in __version__ else "tool shapes compared on two APIs"
     return (f"**Status:** v{version}, {kind}. {head}Shape C's tool list is {c:,} bytes against {a:,} for shape A. "
             + ("" if run else "No real model has run yet, so the model results are blocked (see Limits)."))
 

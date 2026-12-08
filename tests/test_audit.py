@@ -86,3 +86,44 @@ def test_bad_input_exits_2(tmp_path, capsys):
     assert main([str(tmp_path / "missing.json")]) == 2
     (tmp_path / "bad.json").write_text("{not json")
     assert main([str(tmp_path / "bad.json")]) == 2
+
+
+def _op(path, method="get", **extra):
+    return {path: {method: {"operationId": extra.pop("op", path.strip("/").replace("/", "_").replace("{", "").replace("}", "")),
+                            "summary": "s", **extra}}}
+
+
+def test_page_wrapper_counts_as_a_list():
+    page = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object"}}, "next": {"type": "string"}}}
+    spec = {"openapi": "3.0.3", "components": {"responses": {"Page": {"description": "ok", "content": {"application/json": {"schema": page}}}}},
+            "paths": {**_op("/things", responses={"200": {"$ref": "#/components/responses/Page"}}),
+                      **_op("/things/{id}", parameters=[{"name": "id", "in": "path", "required": True, "schema": {"type": "string"}}],
+                            responses={"200": {"description": "ok", "content": {"application/json": {"schema": {"type": "object"}}}}})}}
+    titles = {x["title"] for x in find_risks(ops_from_spec(spec), 10, 1000, spec)}
+    assert "ids the agent cannot list" not in titles
+
+
+def test_openapi_31_type_lists():
+    spec = {"openapi": "3.1.0", "paths": {**_op("/a/{id}", parameters=[{"name": "id", "in": "path", "required": True, "schema": {"type": ["integer", "null"]}}]),
+                                          **_op("/b", "post", requestBody={"content": {"application/json": {"schema": {
+                                              "type": "object", "properties": {"meta": {"type": ["object", "null"]}}}}}})}}
+    titles = {x["title"] for x in find_risks(ops_from_spec(spec), 10, 1000, spec)}
+    assert {"integer ids in the path", "nested objects or lists in the body"} <= titles
+
+
+def test_odd_specs_fail_cleanly(tmp_path, capsys):
+    cases = ['{"openapi": "3.1.0", "paths": {"/x": null}}', "[1]", '{"paths": {"/x": {"get": {"parameters": [{"in": "query"}]}}}}', "a: b",
+             '{"openapi": "3.0.3"}']
+    codes = []
+    for i, text in enumerate(cases):
+        f = tmp_path / f"s{i}.json"
+        f.write_text(text)
+        codes.append(main([str(f)], root=tmp_path))
+    out = capsys.readouterr().out
+    assert codes == [2, 2, 0, 2, 2] and "Traceback" not in out and "Convert YAML" in out
+
+
+def test_ref_path_items_are_followed():
+    spec = {"openapi": "3.0.3", "components": {"pathItems": {"P": {"get": {"operationId": "get_p", "summary": "s"}}}},
+            "paths": {"/p": {"$ref": "#/components/pathItems/P"}}}
+    assert [o.name for o in ops_from_spec(spec)] == ["get_p"]

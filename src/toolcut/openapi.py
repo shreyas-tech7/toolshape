@@ -61,6 +61,18 @@ def resolve(spec: dict, node, depth: int = 0):
     return node
 
 
+def _deref(spec: dict, node):
+    """Follow local $refs at the top of a node only (a $ref path item), leaving the rest for resolve."""
+    for _ in range(8):
+        if not (isinstance(node, dict) and isinstance(node.get("$ref"), str) and node["$ref"].startswith("#/")):
+            return node
+        target = spec
+        for part in node["$ref"][2:].split("/"):
+            target = target.get(part, {}) if isinstance(target, dict) else {}
+        node = target
+    return {}
+
+
 _NAME = re.compile(r"[^A-Za-z0-9_]")
 
 
@@ -71,7 +83,13 @@ def op_name(method: str, path: str, operation: dict) -> str:
 
 def ops_from_spec(spec: dict) -> tuple[SpecOp, ...]:
     out = []
-    for path, item in (spec.get("paths") or {}).items():
+    paths = spec.get("paths") if isinstance(spec, dict) else None
+    if not isinstance(paths, dict):
+        raise ValueError("the spec has no paths object")
+    for path, item in paths.items():
+        item = _deref(spec, item)
+        if not isinstance(item, dict):
+            continue
         shared = item.get("parameters") or []
         for method in METHODS:
             operation = item.get(method)
@@ -80,7 +98,7 @@ def ops_from_spec(spec: dict) -> tuple[SpecOp, ...]:
             params = []
             for p in shared + (operation.get("parameters") or []):
                 p = resolve(spec, p)
-                if p.get("in") in ("path", "query"):
+                if isinstance(p, dict) and p.get("name") and p.get("in") in ("path", "query"):
                     params.append(SpecParam(p["name"], p["in"], bool(p.get("required") or p["in"] == "path"),
                                             p.get("schema") or {"type": "string"}, (p.get("description") or "").strip()))
             body = resolve(spec, ((operation.get("requestBody") or {}).get("content") or {}).get("application/json", {}).get("schema"))

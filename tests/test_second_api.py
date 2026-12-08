@@ -96,3 +96,16 @@ def test_mcp_call_reaches_the_mock(pet):
         bad = m.call("getPetById", {"petId": 999})
     assert not ok.is_error and json.loads(ok.text)["name"] == "doggie"
     assert bad.is_error and "not found" in bad.text
+
+
+TOOL_LIST_SHA = {"A": "e80aabdc22904912b7b33405bb6a076399b84ec4b054edc16401c53f4dfcaaed",
+                 "C": "a641bbe69e5b73a805516c9f96bc52f7fb7c7d2a0470922191bd751ba693b101"}
+
+
+@pytest.mark.parametrize("shape_key", ["A", "C"])
+def test_generated_tool_lists_are_pinned(shape_key):
+    """The Petstore record cache matches requests byte for byte, so the generated tool lists must not drift.
+    If this fails on purpose, record Petstore again."""
+    tools = make_shape(shape_key, "http://127.0.0.1:1", "petstore").list_tools()
+    digest = hashlib.sha256(json.dumps(tools, separators=(",", ":"), sort_keys=True).encode()).hexdigest()
+    assert digest == TOOL_LIST_SHA[shape_key]

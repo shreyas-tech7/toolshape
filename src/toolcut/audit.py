@@ -38,8 +38,16 @@ def sizes(ops: tuple[SpecOp, ...], label: str = "the") -> dict[str, dict]:
     return out
 
 
+def _type(schema) -> str:
+    """The schema type, reading OpenAPI 3.1 type lists such as ["integer", "null"] as their non-null type."""
+    t = schema.get("type") if isinstance(schema, dict) else None
+    if isinstance(t, list):
+        t = next((x for x in t if x != "null"), None)
+    return str(t or "")
+
+
 def _id_param(op: SpecOp):
-    return next((p for p in op.params if p.where == "path" and p.schema.get("type") == "integer"), None)
+    return next((p for p in op.params if p.where == "path" and _type(p.schema) == "integer"), None)
 
 
 def _list_paths(spec: dict, ops: tuple[SpecOp, ...]) -> set[str]:
@@ -52,11 +60,15 @@ def _list_paths(spec: dict, ops: tuple[SpecOp, ...]) -> set[str]:
         get = (item or {}).get("get")
         if not isinstance(get, dict):
             continue
-        resp = (get.get("responses") or {}).get("200") or (get.get("responses") or {}).get("default") or {}
-        schema = resolve(spec, ((resp.get("content") or {}).get("application/json") or {}).get("schema"))
+        responses = get.get("responses") or {}
+        resp = resolve(spec, responses.get("200") or responses.get("default") or {})
+        content = (resp.get("content") or {}) if isinstance(resp, dict) else {}
+        schema = resolve(spec, (content.get("application/json") or {}).get("schema"))
         if isinstance(schema, dict) and schema:
             typed = True
-            if schema.get("type") == "array":
+            props = schema.get("properties") or {}
+            # A list, or a page wrapper such as {"items": [...], "next": ...}
+            if _type(schema) == "array" or any(_type(v) == "array" for v in props.values() if isinstance(v, dict)):
                 out.add(path)
     if not typed:
         out = {op.path for op in ops if op.method == "GET" and not any(p.where == "path" for p in op.params)}
@@ -81,7 +93,7 @@ def find_risks(ops: tuple[SpecOp, ...], tool_tokens: int, budget: int, spec: dic
     if ints:
         risks.append({"tag": "bad arguments", "title": "integer ids in the path", "ops": ints,
                       "why": "Models often send ids as strings. Accept both, or say the type in the description."})
-    nested = sorted({op.name for op in ops for p in op.params if p.where == "body" and p.schema.get("type") in ("object", "array")})
+    nested = sorted({op.name for op in ops for p in op.params if p.where == "body" and _type(p.schema) in ("object", "array")})
     if nested:
         risks.append({"tag": "invented field", "title": "nested objects or lists in the body", "ops": nested,
                       "why": "Models invent or drop keys inside nested values. Flatten them or give an example."})
@@ -104,7 +116,10 @@ def evidence(root: Path) -> dict:
     tags: Counter = Counter()
     path = root / "results" / "taxonomy.json"
     if path.exists():
-        tags = Counter(e["primary"] for e in json.loads(path.read_text())["episodes"])
+        try:
+            tags = Counter(e["primary"] for e in json.loads(path.read_text())["episodes"])
+        except (ValueError, KeyError, TypeError):
+            tags = Counter()
     best: dict[str, float] = {}
     try:
         from .report import _model_eps, _pass_ci, record_run
@@ -174,12 +189,24 @@ def main(argv: list[str] | None = None, root: Path | None = None) -> int:
     ap.add_argument("spec", help="path to an OpenAPI 3 JSON file")
     ap.add_argument("--context", type=int, default=DEFAULT_CONTEXT, help="the model's context window in tokens")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
+    ap.add_argument("--results", default=None, help="folder that holds this repo's results/ (default: the current folder)")
     a = ap.parse_args(argv)
     try:
-        spec = json.loads(Path(a.spec).read_text(encoding="utf-8"))
-        r = audit(spec, root or Path.cwd(), a.context)
-    except (OSError, ValueError) as e:
+        text = Path(a.spec).read_text(encoding="utf-8")
+    except OSError as e:
         print(f"toolcut audit: {e}")
+        return 2
+    try:
+        spec = json.loads(text)
+    except ValueError:
+        print(f"toolcut audit: {a.spec} is not JSON. Only JSON specs are read. Convert YAML first, for example with yq -o=json.")
+        return 2
+    try:
+        if not isinstance(spec, dict):
+            raise ValueError("the top level of the spec must be an object")
+        r = audit(spec, Path(a.results) if a.results else (root or Path.cwd()), a.context)
+    except (ValueError, TypeError, KeyError, AttributeError) as e:
+        print(f"toolcut audit: cannot read this spec: {type(e).__name__}: {e}")
         return 2
     print(json.dumps(r, indent=1) if a.json else render(r))
     return 0
