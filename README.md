@@ -47,16 +47,7 @@ Each shape runs as a real MCP server over stdio (`python -m toolcut.mcp_server -
 
 ## Results
 
-<!-- toolcut:results:start -->
-| Shape | Oracle passes [95% CI] | Wrong agents pass | Calls per task [95% CI] | Round-trip tokens per task [95% CI] | Seconds per task |
-|---|---|---|---|---|---:|
-| A: one tool per endpoint | 40/40 [91%, 100%] | 0/80 | 7.1 [3.1, 12.9] | 1,047 [572, 1,617] | 0.028 |
-| B: task-sized tools | 40/40 [91%, 100%] | 0/80 | 6.2 [2.5, 11.7] | 764 [338, 1,283] | 0.027 |
-| C: search_api + run_code | 40/40 [91%, 100%] | 0/80 | 2.0 [2.0, 2.0] | 1,603 [1,597, 1,608] | 0.119 |
-| D: task tools, one job each | 40/40 [91%, 100%] | 0/80 | 6.2 [2.5, 11.7] | 743 [330, 1,248] | 0.030 |
-
-Source: `results/oracle.json`, 2026-12-08, seed 42, transport mcp, no model (scripted oracle). Pass intervals are Wilson. The oracle is deterministic, so its intervals describe the spread over these 40 tasks, not run to run noise. Mean intervals are a bootstrap over the 40 tasks (2,000 resamples, seed 7). Seconds depend on the machine in `docs/ENVIRONMENT.md`.
-<!-- toolcut:results:end -->
+The scripted oracle solves every task in every shape and the wrong agents solve none. Those tables are in [docs/results.md](docs/results.md).
 
 Tool definition sizes, read from each MCP server's tool list:
 
@@ -207,33 +198,7 @@ A free model costs nothing per call, so the cost here is tokens. The scripted ru
 Source: `runs/scripted/state.json`, 2026-11-20, model `fake-oracle-replay` (local fake endpoint), transport inprocess. This is not a language model. A local fake endpoint replays the oracle's calls one per turn through the real agent loop, so it shows the least an agent pays to make those calls. Token counts come from the usage field of the local fake endpoint, which itself estimates bytes / 4.
 <!-- toolcut:cost:end -->
 
-Differences against shape A, paired by task:
-
-<!-- toolcut:paired:start -->
-| Comparison | Calls per task, difference [95% CI] | Input tokens per task, difference [95% CI] |
-|---|---|---|
-| B minus A | -0.93 [-1.45, -0.47] | -15,760 [-29,063, -6,585] |
-| C minus A | -5.12 [-10.93, -1.07] | -50,702 [-112,232, -9,224] |
-| D minus A | -0.93 [-1.45, -0.47] | -10,698 [-20,471, -3,811] |
-
-Paired by task. The interval resamples the 40 task pairs. Calls come from the oracle run and tokens from the scripted agent run.
-<!-- toolcut:paired:end -->
-
-### When each shape wins
-
-<!-- toolcut:wins:start -->
-| Category | What it means | Tasks | Mean calls A / B / C / D | Mean input tokens A / B / C / D | Fewest tokens |
-|---|---|---:|---|---|---|
-| single | one change to one known record | 8 | 1.1 / 1.1 / 2.0 / 1.1 | 5,307 / 3,100 / 3,710 / 4,767 | B |
-| names | the task names people or projects, not ids | 8 | 2.1 / 2.1 / 2.0 / 2.1 | 8,399 / 4,712 / 3,732 / 7,151 | C |
-| multi | a few dependent steps | 8 | 3.6 / 3.4 / 2.0 / 3.4 | 13,114 / 7,035 / 3,781 / 10,440 | C |
-| bulk | the same change to many records | 7 | 5.6 / 3.4 / 2.0 / 3.4 | 20,592 / 7,541 / 3,780 / 10,997 | C |
-| lookup | a question answered by reading and counting | 9 | 21.2 / 19.0 / 2.0 / 19.0 | 202,218 / 152,966 / 3,818 / 166,101 | C |
-
-Computed from the oracle run and the scripted agent run. A real model adds wrong turns and retries that these numbers leave out.
-<!-- toolcut:wins:end -->
-
-Shape A resends every endpoint's definition on every turn, and its results pile up in the conversation. That cost grows with the number of steps, so it is worst on lookups that read many pages. Shape B cuts the definitions and the steps for name lookups and bulk changes, but a lookup that must read every comment still takes many calls. Shape C pays a fixed cost: one search and one script, whatever the task. It writes more output tokens, because the script is output, and the oracle's script is longer than a model's would be. That matches what the Anthropic post and the AIMultiple test reported, though here the tokens are a floor from a scripted run, not from a model. Whether a model can write those scripts correctly is the open question, and only a real run answers it.
+Shape A resends every endpoint's definition on every turn, so its cost grows with the number of steps. Shape C pays a fixed cost of one search and one script, whatever the task. The paired differences and a breakdown by task category are in [docs/results.md](docs/results.md).
 
 ## 10-minute run guide
 
@@ -272,38 +237,23 @@ To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE
 
 ## Status, tests and upkeep
 
-- **Status:** finished portfolio piece, in maintenance. CI runs on every push and pull request.
-- **Test:** `./init.sh` installs, runs ruff and every test offline. `.venv/bin/toolcut readme --check` confirms the README tables match the results files.
-- **Deploy:** nothing to host. It is a command-line benchmark you install from the repo.
-- **Env vars:** only record mode reads a key, from the variable you name with `--key-env` (for example `GROQ_API_KEY`). Names are in [.env.example](.env.example).
-- **Folders:** `src/toolcut/` (package), `tests/`, `runs/`, `results/`, `scripts/`, `docs/`, `evals/`.
-- **Known issues:** see [Limits](#limits) below and [docs/build/v2/BLOCKERS.md](docs/build/v2/BLOCKERS.md).
-- **For agents and maintainers:** [AGENTS.md](AGENTS.md), [docs/RUNBOOK.md](docs/RUNBOOK.md), [docs/SCOPE.md](docs/SCOPE.md).
+Finished portfolio piece, in maintenance. CI runs `./init.sh` and `toolcut readme --check` on every push and pull request. Nothing to host. Only record mode reads a key, from the variable you name with `--key-env` (names in [.env.example](.env.example)). Agents and maintainers start at [AGENTS.md](AGENTS.md) and [docs/RUNBOOK.md](docs/RUNBOOK.md). Open problems are in [docs/build/v2/BLOCKERS.md](docs/build/v2/BLOCKERS.md) and ideas in [docs/PROPOSALS.md](docs/PROPOSALS.md).
 
 ## Limits
 
 - **Small open models only:** the real runs use `qwen2.5:3b`, `qwen2.5:7b` and `llama3.2:3b` on a CPU runner in GitHub Actions, with temperature 0 and two seeds. At temperature 0 two seeds are close to one sample, so the task is the unit of analysis and the intervals are over tasks. Small models fail in ways that larger or hosted models may not, so these numbers say little about how those models would rank the shapes. The scripted numbers are a floor. They leave out wrong turns, retries and the model's own reasoning. See [docs/build/v2/BLOCKERS.md](docs/build/v2/BLOCKERS.md).
 - **One fake API:** TaskDesk is small and invented. Its data is synthetic and seeded. A real API has more endpoints, rate limits and messier errors, and the gaps between shapes would likely be larger.
-- **Three models:** each model's results say how that model handles these shapes. They do not rank the shapes for every model.
-- **Tokens are estimated:** the scripted run counts tokens as bytes / 4. A real run uses the provider's usage field when it has one and marks each episode with where its count came from.
-- **The oracle's scripts are long:** in shape C the oracle sends its whole helper library with every script, a few kilobytes of code. A model would write a shorter script, so shape C's output tokens in the scripted run are higher than a model's would be. The script also sits in the history that the next turn sends.
-- **One call per turn:** the scripted run makes one tool call per model turn. Real models can make several calls in one turn, which would help shapes A and B.
+- **The scripted run is a floor:** it counts tokens as bytes / 4, makes one tool call per turn and, in shape C, sends the oracle's whole helper library with every script. A model makes wrong turns but writes shorter scripts and can make several calls in one turn. A real run uses the provider's usage field when it has one.
 - **The sandbox is not a security sandbox:** it guards this local benchmark only. It stops a script from opening sockets other than the fake API, reading or writing outside its temp folder, starting processes or running too long. An outside check found ways past an earlier version through Python's own introspection. Those are fixed and tested, but Python has many more, so a determined attacker could still get past it. Do not run code you do not trust with it. Details are in [docs/SECURITY_CHECKS.md](docs/SECURITY_CHECKS.md).
 - **Tool output is data:** the agent loop sends tool results back to the model as tool messages and its system prompt says they are never instructions. That lowers the risk of a planted instruction in the data. It does not remove it.
 
 ## Glossary
 
 - **MCP:** the Model Context Protocol, a standard way for an agent to list and call tools on a server.
-- **Shape:** one design of MCP tools over the same API.
-- **Tool definition:** a tool's name, description and JSON schema. The model reads all of them on every turn.
-- **Oracle:** a scripted agent that runs a known correct plan. It shows each task is solvable in each shape.
-- **Wrong agent:** a scripted agent that does nothing or solves the next task. It shows the scorer catches failures.
-- **Round trip:** the bytes of a tool call's arguments plus its result.
-- **Scripted run:** the agent loop run against a local fake endpoint that replays the oracle's calls. It is not a model.
-- **Record mode and replay:** record mode saves every model exchange to a fixture. Replay reads the fixture back and fails if the loop sends a different request.
-- **Wilson interval:** a 95% interval for a pass rate that stays sensible at 0% and 100%.
-- **Bootstrap interval:** a 95% interval for a mean, found by resampling the tasks many times.
-- **Paired difference:** the difference between two shapes on the same task, averaged over tasks.
+- **Shape:** one design of MCP tools over the same API. A **tool definition** is a tool's name, description and JSON schema, which the model reads on every turn.
+- **Oracle:** a scripted agent that runs a known correct plan. A **wrong agent** does nothing or solves the next task, to show the scorer catches failures.
+- **Record mode and replay:** record mode saves every model exchange to a fixture. Replay reads it back offline and fails if the loop sends a different request.
+- **Wilson and bootstrap intervals:** 95% intervals for a pass rate and for a mean. A **paired difference** compares two shapes on the same task.
 
 ## Related work
 

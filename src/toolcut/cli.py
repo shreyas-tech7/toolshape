@@ -174,7 +174,7 @@ def cmd_report(a) -> int:
     return 0
 
 
-GENERATED = ("README.md", "docs/rules.md")
+GENERATED = ("README.md", "docs/rules.md", "docs/results.md")
 
 
 def cmd_readme(a) -> int:
