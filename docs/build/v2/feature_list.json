@@ -216,7 +216,7 @@
     "steps": [
       "grep -n 'agent reliability stack' README.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P07",

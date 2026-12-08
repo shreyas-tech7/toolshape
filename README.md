@@ -285,7 +285,7 @@ To try your own tool design, follow [docs/ADDING_A_SHAPE.md](docs/ADDING_A_SHAPE
 - [LiveMCPBench](https://arxiv.org/html/2508.01780v2) tests agents across a large set of live MCP tools and tasks.
 - [TheMCPCompany](https://arxiv.org/abs/2510.19286) tests agents on enterprise tasks over many MCP tools.
 - [Code execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) by Anthropic argues for letting the agent write code against tools instead of calling each tool directly.
-- [AIMultiple's test of code execution with MCP](https://research.aimultiple.com/code-execution-with-mcp) reported 78.5% fewer input tokens (165K against 771K) and 2.2 times more output tokens with code execution, on GPT-4.1 only. toolcut asks the same question with the API held fixed.
+- [AIMultiple's test of code execution with MCP](https://aimultiple.com/code-execution-with-mcp) measured fewer input tokens with code execution on GPT-4.1. Its numbers sit next to ours in the [Outside check](#outside-check). toolcut asks the same question with the API held fixed.
 
 ## How this was built
 
@@ -296,3 +296,15 @@ Human checks, not done yet:
 - A person has read the code and the tests.
 - A person has run the 10-minute guide on a clean machine.
 - A person has read the recorded real-model episodes. An agent started the runs and a workflow recorded them.
+
+## Part of the agent reliability stack
+
+Five small tools, each answering one question about agents in production:
+
+- [agentqueue](https://github.com/shreyas-tech7/agentqueue): how do you run agent jobs so a crash never repeats a paid call or a side effect?
+- [toolshape](https://github.com/shreyas-tech7/toolshape): how should tools be shaped so agents use them well?
+- [gatedmind](https://github.com/shreyas-tech7/gatedmind): how do you keep answers inside what each person may read?
+- [tracefault](https://github.com/shreyas-tech7/tracefault): which agent runs failed, and why, grouped by cause?
+- [calibra-eval](https://github.com/shreyas-tech7/calibra-eval): how do you measure agents with judges that are checked first?
+
+More from the owner: [github.com/shreyas-tech7](https://github.com/shreyas-tech7).
