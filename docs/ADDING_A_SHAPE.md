@@ -2,15 +2,15 @@
 
 A shape is a set of MCP tools over the same TaskDesk API. To compare a new design, you add one class and register it. The tasks, the scorer, the API and the agent loop stay the same. That is the point of the benchmark: only the tool design changes.
 
-The worked example is shape D, which has one tool per resource with the operation as an argument. Its code is in `src/toolcut/shapes/example_grouped.py` and `tests/test_shape_guide.py` runs it.
+The worked example is shape E, which has one tool per resource with the operation as an argument. Its code is in `src/toolcut/shapes/example_grouped.py` and `tests/test_shape_guide.py` runs it.
 
 ## 1. Write the class
 
 Subclass `Shape` and fill in two methods. `tools()` returns MCP tool definitions. `dispatch()` runs one call and returns a dict or a list. The base class turns API errors into tool errors, so a bad call comes back as text with `is_error` set and never crashes the agent.
 
 ```python
-class ShapeD(Shape):
-    key = "D"
+class ShapeE(Shape):
+    key = "E"
     title = "D: one tool per resource"
 
     def __init__(self, api_url: str):
@@ -28,11 +28,11 @@ Use the typed client in `toolcut.taskdesk.client`. Never talk to the database di
 
 ## 2. Register it
 
-Add the class to `SHAPES` in `src/toolcut/shapes/__init__.py`. The MCP server, `open_session` and the CLI read that dict, so `python -m toolcut.mcp_server --shape D` works with no other change.
+Add the class to `SHAPES` in `src/toolcut/shapes/__init__.py`. The MCP server, `open_session` and the CLI read that dict, so `python -m toolcut.mcp_server --shape E` works with no other change.
 
 ## 3. Teach the oracle to drive it
 
-The oracle runs one plan per task against a small helper layer. Add a branch to `run_plan` in `src/toolcut/oracle.py` that builds those helpers on your tools. Shape D reuses the shape A helpers through a proxy that routes each client method to its resource tool. See `GroupedProxy` in `tests/test_shape_guide.py`.
+The oracle runs one plan per task against a small helper layer. Add a branch to `run_plan` in `src/toolcut/oracle.py` that builds those helpers on your tools. Shape E reuses the shape A helpers through a proxy that routes each client method to its resource tool. See `GroupedProxy` in `tests/test_shape_guide.py`.
 
 ## 4. Prove it reaches every operation
 

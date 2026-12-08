@@ -28,9 +28,9 @@ def group_of(op_name: str) -> str:
     return "tasks"
 
 
-class ShapeD(Shape):
-    key = "D"
-    title = "D: one tool per resource"
+class ShapeE(Shape):
+    key = "E"
+    title = "E: one tool per resource"
 
     def __init__(self, api_url: str):
         super().__init__(api_url)
