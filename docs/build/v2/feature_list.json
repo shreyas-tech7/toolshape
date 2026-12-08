@@ -236,7 +236,7 @@
     "steps": [
       "test -f docs/rules.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P09",

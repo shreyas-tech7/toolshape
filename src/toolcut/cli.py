@@ -174,20 +174,28 @@ def cmd_report(a) -> int:
     return 0
 
 
+GENERATED = ("README.md", "docs/rules.md")
+
+
 def cmd_readme(a) -> int:
     from .report import fill, sections, stale
 
-    path = _root() / "README.md"
-    text = path.read_text()
     secs = sections(_root())
     if a.check:
-        bad = stale(text, secs)
+        bad = []
+        for name in GENERATED:
+            path = _root() / name
+            if path.exists():
+                bad += [f"{name} ({s})" for s in stale(path.read_text(), secs)]
         if bad:
-            print("README is out of date in: " + ", ".join(bad) + ". Run `toolcut readme`.")
+            print("Out of date: " + ", ".join(bad) + ". Run `toolcut readme`.")
             return 1
         print("README matches the results files")
         return 0
-    path.write_text(fill(text, secs))
+    for name in GENERATED:
+        path = _root() / name
+        if path.exists():
+            path.write_text(fill(path.read_text(), secs))
     print("README tables rewritten from results files")
     return 0
 

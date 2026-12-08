@@ -502,6 +502,99 @@ def outside_check(root: Path) -> str:
     return "\n".join(rows + lines)
 
 
+def _paired_cell(run: dict, model: str, x: str, y: str, f, scale: float = 1.0) -> tuple[float, float, float, int] | None:
+    """y minus x for one model on the tasks both shapes ran, with the paired bootstrap interval, times scale."""
+    cells = _model_eps(run)[model]
+    ex, ey = cells.get(x, {}).get("done", []), cells.get(y, {}).get("done", [])
+    common = {e["task"] for e in ex} & {e["task"] for e in ey}
+    if not common:
+        return None
+    m, lo, hi = paired_diff(_task_means([e for e in ex if e["task"] in common], f), _task_means([e for e in ey if e["task"] in common], f))
+    return m * scale, lo * scale, hi * scale, len(common)
+
+
+def _pts(c) -> str:
+    return f"{c[0]:+.0f} points [{c[1]:+.0f}, {c[2]:+.0f}]"
+
+
+def rules_page(root: Path) -> str:
+    """Tool design rules, each with the numbers from this repo that back it. Built only from results files."""
+    run = record_run(root)
+    if not run:
+        return "No real-model run yet, so no rule has evidence."
+    models = sorted(_model_eps(run))
+    passed = lambda e: e["passed"]  # noqa: E731
+    sizes = load(root / "results" / "tool_sizes.json")["shapes"]
+    tax_path = root / "results" / "taxonomy.json"
+    tax = load(tax_path) if tax_path.exists() else {"episodes": []}
+    tags = defaultdict(lambda: defaultdict(int))
+    for e in tax["episodes"]:
+        tags[e["primary"]][e["shape"]] += 1
+    shapes_present = [k for k in SHAPES if any(_model_eps(run)[m].get(k, {}).get("done") for m in models)]
+    out = [f"Every number below comes from {_src(run)}, `results/tool_sizes.json` or `results/taxonomy.json`, and is rewritten by "
+           "`toolcut readme`. Differences are paired over the same tasks with the same model, with a 95% bootstrap interval over tasks "
+           f"({BOOT_N:,} resamples). These are small open models on a CPU. The rules are what held for them, not laws for every model.", ""]
+
+    def per_model(x, y):
+        parts, clear, unclear = [], [], []
+        for m in models:
+            c = _paired_cell(run, m, x, y, passed, 100)
+            if c:
+                parts.append(f"`{m}` {_pts(c)}")
+                (unclear if c[1] <= 0 <= c[2] else clear).append(f"`{m}`")
+        text = ", ".join(parts) + "."
+        if unclear and clear:
+            text += f" The interval excludes 0 for {' and '.join(clear)}. For {' and '.join(unclear)} these runs cannot tell the shapes apart."
+        elif unclear:
+            text += " Every interval includes 0, so these runs cannot tell the shapes apart."
+        return text
+
+    rules = []
+    if "D" in shapes_present:
+        rules.append(("Shape tools around the jobs people do, not around the endpoints.",
+                      f"Task tools with one job each (shape D) against one tool per endpoint (shape A), pass rate: {per_model('A', 'D')}"))
+        rules.append(("Give each tool one job. Do not hide several actions behind an action argument.",
+                      f"Shape D splits each action of shape B into its own tool. Pass rate, D minus B: {per_model('B', 'D')}"))
+    elif "B" in shapes_present:
+        rules.append(("Shape tools around the jobs people do, not around the endpoints.",
+                      f"Task tools (shape B) against one tool per endpoint (shape A), pass rate: {per_model('A', 'B')}"))
+    if "C" in shapes_present:
+        a, c = sizes["A"]["bytes"], sizes["C"]["bytes"]
+        best_c = max(_pass_ci(_model_eps(run)[m]["C"]["done"])[0] for m in models if _model_eps(run)[m].get("C", {}).get("done"))
+        rules.append(("A smaller tool list is not the goal on its own. Small models fail when they must write code to use the API.",
+                      f"Shape C's tool list is {(1 - c / a) * 100:.0f}% smaller than shape A's ({c:,} against {a:,} bytes), yet its best pass "
+                      f"rate with any model was {best_c * 100:.0f}%. Pass rate, C minus A: {per_model('A', 'C')} Of the failed shape C episodes, "
+                      f"{tags['empty reply']['C']} ended with an empty reply, {tags['call as text']['C']} with a call written as text and "
+                      f"{tags['bad code']['C']} with code that crashed."))
+    if tags["invented field"]:
+        counts = ", ".join(f"{k} {tags['invented field'][k]}" for k in shapes_present)
+        rules.append(("When a call has a wrong argument, say which arguments the tool takes.",
+                      f"Failed episodes whose first problem was an invented argument or field, per shape: {counts}. Shape D's errors list the "
+                      "valid arguments and it accepts ids sent as strings and lists sent as JSON text."))
+    if tags["bad arguments"]:
+        counts = ", ".join(f"{k} {tags['bad arguments'][k]}" for k in shapes_present)
+        top = [k for k in shapes_present if tags["bad arguments"][k] and tags["bad arguments"][k] == max(tags[t][k] for t in tags)]
+        rules.append(("Expect wrong values even when the argument names are right.",
+                      f"Failed episodes whose first problem was a refused value (wrong type, missing, not found), per shape: {counts}. "
+                      + (f"It was the most common first failure in shape{'s' if len(top) > 1 else ''} {', '.join(top)}. " if top else "")
+                      + "Shape D's error text and looser types removed invented arguments, and its not found errors name the tool that lists "
+                      "real ids, but guessed values remained."))
+    a_cells = [m for m in models if _model_eps(run)[m].get("A", {}).get("done") and _model_eps(run)[m].get("C", {}).get("done")]
+    if a_cells:
+        def mean_in(m, k):
+            v = _task_means(_model_eps(run)[m][k]["done"], lambda e: e["extra"]["prompt_tokens"])
+            return sum(v) / len(v)
+
+        m = min(a_cells, key=lambda x: mean_in(x, "A"))
+        rules.append(("Count the tool list as a cost paid on every request.",
+                      f"Shape A's tool list is about {sizes['A']['est_tokens']:,} tokens (bytes / 4) and shape C's about {sizes['C']['est_tokens']:,}. "
+                      f"Each is sent with every request. `{m}` read {mean_in(m, 'A'):,.0f} input tokens per task in shape A and "
+                      f"{mean_in(m, 'C'):,.0f} in shape C."))
+    for i, (rule, why) in enumerate(rules, 1):
+        out += [f"## {i}. {rule}", "", why, ""]
+    return "\n".join(out).rstrip("\n")
+
+
 def petstore_status(root: Path) -> str:
     run = record_run(root, "petstore")
     if not run:
@@ -575,6 +668,7 @@ def sections(root: Path) -> dict[str, str]:
         "taxonomy": taxonomy_table(root),
         "petstore": petstore_status(root),
         "outside": outside_check(root),
+        "rules": rules_page(root),
     }
 
 
