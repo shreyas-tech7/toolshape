@@ -25,7 +25,10 @@ def test_readme_matches_results():
 
 
 def test_every_section_has_a_block():
-    text = Path("README.md").read_text()
+    """Each generated section has its block in the README or another file `toolcut readme` writes (docs/rules.md)."""
+    from toolcut.cli import GENERATED
+
+    text = "".join(Path(f).read_text() for f in GENERATED)
     for name in sections(ROOT):
         if name != "per_task":
             assert START.format(name) in text, name
