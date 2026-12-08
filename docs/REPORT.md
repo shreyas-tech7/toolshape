@@ -100,19 +100,19 @@ Source: `results/record/full-1/` and `results/record/full-2/`. Each row subtract
 
 ## Failure taxonomy
 
-| Primary tag | Shape A | Shape B | Shape C | All |
-| --- | --- | --- | --- | --- |
-| loop | 1 | 7 | 17 | 25 |
-| invented field | 25 | 26 | 55 | 106 |
-| bad code | 0 | 0 | 9 | 9 |
-| bad arguments | 93 | 73 | 31 | 197 |
-| call as text | 8 | 7 | 42 | 57 |
-| empty reply | 1 | 4 | 59 | 64 |
-| gave up | 0 | 0 | 18 | 18 |
-| wrong end state | 65 | 39 | 7 | 111 |
-| failed episodes | 193 | 156 | 238 | 587 |
+| Primary tag | Shape A | Shape B | Shape C | Shape D | All |
+| --- | --- | --- | --- | --- | --- |
+| loop | 1 | 7 | 17 | 2 | 27 |
+| invented field | 25 | 26 | 55 | 0 | 106 |
+| bad code | 0 | 0 | 9 | 0 | 9 |
+| bad arguments | 93 | 73 | 31 | 73 | 270 |
+| call as text | 8 | 7 | 42 | 2 | 59 |
+| empty reply | 1 | 4 | 59 | 1 | 65 |
+| gave up | 0 | 0 | 18 | 0 | 18 |
+| wrong end state | 65 | 39 | 7 | 55 | 166 |
+| failed episodes | 193 | 156 | 238 | 133 | 720 |
 
-Source: `results/taxonomy.json`, every failed episode of run `full-1` (the episodes in the model table above), replayed offline and tagged by the rules in `src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. The rules read the transcript only, never the model's own account of what it did.
+Source: `results/taxonomy.json`, every failed episode of runs `full-1` and `full-2` (the episodes in the model table above), replayed offline and tagged by the rules in `src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. The rules read the transcript only, never the model's own account of what it did.
 
 ### Three example transcripts
 
@@ -148,6 +148,14 @@ tool:  ERROR: Error: TypeError: update_task() got unexpected argument(s): id, ta
 model: taskdesk.update_task(id=37, task={'labels': [{'name': 'design', 'value': ''}]})
 ```
 
+**Shape D, bad arguments** (`llama3.2:3b`, seed 1, task t09). Tags: bad arguments, gave up. Scorer: tasks 19 assignee_id is None, expected 3.
+
+```text
+call:  create_task {"assignee":"Aiko Tanaka","project":"19","title":"Task 19"}
+tool:  ERROR: {"error": "project 19 not found. Use list_projects to see what exists", "status": 404}
+model: It seems that project 19 does not exist in TaskDesk. I will list the available projects for you to choose from. Available projects: 1. Project 1 2. Project 2 3. Project 3 Please select a project number to assign task 19 to Aiko Tanaka.
+```
+
 ## Second API: Swagger Petstore
 
 No real-model run on Petstore is committed yet. `record/request.json` asks for one.
@@ -175,7 +183,7 @@ Their numbers come from `results/outside_check.json`, read on 2026-12-08. Ours c
 
 **Tool list.** Shape C's tool list is 86.3% smaller than shape A's here, against 99.95% smaller for Cloudflare. The direction matches and the size does not. The reason is scale. Shape C costs about the same at any API size, because it has two tools whatever the API holds. Shape A grows with every endpoint. TaskDesk has 25 endpoints. The Cloudflare API has over 2,500, so the same design saves a far larger share there.
 
-**Input tokens per task.** Shape C used fewer input tokens than shape A for 2 of 3 models here (`llama3.2:3b` 73.0% less, `qwen2.5:3b` 53.3% more, `qwen2.5:7b` 44.3% less), against Anthropic 98.7% less and AIMultiple 78.5% less. The direction matches for most models and the size is smaller for every model. For `qwen2.5:3b` the paired interval of the difference includes 0, so these runs cannot tell the two shapes apart on input tokens. One likely reason for the gap is that shape C passed at most 2% of tasks here, while the measured outside run passed every run with both designs. These small CPU models seldom write working code against `search_api`. So part of the saving here is the cost of stopping early, not of doing the same work more cheaply. A model that keeps going in shape C resends the whole history each turn, which is how `qwen2.5:3b` paid more on average. The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.
+**Input tokens per task.** Shape C used fewer input tokens than shape A for 2 of 3 models here (`llama3.2:3b` 73.0% less, `qwen2.5:3b` 53.3% more, `qwen2.5:7b` 44.3% less), against Anthropic 98.7% less and AIMultiple 78.5% less. The direction matches for most models and the size is smaller for every model. For `qwen2.5:3b` the paired interval of the difference includes 0, so these runs cannot tell the two shapes apart on input tokens. One likely reason for the gap is that shape C passed at most 2% of tasks here, while the measured outside run passed every run with both designs. These small CPU models seldom write working code against `search_api`. 119 of 238 failed shape C episodes ended with an empty reply, a call written as text or giving up (see the taxonomy above). So part of the saving here is the cost of stopping early, not of doing the same work more cheaply. A model that keeps going in shape C resends the whole history each turn, which is how `qwen2.5:3b` paid more on average. The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.
 
 ## Per task
 

@@ -9524,6 +9524,2169 @@
    ],
    "task": "t40",
    "tool_calls": 10
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 37 still has label 'design'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t05",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 19 assignee_id is None, expected 3"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t09",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "projects 4 name is 'Ops', expected 'Operations'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t12",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "projects 3 owner_id is 1, expected 6"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t16",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 71 assignee_id is 2, expected 9"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t17",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks in the new project: []",
+    "expected exactly one new task"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t18",
+   "tool_calls": 2
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 71 status is 'todo', expected 'in_progress'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t19",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 17 body is 'Looks good to me.'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t20",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 14 still exists",
+    "comment 27 still exists",
+    "comment 35 still exists"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t21",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "projects 3 status is 'active', expected 'archived'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t22",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "new task labels is [\"'frontend']\", \"['bug'\"], expected ['bug', 'frontend']"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t23",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 9 assignee_id is 6, expected 2",
+    "expected exactly one new comment on task 9, found 0"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t24",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 54 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t25",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 46 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t26",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 21 assignee_id is 8, expected None",
+    "task 42 assignee_id is 8, expected None"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t27",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 38 priority is 'low', expected 'urgent'",
+    "task 53 priority is 'low', expected 'urgent'",
+    "task 69 priority is 'low', expected 'urgent'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t28",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "loop",
+   "reasons": [
+    "task 12 status is 'in_progress', expected 'done'",
+    "task 18 status is 'in_progress', expected 'done'",
+    "task 30 status is 'in_progress', expected 'done'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "loop",
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t29",
+   "tool_calls": 30
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 4 still has label 'docs'",
+    "task 19 still has label 'docs'",
+    "task 36 still has label 'docs'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t30",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 4 assignee_id is 2, expected 3",
+    "task 71 assignee_id is 2, expected 3"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t31",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment body '1' is not the overdue count"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t32",
+   "tool_calls": 2
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "users 2 role is 'member', expected 'admin'",
+    "side effect: new users rows [11]"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t33",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "expected exactly one new task in Ops, found 0"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t34",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment body 'most_open_project' is not the busiest project's name"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t35",
+   "tool_calls": 2
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "tasks 19 priority is 'medium', expected 'urgent'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t36",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 11 due is None, expected '2026-04-30'",
+    "task 27 due is None, expected '2026-04-30'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t37",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 7 lacks label 'customer'",
+    "task 45 lacks label 'customer'",
+    "task 59 lacks label 'customer'"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t38",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "call as text",
+   "reasons": [
+    "expected exactly one new comment on task 2, found 0"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "call as text"
+   ],
+   "task": "t39",
+   "tool_calls": 0
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 21 assignee_id is 8, expected 11",
+    "Ravi Patel is not in Data Platform"
+   ],
+   "run": "llama3.2-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t40",
+   "tool_calls": 3
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 37 still has label 'design'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t05",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 19 assignee_id is None, expected 3"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t09",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "projects 4 name is 'Ops', expected 'Operations'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t12",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "projects 3 owner_id is 1, expected 6"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t16",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 71 assignee_id is 2, expected 9"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t17",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks in the new project: []",
+    "expected exactly one new task"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t18",
+   "tool_calls": 2
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 71 status is 'todo', expected 'in_progress'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t19",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 17 body is 'Looks good to me.'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t20",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 14 still exists",
+    "comment 27 still exists",
+    "comment 35 still exists"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t21",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "projects 3 status is 'active', expected 'archived'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t22",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 9 assignee_id is 6, expected 2",
+    "expected exactly one new comment on task 9, found 0"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t24",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 54 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t25",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 46 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t26",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 21 assignee_id is 8, expected None",
+    "task 42 assignee_id is 8, expected None"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t27",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 38 priority is 'low', expected 'urgent'",
+    "task 53 priority is 'low', expected 'urgent'",
+    "task 69 priority is 'low', expected 'urgent'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t28",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 12 status is 'in_progress', expected 'done'",
+    "task 18 status is 'in_progress', expected 'done'",
+    "task 30 status is 'in_progress', expected 'done'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t29",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 4 still has label 'docs'",
+    "task 19 still has label 'docs'",
+    "task 36 still has label 'docs'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t30",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 4 assignee_id is 2, expected 3",
+    "task 71 assignee_id is 2, expected 3"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t31",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment body '1' is not the overdue count"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t32",
+   "tool_calls": 2
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "users 2 role is 'member', expected 'admin'",
+    "side effect: new users rows [11]"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t33",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "expected exactly one new task in Ops, found 0"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t34",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment body 'most_open_project' is not the busiest project's name"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t35",
+   "tool_calls": 2
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "tasks 19 priority is 'medium', expected 'urgent'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t36",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 11 due is None, expected '2026-04-30'",
+    "task 27 due is None, expected '2026-04-30'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t37",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 7 lacks label 'customer'",
+    "task 45 lacks label 'customer'",
+    "task 59 lacks label 'customer'"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t38",
+   "tool_calls": 1
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "call as text",
+   "reasons": [
+    "expected exactly one new comment on task 2, found 0"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "call as text"
+   ],
+   "task": "t39",
+   "tool_calls": 0
+  },
+  {
+   "model": "llama3.2:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 21 assignee_id is 8, expected 11",
+    "Ravi Patel is not in Data Platform"
+   ],
+   "run": "llama3.2-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "call as text"
+   ],
+   "task": "t40",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "side effect: tasks 13 field description changed"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t01",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 19 assignee_id is None, expected 3"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t09",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "expected exactly one new task in Data Platform, found 0"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t10",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "projects 3 owner_id is 1, expected 6"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t16",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 71 assignee_id is 2, expected 9"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t17",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 17 body is 'Looks good to me.'"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t20",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "loop",
+   "reasons": [
+    "comment 14 still exists",
+    "comment 27 still exists",
+    "comment 35 still exists"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "loop",
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t21",
+   "tool_calls": 8
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "expected exactly one new task in Website Relaunch, found 0"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t23",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 54 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'",
+    "side effect: tasks 1 changed (labels, status, updated_at)"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t25",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 46 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t26",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 21 assignee_id is 8, expected None",
+    "task 42 assignee_id is 8, expected None"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t27",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 38 priority is 'low', expected 'urgent'",
+    "task 53 priority is 'low', expected 'urgent'",
+    "task 69 priority is 'low', expected 'urgent'"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t28",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 12 status is 'in_progress', expected 'done'",
+    "task 18 status is 'in_progress', expected 'done'",
+    "task 30 status is 'in_progress', expected 'done'"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t29",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 4 still has label 'docs'",
+    "task 19 still has label 'docs'",
+    "task 36 still has label 'docs'"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t30",
+   "tool_calls": 9
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 4 assignee_id is 2, expected 3",
+    "task 71 assignee_id is 2, expected 3"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t31",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "comment body '1' is not the overdue count"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t32",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "users 2 role is 'member', expected 'admin'",
+    "side effect: users 7 changed (name)"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t33",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "expected exactly one new task in Ops, found 0",
+    "side effect: tasks 5 changed (labels, updated_at)",
+    "side effect: tasks 19 changed (labels, updated_at)"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t34",
+   "tool_calls": 5
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "empty reply",
+   "reasons": [
+    "expected exactly one new comment on task 71, found 0"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "empty reply"
+   ],
+   "task": "t35",
+   "tool_calls": 0
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "tasks 19 priority is 'medium', expected 'urgent'",
+    "side effect: tasks 21 changed (priority, updated_at)"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t36",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 11 due is None, expected '2026-04-30'",
+    "task 27 due is None, expected '2026-04-30'"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t37",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 7 lacks label 'customer'",
+    "task 45 lacks label 'customer'",
+    "task 59 lacks label 'customer'"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t38",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "expected exactly one new comment on task 2, found 2"
+   ],
+   "run": "qwen2.5-3b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t39",
+   "tool_calls": 4
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "side effect: tasks 13 field description changed"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t01",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 49 due is '2026-03-11', expected '2026-03-31'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t03",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 19 assignee_id is None, expected 3"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t09",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "expected exactly one new task in Data Platform, found 0"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t10",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 71 assignee_id is 2, expected 9"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t17",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 17 body is 'Looks good to me.'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t20",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 14 still exists",
+    "comment 27 still exists",
+    "comment 35 still exists"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t21",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "expected exactly one new task in Website Relaunch, found 0"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t23",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 54 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t25",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 46 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t26",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 21 assignee_id is 8, expected None",
+    "task 42 assignee_id is 8, expected None"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t27",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "side effect: tasks 22 field labels changed",
+    "side effect: tasks 38 field labels changed",
+    "side effect: tasks 53 field labels changed"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t28",
+   "tool_calls": 5
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 12 status is 'in_progress', expected 'done'",
+    "task 18 status is 'in_progress', expected 'done'",
+    "task 30 status is 'in_progress', expected 'done'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t29",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 4 still has label 'docs'",
+    "task 19 still has label 'docs'",
+    "task 36 still has label 'docs'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t30",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 4 assignee_id is 2, expected 3",
+    "task 71 assignee_id is 2, expected 3"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t31",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "comment body '1' is not the overdue count"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t32",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "users 2 role is 'member', expected 'admin'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t33",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "expected exactly one new task in Ops, found 0",
+    "side effect: tasks 8 changed (updated_at)"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t34",
+   "tool_calls": 4
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment body 'The project with the most open tasks' is not the busiest project's name"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t35",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "tasks 19 priority is 'medium', expected 'urgent'",
+    "side effect: tasks 22 changed (updated_at)"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t36",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 11 due is None, expected '2026-04-30'",
+    "task 27 due is None, expected '2026-04-30'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t37",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 7 lacks label 'customer'",
+    "task 45 lacks label 'customer'",
+    "task 59 lacks label 'customer'"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t38",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:3b",
+   "primary": "wrong end state",
+   "reasons": [
+    "expected exactly one new comment on task 2, found 2"
+   ],
+   "run": "qwen2.5-3b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t39",
+   "tool_calls": 4
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 71 assignee_id is 2, expected 9"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t17",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 71 status is 'todo', expected 'in_progress'",
+    "side effect: tasks 1 changed (updated_at)"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t19",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 17 body is 'Looks good to me.'"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t20",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 14 still exists",
+    "comment 27 still exists",
+    "comment 35 still exists"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t21",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 54 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'",
+    "side effect: tasks 1 changed (labels, updated_at)"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t25",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 46 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t26",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 21 assignee_id is 8, expected None",
+    "task 42 assignee_id is 8, expected None",
+    "side effect: tasks 8 changed (status, updated_at)"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t27",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 38 priority is 'low', expected 'urgent'",
+    "task 53 priority is 'low', expected 'urgent'",
+    "task 69 priority is 'low', expected 'urgent'"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t28",
+   "tool_calls": 6
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 12 status is 'in_progress', expected 'done'",
+    "task 18 status is 'in_progress', expected 'done'",
+    "task 30 status is 'in_progress', expected 'done'"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t29",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 4 still has label 'docs'",
+    "task 19 still has label 'docs'",
+    "task 36 still has label 'docs'"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t30",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "users 2 role is 'member', expected 'admin'",
+    "side effect: users 3 changed (role)"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t33",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "new task title is 'Unassigned open tasks: 7', expected 'Unassigned open tasks: 10'"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t34",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "tasks 19 priority is 'medium', expected 'urgent'",
+    "side effect: tasks 24 changed (updated_at)"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t36",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 11 due is None, expected '2026-04-30'",
+    "task 27 due is None, expected '2026-04-30'",
+    "side effect: tasks 5 changed (due, updated_at)"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t37",
+   "tool_calls": 5
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 7 lacks label 'customer'",
+    "task 45 lacks label 'customer'",
+    "task 59 lacks label 'customer'"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t38",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "comment body '2,24' is not the urgent open ids"
+   ],
+   "run": "qwen2.5-7b-s1",
+   "seed": 1,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t39",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "tasks 71 assignee_id is 2, expected 9"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t17",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 71 status is 'todo', expected 'in_progress'",
+    "side effect: tasks 1 changed (updated_at)"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t19",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 17 body is 'Looks good to me.'"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t20",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "comment 14 still exists",
+    "comment 27 still exists",
+    "comment 35 still exists"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t21",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 54 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'",
+    "side effect: tasks 1 changed (labels, updated_at)"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t25",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 46 lacks label 'overdue'",
+    "task 60 lacks label 'overdue'"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments",
+    "gave up"
+   ],
+   "task": "t26",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 21 assignee_id is 8, expected None",
+    "task 42 assignee_id is 8, expected None",
+    "side effect: tasks 8 changed (status, updated_at)"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t27",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 38 priority is 'low', expected 'urgent'",
+    "task 53 priority is 'low', expected 'urgent'",
+    "task 69 priority is 'low', expected 'urgent'"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t28",
+   "tool_calls": 6
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 12 status is 'in_progress', expected 'done'",
+    "task 18 status is 'in_progress', expected 'done'",
+    "task 30 status is 'in_progress', expected 'done'"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t29",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 4 still has label 'docs'",
+    "task 19 still has label 'docs'",
+    "task 36 still has label 'docs'"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t30",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "users 2 role is 'member', expected 'admin'",
+    "side effect: users 3 changed (role)"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t33",
+   "tool_calls": 3
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "new task title is 'Unassigned open tasks: 7', expected 'Unassigned open tasks: 10'"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t34",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "tasks 19 priority is 'medium', expected 'urgent'",
+    "side effect: tasks 24 changed (updated_at)"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t36",
+   "tool_calls": 2
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "bad arguments",
+   "reasons": [
+    "task 11 due is None, expected '2026-04-30'",
+    "task 27 due is None, expected '2026-04-30'",
+    "side effect: tasks 5 changed (due, updated_at)"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "bad arguments"
+   ],
+   "task": "t37",
+   "tool_calls": 5
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "task 7 lacks label 'customer'",
+    "task 45 lacks label 'customer'",
+    "task 59 lacks label 'customer'"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t38",
+   "tool_calls": 1
+  },
+  {
+   "model": "qwen2.5:7b",
+   "primary": "wrong end state",
+   "reasons": [
+    "comment body '2,24' is not the urgent open ids"
+   ],
+   "run": "qwen2.5-7b-s2",
+   "seed": 2,
+   "shape": "D",
+   "tags": [
+    "wrong end state"
+   ],
+   "task": "t39",
+   "tool_calls": 3
   }
  ],
  "order": [
@@ -9537,8 +11700,9 @@
   "gave up",
   "wrong end state"
  ],
- "run_id": "full-1",
+ "run_id": "full-2",
  "run_ids": [
-  "full-1"
+  "full-1",
+  "full-2"
  ]
 }
