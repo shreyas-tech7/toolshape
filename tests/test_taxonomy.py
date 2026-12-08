@@ -47,14 +47,21 @@ def test_loop_text_call_empty_reply_and_gave_up():
     assert tag(START + [{"role": "assistant", "content": "None of the tools can do that."}], ep(), NAMES) == ["gave up"]
 
 
-def test_committed_taxonomy_covers_every_failed_episode_of_its_run():
+def test_committed_taxonomy_covers_every_failed_episode_of_the_model_table():
+    """The taxonomy tags exactly the failed episodes the README's merged model table counts, no more and no fewer."""
+    from toolcut.report import record_run
+
     data = json.loads((ROOT / "results" / "taxonomy.json").read_text())
-    run = ROOT / "results" / "record" / data["run_id"]
+    merged = record_run(ROOT)
+    assert data["run_ids"] == merged["run_ids"]
     failed = set()
-    for state in run.glob("*/state.json"):
-        for key, item in json.loads(state.read_text())["items"].items():
-            if not item["episode"]["passed"]:
-                failed.add((state.parent.name, *key.split("|")[:2]))
+    for run_id in data["run_ids"]:
+        for state in (ROOT / "results" / "record" / run_id).glob("*/state.json"):
+            s = json.loads(state.read_text())
+            for key, item in s["items"].items():
+                shape = key.split("|")[1]
+                if merged["cells"][f"{s['meta']['model']}|{s['meta'].get('seed')}|{shape}"] == run_id and not item["episode"]["passed"]:
+                    failed.add((state.parent.name, *key.split("|")[:2]))
     tagged = [(r["run"], r["task"], r["shape"]) for r in data["episodes"]]
     assert len(tagged) == len(set(tagged)) and set(tagged) == failed
     assert all(r["primary"] == r["tags"][0] and r["primary"] in ORDER for r in data["episodes"])

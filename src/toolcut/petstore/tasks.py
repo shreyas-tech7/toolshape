@@ -120,9 +120,9 @@ TASKS: list[Task] = [
     T("p06", "names", "The cat named Milo has been adopted. Mark Milo as sold.", is_("pets", 15, status="sold"), only("pets", 15), (), STATUS),
     T("p07", "names", "Add the tag vaccinated to the dog named Rex. Keep everything else about Rex as it is.", tag_added(11, "vaccinated"),
       only("pets", 11), (), {"pets": {"tags": None}}),
-    T("p08", "names", "Delete the user account of Dag Larsen.", gone("users", 14), only("users", 14), (), {"users": ANY}),
+    T("p08", "names", "Delete the user account of Dag Larsen (username dlarsen).", gone("users", 14), only("users", 14), (), {"users": ANY}),
     T("p09", "names", "Place an order for 2 of the bird named Kiwi.", one_new("orders", petId=18, quantity=2), create=("orders",)),
-    T("p10", "names", "The user Ben Koh has a new email address, ben.koh@petstore.test. Update it.", is_("users", 12, email="ben.koh@petstore.test"),
+    T("p10", "names", "The user Ben Koh (username bkoh) has a new email address, ben.koh@petstore.test. Update it.", is_("users", 12, email="ben.koh@petstore.test"),
       only("users", 12), (), {"users": {"email": None}}),
     # multi: a few dependent steps
     T("p11", "multi", "Add a new cat named Shadow to category Cats, with status available and the photo URL https://img.petstore.test/shadow.jpg.",

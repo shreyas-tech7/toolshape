@@ -94,6 +94,10 @@ class PetDB:
         cat = body.get("category")
         if cat is not None and not (isinstance(cat, dict) and set(cat) <= {"id", "name"}):
             raise ApiError(400, "category must be an object with id and name")
+        if cat is not None and "name" not in cat and cat.get("id") is not None:
+            cid = _int("category id", cat["id"])
+            if cid in CATEGORIES:
+                cat = {"id": cid, "name": CATEGORIES[cid]}
         tags = body.get("tags") or []
         if not (isinstance(tags, list) and all(isinstance(t, dict) and set(t) <= {"id", "name"} for t in tags)):
             raise ApiError(400, "tags must be a list of objects with id and name")

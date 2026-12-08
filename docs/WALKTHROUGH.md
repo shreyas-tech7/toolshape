@@ -18,7 +18,7 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `src/toolcut/shapes/shape_a.py` makes one tool per endpoint straight from `ops.py`.
 - `src/toolcut/shapes/shape_b.py` has task-sized tools. They accept names as well as ids, read every page for you and update many tasks in one call.
 - `src/toolcut/shapes/shape_c.py` has `search_api`, which ranks client methods by word overlap, and `run_code`, which hands a script to the sandbox.
-- `src/toolcut/shapes/example_grouped.py` is shape D from the shape guide. It is not part of the benchmark.
+- `src/toolcut/shapes/example_grouped.py` is the example shape E from the shape guide. It is not part of the benchmark.
 - `src/toolcut/shapes/__init__.py` holds the `SHAPES` registry.
 - `src/toolcut/sandbox.py` runs a script in a child process with CPU and memory limits, a wall clock timeout, an audit hook that blocks network, files and processes, and an AST check that rejects dunders and dangerous names.
 
@@ -47,6 +47,10 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `results/record/<run_id>/` holds one real-model run: `status.json` says which jobs finished, and each model and seed has a `state.json` and a `fixtures.json.gz` that replays offline.
 - `src/toolcut/bundle.py` packs a run's fixtures into one gzipped file and unpacks them for replay.
 - `src/toolcut/shapes/shape_d.py` is shape D, built from the failure taxonomy of the first real run: one job per tool, ids as strings and lists as JSON text accepted, `new_name` for renames, and errors that list the valid arguments or the tool that lists real ids. `tests/test_shape_d.py` ties each change to the failure it answers.
+- `src/toolcut/openapi.py` reads any OpenAPI 3 spec into a flat list of operations (path, query and JSON body arguments) and calls them over HTTP. `src/toolcut/shapes/spec_shapes.py` builds shapes A and C for a second API from that list, so no tool is written by hand. `src/toolcut/apis.py` is the one switch between TaskDesk and Petstore: shapes, server, tasks and system prompt.
+- `src/toolcut/petstore/` is the second API. `openapi.json` is the vendored Swagger Petstore spec (Apache 2.0, see `docs/DATA.md`). `db.py` is the in memory store, seeded from the spec's examples plus rows in the same form. `server.py` serves it over HTTP with the same admin dump route as TaskDesk. `tasks.py` holds the Petstore tasks and their checks, written in code from the seed. `solutions.py` holds the oracle plans. `tests/test_second_api.py` checks the spec hash, the generated tools, the oracle and the wrong agents.
+- `docs/DATA.md` lists every dataset and outside file with its source, license and revision.
+- `results/outside_check.json` holds the outside numbers (link, date, before and after) that the README's Outside check compares with shape C. `tests/test_outside_check.py` checks that every number in that section comes from it or from a results file.
 - `src/toolcut/taxonomy.py` replays every failed real episode offline and tags why it failed. It writes `results/taxonomy.json` (tags) and `results/taxonomy.json.gz` (tags with full transcripts). `tests/test_taxonomy.py` checks each rule and that the committed file covers every failed episode.
 - `src/toolcut/record_request.py` reads `record/request.json` and prints the job matrix of the record workflow. It refuses bad input.
 - `src/toolcut/record_collect.py` merges the shard folders of a record run, packs the fixtures and writes `status.json`.

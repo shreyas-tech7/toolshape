@@ -144,17 +144,28 @@ def failed_transcripts(run_dir: Path) -> dict[str, tuple[dict, list[dict]]]:
 
 
 def build(root: Path, run_id: str | None = None) -> dict:
-    """Tag every failed episode of one committed run (the newest by default)."""
+    """Tag every failed episode of one committed run, or by default of the merged TaskDesk runs the README's model table shows."""
     dirs = run_dirs(root)
     if run_id is None:
-        run_id = max(dirs, key=lambda d: json.loads((d.parent / "status.json").read_text())["finished"]).parent.name
-    dirs = [d for d in dirs if d.parent.name == run_id]
+        from .report import record_run
+
+        merged = record_run(root)
+        if merged is None:
+            raise SystemExit("no committed TaskDesk run under results/record/")
+        run_ids, cells = merged["run_ids"], merged["cells"]
+    else:
+        run_ids, cells = [run_id], None
+    dirs = [d for d in dirs if d.parent.name in run_ids]
     names_by_shape: dict[str, set[str]] = {}
     rows = []
     for d in dirs:
         meta = json.loads((d / "state.json").read_text())["meta"]
+        if meta.get("api", "taskdesk") != "taskdesk":
+            raise SystemExit(f"{d}: the taxonomy replays TaskDesk runs only, not {meta['api']}")
         for key, (ep, msgs) in failed_transcripts(d).items():
             shape = key.split("|")[1]
+            if cells is not None and cells.get(f"{meta['model']}|{meta.get('seed')}|{shape}") != d.parent.name:
+                continue
             if shape not in names_by_shape:
                 with TaskDeskServer() as server:
                     names_by_shape[shape] = {t["name"] for t in open_session(shape, server.url, "inprocess").list_tools()}
@@ -162,7 +173,7 @@ def build(root: Path, run_id: str | None = None) -> dict:
             rows.append({"run": d.name, "model": meta["model"], "seed": meta.get("seed"), "task": key.split("|")[0], "shape": shape,
                          "primary": tags[0], "tags": tags, "reasons": ep["reasons"][:3], "tool_calls": ep["tool_calls"],
                          "transcript": msgs})
-    return {"run_id": run_id, "order": list(ORDER), "definitions": DEFINITIONS, "episodes": rows}
+    return {"run_id": run_ids[-1], "run_ids": run_ids, "order": list(ORDER), "definitions": DEFINITIONS, "episodes": rows}
 
 
 def table(data: dict) -> str:
