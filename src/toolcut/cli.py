@@ -260,7 +260,8 @@ def cmd_export_openapi(a) -> int:
     return 0
 
 
-def main(argv=None) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """The toolcut command line. scripts/make_cli_reference.py writes docs/cli.md from it."""
     p = argparse.ArgumentParser(prog="toolcut", description="Compare MCP tool shapes over one fixed fake API.")
     p.add_argument("--version", action="version", version=f"toolcut {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -338,8 +339,11 @@ def main(argv=None) -> int:
     eo = sub.add_parser("export-openapi", help="write TaskDesk as an OpenAPI 3 JSON file")
     eo.add_argument("--out", default="out/taskdesk-openapi.json")
     eo.set_defaults(fn=cmd_export_openapi)
+    return p
 
-    a = p.parse_args(argv)
+
+def main(argv=None) -> int:
+    a = build_parser().parse_args(argv)
     return a.fn(a)
 
 

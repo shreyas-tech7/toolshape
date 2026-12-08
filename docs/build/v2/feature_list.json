@@ -176,7 +176,7 @@
     "steps": [
       "mkdocs build --strict"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S07",

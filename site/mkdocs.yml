@@ -1,0 +1,68 @@
+site_name: toolcut
+site_description: How MCP tool shapes change agent success, tool calls, tokens and time, with the API held fixed.
+site_url: https://shreyas-tech7.github.io/toolshape/
+repo_url: https://github.com/shreyas-tech7/toolshape
+docs_dir: ../docs
+site_dir: ../_site
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - scheme: slate
+      primary: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - admonition
+  - tables
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - Quickstart: quickstart.md
+  - Write up: writeup.md
+  - Tool design rules: rules.md
+  - Results:
+      - More results: results.md
+      - Full report: REPORT.md
+  - Design: DESIGN.md
+  - Reference:
+      - CLI: cli.md
+      - Adding a shape: ADDING_A_SHAPE.md
+      - Data: DATA.md
+      - Runbook: RUNBOOK.md
+      - Scope: SCOPE.md
+      - Security checks: SECURITY_CHECKS.md
+# Pages link to ../README.md and ../results/*.json. The workflow copies the results files in, and
+# scripts/check_links.py checks every link in the repo, so mkdocs does not need to.
+validation:
+  links:
+    not_found: ignore
+    unrecognized_links: ignore
+    anchors: ignore
+exclude_docs: |
+  build/
+  templates/
+  /index.html
+  topics.txt
+  DEMO.md
+  ENVIRONMENT.md
+  GITHUB_ABOUT.md
+  HUMAN_STEPS.md
+  INTERVIEW_QA.md
+  PLAN.md
+  PROPOSALS.md
+  RELEASE_CHECK.md
+  TOOLING.md
+  WALKTHROUGH.md

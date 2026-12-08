@@ -241,7 +241,7 @@ def test_release_check_lists_every_tool():
 
 ROOT_ALLOWED = {"README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CITATION.cff",
                 "pyproject.toml", "init.sh", "Makefile"}
-ROOT_DIRS = {"src", "tests", "docs", "results", "scripts", "evals", "record", "runs", ".github"}
+ROOT_DIRS = {"src", "tests", "docs", "results", "scripts", "evals", "record", "runs", "site", ".github"}
 
 
 def test_root_holds_only_allowed_files():

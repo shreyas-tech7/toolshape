@@ -108,3 +108,7 @@ The version is `0.2.0`. `.github/workflows/release.yml` builds the package when 
 ## Private vulnerability reporting
 
 `SECURITY.md` asks people to use the "Report a vulnerability" button. Turn it on under Settings, Security, Private vulnerability reporting. An agent may not change repo settings.
+
+## Docs site
+
+`.github/workflows/pages.yml` builds the site with mkdocs-material and deploys it from Actions. It runs only on `main` or by hand. Before the first deploy, set Settings, Pages, Source to "GitHub Actions". An agent may not change repo settings. After the first deploy the transcript viewer link in the README works.

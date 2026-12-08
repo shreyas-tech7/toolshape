@@ -19,3 +19,4 @@ settings.local.json
 *.key
 .coverage
 htmlcov/
+/_site/
