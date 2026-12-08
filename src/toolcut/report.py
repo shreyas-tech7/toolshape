@@ -488,7 +488,7 @@ def outside_check(root: Path) -> str:
             quit_c = [e for e in failed_c if e["primary"] in ("empty reply", "call as text", "gave up")]
             if failed_c:
                 early = (f" {len(quit_c)} of {len(failed_c)} failed shape C episodes ended with an empty reply, a call written as text "
-                         "or giving up (see the taxonomy above).")
+                         "or giving up (see the failure taxonomy).")
         lines.append("")
         lines.append(f"**Input tokens per task.** Shape C used fewer input tokens than shape A for {len(fewer)} of {len(changes)} models here "
                      f"({', '.join(f'`{k}` {_change(v)}' for k, v in changes.items())}), against {named}. "

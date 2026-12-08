@@ -47,7 +47,7 @@ Each shape runs as a real MCP server over stdio (`python -m toolcut.mcp_server -
 
 ## Results
 
-The scripted oracle solves every task in every shape and the wrong agents solve none. Those tables are in [docs/results.md](docs/results.md).
+The scripted oracle and wrong agent tables, which check that every task can be solved in every shape and that the scorer catches wrong answers, are in [docs/results.md](docs/results.md).
 
 Tool definition sizes, read from each MCP server's tool list:
 
@@ -109,23 +109,7 @@ Source: `results/record/full-1/` and `results/record/full-2/`. Each row subtract
 
 ### Why real episodes fail
 
-Every failed real episode, replayed offline from the committed cache and tagged by plain rules. Three example transcripts are in [docs/REPORT.md](docs/REPORT.md#three-example-transcripts).
-
-<!-- toolcut:taxonomy:start -->
-| Primary tag | Shape A | Shape B | Shape C | Shape D | All |
-| --- | --- | --- | --- | --- | --- |
-| loop | 1 | 7 | 17 | 2 | 27 |
-| invented field | 25 | 26 | 55 | 0 | 106 |
-| bad code | 0 | 0 | 9 | 0 | 9 |
-| bad arguments | 93 | 73 | 31 | 73 | 270 |
-| call as text | 8 | 7 | 42 | 2 | 59 |
-| empty reply | 1 | 4 | 59 | 1 | 65 |
-| gave up | 0 | 0 | 18 | 0 | 18 |
-| wrong end state | 65 | 39 | 7 | 55 | 166 |
-| failed episodes | 193 | 156 | 238 | 133 | 720 |
-
-Source: `results/taxonomy.json`, every failed episode of runs `full-1` and `full-2` (the episodes in the model table above), replayed offline and tagged by the rules in `src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. The rules read the transcript only, never the model's own account of what it did.
-<!-- toolcut:taxonomy:end -->
+Every failed real episode was replayed offline and tagged by plain rules (`src/toolcut/taxonomy.py`). The counts by tag and shape are in [docs/results.md](docs/results.md#why-real-episodes-fail), and three example transcripts are in [docs/REPORT.md](docs/REPORT.md#three-example-transcripts).
 
 ### A second API: Swagger Petstore
 
@@ -178,7 +162,7 @@ Their numbers come from `results/outside_check.json`, read on 2026-12-08. Ours c
 
 **Tool list.** Shape C's tool list is 86.3% smaller than shape A's here, against 99.95% smaller for Cloudflare. The direction matches and the size does not. The reason is scale. Shape C costs about the same at any API size, because it has two tools whatever the API holds. Shape A grows with every endpoint. TaskDesk has 25 endpoints. The Cloudflare API has over 2,500, so the same design saves a far larger share there.
 
-**Input tokens per task.** Shape C used fewer input tokens than shape A for 2 of 3 models here (`llama3.2:3b` 73.0% less, `qwen2.5:3b` 53.3% more, `qwen2.5:7b` 44.3% less), against Anthropic 98.7% less and AIMultiple 78.5% less. The direction matches for most models and the size is smaller for every model. For `qwen2.5:3b` the paired interval of the difference includes 0, so these runs cannot tell the two shapes apart on input tokens. One likely reason for the gap is that shape C passed at most 2% of tasks here, while the measured outside run passed every run with both designs. These small CPU models seldom write working code against `search_api`. 119 of 238 failed shape C episodes ended with an empty reply, a call written as text or giving up (see the taxonomy above). So part of the saving here is the cost of stopping early, not of doing the same work more cheaply. The counts also differ in kind. Ollama reuses its prompt cache after the first turn of an episode and counts only new tokens, so the tool list is counted about once per episode here, while a count of full prompts pays it on every request. That makes shape A look cheaper here than per request billing would. A model that keeps going in shape C resends the whole history each turn, which is how `qwen2.5:3b` paid more on average. The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.
+**Input tokens per task.** Shape C used fewer input tokens than shape A for 2 of 3 models here (`llama3.2:3b` 73.0% less, `qwen2.5:3b` 53.3% more, `qwen2.5:7b` 44.3% less), against Anthropic 98.7% less and AIMultiple 78.5% less. The direction matches for most models and the size is smaller for every model. For `qwen2.5:3b` the paired interval of the difference includes 0, so these runs cannot tell the two shapes apart on input tokens. One likely reason for the gap is that shape C passed at most 2% of tasks here, while the measured outside run passed every run with both designs. These small CPU models seldom write working code against `search_api`. 119 of 238 failed shape C episodes ended with an empty reply, a call written as text or giving up (see the failure taxonomy). So part of the saving here is the cost of stopping early, not of doing the same work more cheaply. The counts also differ in kind. Ollama reuses its prompt cache after the first turn of an episode and counts only new tokens, so the tool list is counted about once per episode here, while a count of full prompts pays it on every request. That makes shape A look cheaper here than per request billing would. A model that keeps going in shape C resends the whole history each turn, which is how `qwen2.5:3b` paid more on average. The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.
 <!-- toolcut:outside:end -->
 
 The full report, with every task, is in [docs/REPORT.md](docs/REPORT.md). The tool design rules these runs support, each with its numbers, are in [docs/rules.md](docs/rules.md). To compare the shapes on one task, open the [transcript viewer](https://shreyas-tech7.github.io/toolshape/viewer/) (source in [docs/viewer/](docs/viewer/index.html)). The results page is [docs/index.html](docs/index.html).

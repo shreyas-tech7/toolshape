@@ -1,10 +1,30 @@
-# Scripted results
+# More results
 
-These tables come from runs with no language model. They show that every task can be solved in every shape and what the fewest possible calls and tokens are. The real model results are on the [README](../README.md#results). Every number here is written by `toolcut readme` from a file in `results/` or `runs/`.
+The main real model results are on the [README](../README.md#results). This page holds the detail: why real episodes failed, and the scripted runs with no language model, which show that every task can be solved in every shape and the least an agent pays to make the oracle's calls. Every number here is written by `toolcut readme` from a file in `results/` or `runs/`.
+
+## Why real episodes fail
+
+Every failed real episode, replayed offline from the committed cache and tagged by plain rules. Three example transcripts are in [REPORT.md](REPORT.md#three-example-transcripts).
+
+<!-- toolcut:taxonomy:start -->
+| Primary tag | Shape A | Shape B | Shape C | Shape D | All |
+| --- | --- | --- | --- | --- | --- |
+| loop | 1 | 7 | 17 | 2 | 27 |
+| invented field | 25 | 26 | 55 | 0 | 106 |
+| bad code | 0 | 0 | 9 | 0 | 9 |
+| bad arguments | 93 | 73 | 31 | 73 | 270 |
+| call as text | 8 | 7 | 42 | 2 | 59 |
+| empty reply | 1 | 4 | 59 | 1 | 65 |
+| gave up | 0 | 0 | 18 | 0 | 18 |
+| wrong end state | 65 | 39 | 7 | 55 | 166 |
+| failed episodes | 193 | 156 | 238 | 133 | 720 |
+
+Source: `results/taxonomy.json`, every failed episode of runs `full-1` and `full-2` (the episodes in the model table above), replayed offline and tagged by the rules in `src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. The rules read the transcript only, never the model's own account of what it did.
+<!-- toolcut:taxonomy:end -->
 
 ## Oracle and wrong agents over MCP
 
-The oracle runs a known plan for each task through the shape's own tools. Two wrong agents do nothing or solve the wrong task, which shows the scorer can tell right from wrong.
+The oracle runs a known plan for each task through the shape's own tools. Two wrong agents do nothing or solve the wrong task, which shows the scorer can tell right from wrong. Round trip tokens are the bytes of a tool call's arguments plus its result, divided by 4.
 
 <!-- toolcut:results:start -->
 | Shape | Oracle passes [95% CI] | Wrong agents pass | Calls per task [95% CI] | Round-trip tokens per task [95% CI] | Seconds per task |

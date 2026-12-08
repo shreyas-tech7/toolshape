@@ -2,14 +2,30 @@ name: CI
 
 on:
   push:
-    paths-ignore:  # notes only. README.md is checked, so it still runs CI
-      - "docs/**"
+    paths-ignore:  # notes only. Generated pages, the walkthrough and README are checked, so they still run CI
+      - "docs/build/**"
+      - "docs/DEMO.md"
+      - "docs/ENVIRONMENT.md"
+      - "docs/GITHUB_ABOUT.md"
+      - "docs/HUMAN_STEPS.md"
+      - "docs/PLAN.md"
+      - "docs/PROPOSALS.md"
+      - "docs/RELEASE_CHECK.md"
+      - "docs/TOOLING.md"
       - "CHANGELOG.md"
       - "CONTRIBUTING.md"
       - "CLAUDE.md"
   pull_request:
-    paths-ignore:  # notes only. README.md is checked, so it still runs CI
-      - "docs/**"
+    paths-ignore:  # notes only. Generated pages, the walkthrough and README are checked, so they still run CI
+      - "docs/build/**"
+      - "docs/DEMO.md"
+      - "docs/ENVIRONMENT.md"
+      - "docs/GITHUB_ABOUT.md"
+      - "docs/HUMAN_STEPS.md"
+      - "docs/PLAN.md"
+      - "docs/PROPOSALS.md"
+      - "docs/RELEASE_CHECK.md"
+      - "docs/TOOLING.md"
       - "CHANGELOG.md"
       - "CONTRIBUTING.md"
       - "CLAUDE.md"

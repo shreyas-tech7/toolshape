@@ -13,7 +13,9 @@ ROOT = Path(".")
 def _copy(tmp_path):
     dest = tmp_path / "repo"
     dest.mkdir()
-    shutil.copy("README.md", dest / "README.md")
+    (dest / "docs").mkdir()
+    for name in ("README.md", "docs/rules.md", "docs/results.md"):
+        shutil.copy(name, dest / name)
     shutil.copytree("results", dest / "results")
     (dest / "runs" / "scripted").mkdir(parents=True)
     shutil.copy("runs/scripted/state.json", dest / "runs/scripted/state.json")
@@ -63,3 +65,10 @@ def test_model_block_says_blocked_without_a_model_run(tmp_path):
     from toolcut.report import model_status
 
     assert "No run with a real model yet" in model_status(tmp_path)
+
+
+def test_missing_generated_file_fails_the_check(tmp_path, monkeypatch):
+    repo = _copy(tmp_path)
+    (repo / "docs/results.md").unlink()
+    monkeypatch.setattr("toolcut.cli.ROOT", repo)
+    assert main(["readme", "--check"]) == 1

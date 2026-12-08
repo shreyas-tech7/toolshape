@@ -187,6 +187,8 @@ def cmd_readme(a) -> int:
             path = _root() / name
             if path.exists():
                 bad += [f"{name} ({s})" for s in stale(path.read_text(), secs)]
+            else:
+                bad.append(f"{name} (missing)")
         if bad:
             print("Out of date: " + ", ".join(bad) + ". Run `toolcut readme`.")
             return 1
