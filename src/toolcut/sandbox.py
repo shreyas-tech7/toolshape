@@ -93,16 +93,22 @@ os.chdir(cfg["tmp"])
 sys.path.insert(0, cfg["pkg_path"])
 import builtins, io, contextlib, traceback, types
 import math, datetime, collections, itertools, re, statistics, functools, _strptime, encodings.idna
-from toolcut.taskdesk.client import TaskDesk, TaskDeskError
-from toolcut.taskdesk.ops import OPS
+if cfg.get("api", "taskdesk") == "taskdesk":
+    from toolcut.taskdesk.client import TaskDesk, TaskDeskError
+    from toolcut.taskdesk.ops import OPS
+    VAR, ERR = "taskdesk", "TaskDeskError"
+else:
+    from toolcut.openapi import ApiCallError as TaskDeskError, SpecClient
+    from toolcut.petstore import OPS
+    VAR, ERR = "petstore", "ApiCallError"
 
 
-def make_hook(tmp, api, allowed, block, realpath, fspath, sep):
+def make_hook(tmp, api, allowed, block, realpath, fspath, sep, label):
     def hook(event, args):
         if event == "socket.connect":
             addr = args[1]
             if not (isinstance(addr, tuple) and tuple(addr[:2]) == api):
-                raise PermissionError(f"network blocked: only the TaskDesk API at {api[0]}:{api[1]} is reachable")
+                raise PermissionError(f"network blocked: only the {label} API at {api[0]}:{api[1]} is reachable")
         elif event in ("socket.sendto", "socket.sendmsg", "socket.bind"):
             raise PermissionError("network blocked: " + event)
         elif event == "socket.getaddrinfo":
@@ -130,7 +136,7 @@ hook = make_hook(os.path.realpath(cfg["tmp"]), (cfg["host"], cfg["port"]), froze
                   "pty.", "ctypes.", "os.kill", "os.putenv", "os.unsetenv", "shutil.", "os.remove", "os.rmdir",
                   "os.rename", "os.unlink", "os.mkdir", "os.chmod", "os.chown", "os.link", "os.symlink", "webbrowser.",
                   "sys._getframe", "sys.settrace", "sys.setprofile", "object.__setattr__", "object.__delattr__"),
-                 os.path.realpath, os.fspath, os.sep)
+                 os.path.realpath, os.fspath, os.sep, "TaskDesk" if VAR == "taskdesk" else "Petstore")
 
 
 def proxy(mod):
@@ -147,7 +153,7 @@ def safe_import(name, globals=None, locals=None, fromlist=(), level=0):
     return MODULES[name]
 
 
-client = TaskDesk(f"http://{cfg['host']}:{cfg['port']}")
+client = TaskDesk(f"http://{cfg['host']}:{cfg['port']}") if VAR == "taskdesk" else SpecClient(f"http://{cfg['host']}:{cfg['port']}", OPS)
 def bind(n):
     def method(**kw):
         return client.call(n, kw)
@@ -164,9 +170,9 @@ safe_builtins = {k: v for k, v in vars(builtins).items() if k not in cfg["forbid
 safe_builtins["__import__"] = safe_import
 safe_builtins["open"] = open
 if cfg["hook_only"]:  # tests only: the audit hook with no other guard in front of it
-    env = {"taskdesk": client, "TaskDeskError": TaskDeskError, "__name__": "__run_code__"}
+    env = {VAR: client, ERR: TaskDeskError, "__name__": "__run_code__"}
 else:
-    env = {"taskdesk": td, "TaskDeskError": TaskDeskError, "__name__": "__run_code__", "__builtins__": safe_builtins}
+    env = {VAR: td, ERR: TaskDeskError, "__name__": "__run_code__", "__builtins__": safe_builtins}
 code = sys.stdin.read()
 compiled = compile(code, "<run_code>", "exec")
 out = io.StringIO()
@@ -213,7 +219,7 @@ def _kill_group(child: subprocess.Popen) -> None:
 
 
 def run_code(code: str, api_url: str, *, timeout: float = DEFAULT_TIMEOUT, memory_mb: int = DEFAULT_MEMORY_MB,
-             skip_ast_check: bool = False) -> RunResult:
+             skip_ast_check: bool = False, api: str = "taskdesk") -> RunResult:
     """Run a script against the TaskDesk API in a limited child process.
 
     skip_ast_check exists only so tests can prove that the audit hook holds on its own. It also turns
@@ -229,7 +235,7 @@ def run_code(code: str, api_url: str, *, timeout: float = DEFAULT_TIMEOUT, memor
     with tempfile.TemporaryDirectory(prefix="toolcut-run-") as tmp:
         cfg = {"cpu": max(1, int(timeout) + 1), "mem_mb": memory_mb, "tmp": tmp, "pkg_path": pkg_path,
                "host": url.hostname, "port": url.port, "allowed": list(ALLOWED_IMPORTS) + ["encodings"],
-               "forbidden": sorted(FORBIDDEN_NAMES), "hook_only": skip_ast_check}
+               "forbidden": sorted(FORBIDDEN_NAMES), "hook_only": skip_ast_check, "api": api}
         child = subprocess.Popen(  # noqa: S603 - fixed argv, no shell
             [sys.executable, "-I", "-c", BOOTSTRAP, json.dumps(cfg)],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=tmp,

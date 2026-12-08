@@ -30,6 +30,7 @@ class Task:
     check: Callable[[World, World], list[str]]
     touch: Callable[[World], dict] = field(default=lambda before: {})
     create: tuple[str, ...] = ()
+    fields: dict | None = None  # field rules for touched rows. TaskDesk tasks keep theirs in FIELDS below.
 
 
 def world(dump_data: dict) -> World:

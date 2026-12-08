@@ -6,6 +6,7 @@ import json
 import re
 from dataclasses import dataclass
 
+from ..openapi import ApiCallError
 from ..taskdesk.client import TaskDeskError
 
 _SUGGESTION = re.compile(r"\. Did you mean '[^']*'\?$")
@@ -50,7 +51,7 @@ class Shape:
             return ToolResult(json.dumps({"error": "arguments must be a JSON object"}), True)
         try:
             out = self.dispatch(name, args)
-        except TaskDeskError as e:
+        except (TaskDeskError, ApiCallError) as e:
             return ToolResult(json.dumps({"error": e.message, "status": e.status}), True)
         except (TypeError, ValueError, KeyError) as e:
             return ToolResult(json.dumps({"error": _plain(str(e))}), True)

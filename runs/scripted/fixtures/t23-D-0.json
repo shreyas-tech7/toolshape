@@ -1,0 +1,131 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "d88ccdeffd3310e4a2621cba3e32ca63bbe75246ee092848d0c477ddefda2a8a",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Website Relaunch\"}",
+          "name": "get_project"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-69",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2215
+    }
+   },
+   "seconds": 0.0106
+  },
+  {
+   "request_sha": "22701adbc0eb2aefe07aeedf5d504ecf923641333bd29a059141010f5a2607e4",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Noor Haddad\"}",
+          "name": "get_user"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-70",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2313
+    }
+   },
+   "seconds": 0.0104
+  },
+  {
+   "request_sha": "11159451e7743f94796b973ed66ce68fd0e0a9ca3c0e1b7317ea34d7a85a411c",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 1, \"title\": \"Fix flaky login test\", \"assignee\": 7, \"labels\": [\"bug\", \"frontend\"], \"due\": \"2026-03-20\"}",
+          "name": "create_task"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-71",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 69,
+     "prompt_tokens": 2398
+    }
+   },
+   "seconds": 0.0072
+  },
+  {
+   "request_sha": "1a218ecb9649987fcc647eb3ca0e94496b97a0a0f35d4753265d839c267f0433",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-72",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2543
+    }
+   },
+   "seconds": 0.007
+  }
+ ],
+ "meta": {
+  "key": "t23|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

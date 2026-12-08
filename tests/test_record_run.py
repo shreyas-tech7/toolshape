@@ -100,7 +100,7 @@ def test_replay_mode_reads_fixtures_offline(tmp_path, traces):
 
 def test_committed_scripted_run_is_complete():
     d = json.loads(open("runs/scripted/state.json").read())
-    assert len(d["items"]) == 120
+    assert len(d["items"]) == 160  # 40 tasks x 4 shapes
     assert all(v["status"] == DONE for v in d["items"].values())
 
 

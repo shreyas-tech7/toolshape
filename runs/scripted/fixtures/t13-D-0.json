@@ -1,0 +1,98 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "83a921347e977061a1b52d7e955236b9452daba3b98d7870e332aa0a70618f11",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Tom Becker\"}",
+          "name": "get_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-29",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2178
+    }
+   },
+   "seconds": 0.0073
+  },
+  {
+   "request_sha": "eefd4a59a6fe440ef8ab7936f86bddbe522f953a277c3b22c8f46fab9add85ab",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": 8}",
+          "name": "deactivate_user"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-30",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 41,
+     "prompt_tokens": 2262
+    }
+   },
+   "seconds": 0.0075
+  },
+  {
+   "request_sha": "8ed2e8dfe73ff74eb035eabc7c8986e1cc30672d7594705cf8f1270fee5277fa",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-31",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2345
+    }
+   },
+   "seconds": 0.0091
+  }
+ ],
+ "meta": {
+  "key": "t13|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

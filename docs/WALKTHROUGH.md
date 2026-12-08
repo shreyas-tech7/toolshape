@@ -46,6 +46,7 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `src/toolcut/runner.py` is the resumable record run, a state machine over task, shape and repeat with pending, done and failed states. It stores the seed, temperature, context length and model digest of each run.
 - `results/record/<run_id>/` holds one real-model run: `status.json` says which jobs finished, and each model and seed has a `state.json` and a `fixtures.json.gz` that replays offline.
 - `src/toolcut/bundle.py` packs a run's fixtures into one gzipped file and unpacks them for replay.
+- `src/toolcut/shapes/shape_d.py` is shape D, built from the failure taxonomy of the first real run: one job per tool, ids as strings and lists as JSON text accepted, `new_name` for renames, and errors that list the valid arguments or the tool that lists real ids. `tests/test_shape_d.py` ties each change to the failure it answers.
 - `src/toolcut/taxonomy.py` replays every failed real episode offline and tags why it failed. It writes `results/taxonomy.json` (tags) and `results/taxonomy.json.gz` (tags with full transcripts). `tests/test_taxonomy.py` checks each rule and that the committed file covers every failed episode.
 - `src/toolcut/record_request.py` reads `record/request.json` and prints the job matrix of the record workflow. It refuses bad input.
 - `src/toolcut/record_collect.py` merges the shard folders of a record run, packs the fixtures and writes `status.json`.

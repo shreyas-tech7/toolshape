@@ -1,0 +1,65 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "65f908b62ca82f0d73fd62b5f19e35267eef74d692df71f2709e15911fa35d39",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [49], \"due\": \"2026-03-31\"}",
+          "name": "update_tasks"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-5",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 48,
+     "prompt_tokens": 2181
+    }
+   },
+   "seconds": 0.0076
+  },
+  {
+   "request_sha": "c6f5692cf2641b237ad13f74369c9895db06ff21100fc5288b39a69385c137e1",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-6",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2304
+    }
+   },
+   "seconds": 0.0099
+  }
+ ],
+ "meta": {
+  "key": "t03|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

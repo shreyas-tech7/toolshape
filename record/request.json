@@ -1,5 +1,6 @@
 {
-  "run_id": "full-1",
+  "run_id": "full-2",
+  "api": "taskdesk",
   "models": [
     {"tag": "qwen2.5:3b", "family": "qwen"},
     {"tag": "qwen2.5:7b", "family": "qwen"},
@@ -7,7 +8,7 @@
   ],
   "seeds": [1, 2],
   "tasks": "all",
-  "shapes": ["A", "B", "C"],
+  "shapes": ["D"],
   "max_turns": 30,
   "max_tokens": 1024,
   "num_ctx": 32768,

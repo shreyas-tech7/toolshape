@@ -1,0 +1,98 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "f929f2bb8c1a3e6b419a47e41b8f7c57e79b134a2e9e03de590497b378b2e4ad",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Lena Fischer\"}",
+          "name": "get_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-32",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 43,
+     "prompt_tokens": 2179
+    }
+   },
+   "seconds": 0.009
+  },
+  {
+   "request_sha": "e858fab8dc083a1bbb13af4d92e6858e89f0da5e71ca19590d9d1ea3116d35cc",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": 5, \"role\": \"admin\"}",
+          "name": "update_user"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-33",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2264
+    }
+   },
+   "seconds": 0.0103
+  },
+  {
+   "request_sha": "4c657f23f2bb957e889b78503c0e8a26e430b9fecec874e9e6de1aa4ffb84226",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-34",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2352
+    }
+   },
+   "seconds": 0.0095
+  }
+ ],
+ "meta": {
+  "key": "t14|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

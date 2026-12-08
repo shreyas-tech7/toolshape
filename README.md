@@ -3,7 +3,7 @@
 [![CI](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml)
 
 <!-- toolcut:status:start -->
-**Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-08. `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%]. `qwen2.5:3b` passes A 21% [11%, 36%], B 30% [18%, 45%], C 0% [0%, 9%]. `qwen2.5:7b` passes A 20% [10%, 35%], B 60% [45%, 74%], C 2% [0%, 13%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 240. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
+**Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-08. `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%]. `qwen2.5:3b` passes A 21% [11%, 36%], B 30% [18%, 45%], C 0% [0%, 9%]. `qwen2.5:7b` passes A 20% [10%, 35%], B 60% [45%, 74%], C 2% [0%, 13%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 320. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
 <!-- toolcut:status:end -->
 
 toolcut holds one API fixed and changes only the shape of the MCP tools that an agent uses to reach it. Then it measures what each shape costs. Every number on this page is written by `toolcut readme` from a file in `results/` or `runs/`. Real model numbers come only from `results/record/`. The scripted numbers have their own tables. Read the Limits part before you quote a number.
@@ -50,11 +50,12 @@ Each shape runs as a real MCP server over stdio (`python -m toolcut.mcp_server -
 <!-- toolcut:results:start -->
 | Shape | Oracle passes [95% CI] | Wrong agents pass | Calls per task [95% CI] | Round-trip tokens per task [95% CI] | Seconds per task |
 |---|---|---|---|---|---:|
-| A: one tool per endpoint | 40/40 [91%, 100%] | 0/80 | 7.1 [3.1, 12.9] | 1,047 [572, 1,617] | 0.022 |
-| B: task-sized tools | 40/40 [91%, 100%] | 0/80 | 6.2 [2.5, 11.7] | 764 [338, 1,283] | 0.022 |
-| C: search_api + run_code | 40/40 [91%, 100%] | 0/80 | 2.0 [2.0, 2.0] | 1,603 [1,597, 1,608] | 0.084 |
+| A: one tool per endpoint | 40/40 [91%, 100%] | 0/80 | 7.1 [3.1, 12.9] | 1,047 [572, 1,617] | 0.028 |
+| B: task-sized tools | 40/40 [91%, 100%] | 0/80 | 6.2 [2.5, 11.7] | 764 [338, 1,283] | 0.027 |
+| C: search_api + run_code | 40/40 [91%, 100%] | 0/80 | 2.0 [2.0, 2.0] | 1,603 [1,597, 1,608] | 0.119 |
+| D: task tools, one job each | 40/40 [91%, 100%] | 0/80 | 6.2 [2.5, 11.7] | 743 [330, 1,248] | 0.030 |
 
-Source: `results/oracle.json`, 2026-11-20, seed 42, transport mcp, no model (scripted oracle). Pass intervals are Wilson. The oracle is deterministic, so its intervals describe the spread over these 40 tasks, not run to run noise. Mean intervals are a bootstrap over the 40 tasks (2,000 resamples, seed 7). Seconds depend on the machine in `docs/ENVIRONMENT.md`.
+Source: `results/oracle.json`, 2026-12-08, seed 42, transport mcp, no model (scripted oracle). Pass intervals are Wilson. The oracle is deterministic, so its intervals describe the spread over these 40 tasks, not run to run noise. Mean intervals are a bootstrap over the 40 tasks (2,000 resamples, seed 7). Seconds depend on the machine in `docs/ENVIRONMENT.md`.
 <!-- toolcut:results:end -->
 
 Tool definition sizes, read from each MCP server's tool list:
@@ -65,8 +66,9 @@ Tool definition sizes, read from each MCP server's tool list:
 | A: one tool per endpoint | 25 | 8,265 | 2,067 |
 | B: task-sized tools | 8 | 4,739 | 1,185 |
 | C: search_api + run_code | 2 | 1,136 | 284 |
+| D: task tools, one job each | 21 | 7,489 | 1,873 |
 
-Source: `results/tool_sizes.json`, 2026-11-20, read over mcp. Tokens are bytes / 4, rounded up. No model.
+Source: `results/tool_sizes.json`, 2026-12-08, read over mcp. Tokens are bytes / 4, rounded up. No model.
 <!-- toolcut:sizes:end -->
 
 Results with a real model:
@@ -137,6 +139,7 @@ A free model costs nothing per call, so the cost here is tokens. The scripted ru
 | A: one tool per endpoint | 40/40 [91%, 100%] | 8.1 | 54,467 [12,978, 116,000] | 311 | 18,314 |
 | B: task-sized tools | 40/40 [91%, 100%] | 7.2 | 38,707 [6,301, 86,827] | 301 | 8,964 |
 | C: search_api + run_code | 40/40 [91%, 100%] | 3.0 | 3,765 [3,749, 3,780] | 1,279 | 897 |
+| D: task tools, one job each | 40/40 [91%, 100%] | 7.2 | 43,769 [9,016, 95,268] | 276 | 14,616 |
 
 Source: `runs/scripted/state.json`, 2026-11-20, model `fake-oracle-replay` (local fake endpoint), transport inprocess. This is not a language model. A local fake endpoint replays the oracle's calls one per turn through the real agent loop, so it shows the least an agent pays to make those calls. Token counts come from the usage field of the local fake endpoint, which itself estimates bytes / 4.
 <!-- toolcut:cost:end -->
@@ -148,6 +151,7 @@ Differences against shape A, paired by task:
 |---|---|---|
 | B minus A | -0.93 [-1.45, -0.47] | -15,760 [-29,063, -6,585] |
 | C minus A | -5.12 [-10.93, -1.07] | -50,702 [-112,232, -9,224] |
+| D minus A | -0.93 [-1.45, -0.47] | -10,698 [-20,471, -3,811] |
 
 Paired by task. The interval resamples the 40 task pairs. Calls come from the oracle run and tokens from the scripted agent run.
 <!-- toolcut:paired:end -->
@@ -155,13 +159,13 @@ Paired by task. The interval resamples the 40 task pairs. Calls come from the or
 ### When each shape wins
 
 <!-- toolcut:wins:start -->
-| Category | What it means | Tasks | Mean calls A / B / C | Mean input tokens A / B / C | Fewest tokens |
+| Category | What it means | Tasks | Mean calls A / B / C / D | Mean input tokens A / B / C / D | Fewest tokens |
 |---|---|---:|---|---|---|
-| single | one change to one known record | 8 | 1.1 / 1.1 / 2.0 | 5,307 / 3,100 / 3,710 | B |
-| names | the task names people or projects, not ids | 8 | 2.1 / 2.1 / 2.0 | 8,399 / 4,712 / 3,732 | C |
-| multi | a few dependent steps | 8 | 3.6 / 3.4 / 2.0 | 13,114 / 7,035 / 3,781 | C |
-| bulk | the same change to many records | 7 | 5.6 / 3.4 / 2.0 | 20,592 / 7,541 / 3,780 | C |
-| lookup | a question answered by reading and counting | 9 | 21.2 / 19.0 / 2.0 | 202,218 / 152,966 / 3,818 | C |
+| single | one change to one known record | 8 | 1.1 / 1.1 / 2.0 / 1.1 | 5,307 / 3,100 / 3,710 / 4,767 | B |
+| names | the task names people or projects, not ids | 8 | 2.1 / 2.1 / 2.0 / 2.1 | 8,399 / 4,712 / 3,732 / 7,151 | C |
+| multi | a few dependent steps | 8 | 3.6 / 3.4 / 2.0 / 3.4 | 13,114 / 7,035 / 3,781 / 10,440 | C |
+| bulk | the same change to many records | 7 | 5.6 / 3.4 / 2.0 / 3.4 | 20,592 / 7,541 / 3,780 / 10,997 | C |
+| lookup | a question answered by reading and counting | 9 | 21.2 / 19.0 / 2.0 / 19.0 | 202,218 / 152,966 / 3,818 / 166,101 | C |
 
 Computed from the oracle run and the scripted agent run. A real model adds wrong turns and retries that these numbers leave out.
 <!-- toolcut:wins:end -->

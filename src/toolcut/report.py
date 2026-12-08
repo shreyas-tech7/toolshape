@@ -13,8 +13,9 @@ from . import __version__
 from .metrics import BOOT_N, BOOT_SEED, bootstrap_mean, paired_diff, wilson
 from .tasks import TASKS
 
-SHAPES = ("A", "B", "C")
-SHAPE_NAMES = {"A": "A: one tool per endpoint", "B": "B: task-sized tools", "C": "C: search_api + run_code"}
+SHAPES = ("A", "B", "C", "D")
+SHAPE_NAMES = {"A": "A: one tool per endpoint", "B": "B: task-sized tools", "C": "C: search_api + run_code",
+               "D": "D: task tools, one job each"}
 
 
 def tok(nbytes: float) -> float:
@@ -120,7 +121,7 @@ def paired_table(oracle: dict, run: dict) -> str:
     agent = _agent_eps(run)
     ids = [t.id for t in TASKS]
     rows = ["| Comparison | Calls per task, difference [95% CI] | Input tokens per task, difference [95% CI] |", "|---|---|---|"]
-    for k in ("B", "C"):
+    for k in SHAPES[1:]:
         dc = paired_diff([orc["A"][i]["tool_calls"] for i in ids], [orc[k][i]["tool_calls"] for i in ids])
         both = [i for i in ids if i in agent["A"] and i in agent[k]]
         dt = paired_diff([agent["A"][i]["extra"]["prompt_tokens"] for i in both], [agent[k][i]["extra"]["prompt_tokens"] for i in both])
@@ -133,7 +134,8 @@ def paired_table(oracle: dict, run: dict) -> str:
 def per_task_table(oracle: dict, run: dict) -> str:
     orc = by_shape(oracle["episodes"], "oracle")
     agent = _agent_eps(run)
-    rows = ["| Task | Category | Calls A | Calls B | Calls C | Input tokens A | Input tokens B | Input tokens C |", "|---|---|---:|---:|---:|---:|---:|---:|"]
+    rows = ["| Task | Category | " + " | ".join(f"Calls {k}" for k in SHAPES) + " | " + " | ".join(f"Input tokens {k}" for k in SHAPES) + " |",
+            "|---|---|" + "---:|" * (2 * len(SHAPES))]
     for t in TASKS:
         tk = [agent[k].get(t.id, {}).get("extra", {}).get("prompt_tokens") for k in SHAPES]
         rows.append(f"| {t.id} | {t.category} | " + " | ".join(str(orc[k][t.id]["tool_calls"]) for k in SHAPES) + " | "
@@ -173,23 +175,59 @@ def _n(x: float) -> str:
 
 
 def wins_table(oracle: dict, run: dict) -> str:
-    rows = ["| Category | What it means | Tasks | Mean calls A / B / C | Mean input tokens A / B / C | Fewest tokens |", "|---|---|---:|---|---|---|"]
+    names = " / ".join(SHAPES)
+    rows = [f"| Category | What it means | Tasks | Mean calls {names} | Mean input tokens {names} | Fewest tokens |", "|---|---|---:|---|---|---|"]
     for w in category_wins(oracle, run):
         c, t = w["calls"], w["tokens"]
         rows.append(f"| {w['category']} | {CATEGORY_TEXT.get(w['category'], '')} | {w['tasks']} | "
-                    f"{c['A']:.1f} / {c['B']:.1f} / {c['C']:.1f} | {' / '.join(_n(t[k]) for k in SHAPES)} | {w['fewest_tokens']} |")
+                    f"{' / '.join(f'{c[k]:.1f}' for k in SHAPES)} | {' / '.join(_n(t[k]) for k in SHAPES)} | {w['fewest_tokens']} |")
     rows.append("")
     rows.append("Computed from the oracle run and the scripted agent run. A real model adds wrong turns and retries that these numbers leave out.")
     return "\n".join(rows)
 
 
-def record_run(root: Path) -> dict | None:
-    """The newest run under results/record/: its status.json and the merged state of each model and seed."""
-    found = [(load(p)["finished"], p.parent.name, p.parent) for p in (root / "results" / "record").glob("*/status.json")]
-    if not found:
+def _runs(root: Path) -> list[dict]:
+    out = []
+    for p in (root / "results" / "record").glob("*/status.json"):
+        d = p.parent
+        groups = [load(g) for g in sorted(d.glob("*/state.json"))]
+        if groups:
+            out.append({"run_id": d.name, "dir": d, "status": load(p), "groups": groups, "api": groups[0]["meta"].get("api", "taskdesk")})
+    return out
+
+
+def record_run(root: Path, api: str = "taskdesk") -> dict | None:
+    """The committed real-model runs of one API, merged. Each (model, seed, shape) comes from the run with the most tasks
+    for it, and among those the newest. So a pilot on a few tasks never hides a full run, and a later run that adds a
+    shape (like shape D in full-2) joins the earlier one. Only runs that give at least one cell are listed."""
+    runs = [r for r in _runs(root) if r["api"] == api]
+    if not runs:
         return None
-    _, _, d = max(found)
-    return {"run_id": d.name, "dir": d, "status": load(d / "status.json"), "groups": [load(p) for p in sorted(d.glob("*/state.json"))]}
+    best: dict[tuple, tuple] = {}
+    for r in runs:
+        for g in r["groups"]:
+            m = g["meta"]
+            by_shape: dict[str, dict] = defaultdict(dict)
+            for key, it in g["items"].items():
+                by_shape[key.split("|")[1]][key] = it
+            for shape, items in by_shape.items():
+                cell = (m["model"], m.get("seed"), shape)
+                rank = (len({k.split("|")[0] for k in items}), r["status"]["finished"], r["run_id"])
+                if cell not in best or rank > best[cell][0]:
+                    best[cell] = (rank, r, m, items)
+    used = sorted({v[1]["run_id"] for v in best.values()}, key=lambda i: next(r["status"]["finished"] for r in runs if r["run_id"] == i))
+    groups: dict[tuple, dict] = {}
+    for (model, seed, _shape), (_rank, _r, meta, items) in sorted(best.items(), key=lambda kv: (str(kv[0][0]), str(kv[0][1]), kv[0][2])):
+        g = groups.setdefault((model, seed), {"meta": meta, "items": {}})
+        g["items"].update(items)
+    chosen = [r for r in runs if r["run_id"] in used]
+    status = {"finished": max(r["status"]["finished"] for r in chosen), "jobs": [j for r in chosen for j in r["status"]["jobs"]]}
+    return {"run_id": used[-1], "run_ids": used, "dir": chosen[-1]["dir"], "status": status, "groups": list(groups.values()), "api": api}
+
+
+def _src(run: dict) -> str:
+    ids = run.get("run_ids") or [run["run_id"]]
+    return " and ".join(f"`results/record/{i}/`" for i in ids)
 
 
 def _model_eps(run: dict) -> dict[str, dict[str, dict]]:
@@ -253,7 +291,7 @@ def model_table(run: dict) -> str:
     models_text = ", ".join(f"`{t}` (digest {_digest(d) or 'unknown'})" for t, d in models)
     tokens_text = "the usage field of each Ollama response" if src == {"provider"} else "the provider where given and bytes / 4 otherwise"
     rows.append("")
-    rows.append(f"Source: `results/record/{run['run_id']}/`, finished {st['finished'][:10]}, lane {first['provider']} over MCP stdio, "
+    rows.append(f"Source: {_src(run)}, finished {st['finished'][:10]}, lane {first['provider']} over MCP stdio, "
                 f"models {models_text}, seeds {seed_text}, temperature {first['temperature']}, "
                 f"context length {first['num_ctx']}, at most {first.get('max_tokens') or 'unlimited'} tokens per reply. "
                 f"The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means ({BOOT_N:,} resamples, seed {BOOT_SEED}). "
@@ -262,11 +300,11 @@ def model_table(run: dict) -> str:
                 "The numbers describe these models only and do not rank the shapes for other models.")
     if unfinished:
         rows.append("")
-        rows.append(f"{len(unfinished)} of {len(st['jobs'])} jobs did not finish cleanly. See `results/record/{run['run_id']}/status.json`.")
+        rows.append(f"{len(unfinished)} of {len(st['jobs'])} jobs did not finish cleanly. See `status.json` in {_src(run)}.")
     return "\n".join(rows)
 
 
-PAIRS = (("A", "B"), ("A", "C"), ("B", "C"))
+PAIRS = (("A", "B"), ("A", "C"), ("B", "C"), ("A", "D"), ("B", "D"))
 
 
 def real_paired_table(run: dict) -> str:
@@ -289,7 +327,7 @@ def real_paired_table(run: dict) -> str:
                 diffs.append(_ci(m * scale, lo * scale, hi * scale, nd) + (" pts" if scale == 100 else ""))
             rows.append(f"| {model} | {y} minus {x} | {len(common)} | " + " | ".join(diffs) + " |")
     rows.append("")
-    rows.append(f"Source: `results/record/{run['run_id']}/`. Each row subtracts the first shape from the second on the same tasks with the same model. "
+    rows.append(f"Source: {_src(run)}. Each row subtracts the first shape from the second on the same tasks with the same model. "
                 f"A task's value is its mean over seeds. The interval is a paired bootstrap over tasks ({BOOT_N:,} resamples, seed {BOOT_SEED}). "
                 "An interval that excludes 0 is a difference these runs can see. One that includes 0 is not.")
     return "\n".join(rows)

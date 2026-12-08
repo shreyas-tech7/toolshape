@@ -32,6 +32,7 @@ jobs:
       matrix: ${{ steps.plan.outputs.matrix }}
       full: ${{ steps.plan.outputs.full }}
       run_id: ${{ steps.plan.outputs.run_id }}
+      api: ${{ steps.plan.outputs.api }}
       max_turns: ${{ steps.plan.outputs.max_turns }}
       max_tokens: ${{ steps.plan.outputs.max_tokens }}
       num_ctx: ${{ steps.plan.outputs.num_ctx }}
@@ -50,7 +51,7 @@ jobs:
           {
             echo "full=$(jq -c . "$RUNNER_TEMP/full.json")"
             echo "matrix=$(jq -c '{include: .include}' "$RUNNER_TEMP/full.json")"
-            for k in run_id max_turns max_tokens num_ctx temperature; do
+            for k in run_id api max_turns max_tokens num_ctx temperature; do
               echo "$k=$(jq -r ".$k" "$RUNNER_TEMP/full.json")"
             done
           } >> "$GITHUB_OUTPUT"
@@ -68,6 +69,7 @@ jobs:
       SHAPE: ${{ matrix.shape }}
       TASKS: ${{ matrix.tasks }}
       NAME: ${{ matrix.name }}
+      API: ${{ needs.plan.outputs.api }}
       MAX_TURNS: ${{ needs.plan.outputs.max_turns }}
       MAX_TOKENS: ${{ needs.plan.outputs.max_tokens }}
       NUM_CTX: ${{ needs.plan.outputs.num_ctx }}
@@ -106,7 +108,7 @@ jobs:
           set -o pipefail
           for attempt in 1 2 3; do
             # shellcheck disable=SC2086
-            toolcut record --lane ollama --base-url http://127.0.0.1:11434/v1 --model "$MODEL" \
+            toolcut record --api "$API" --lane ollama --base-url http://127.0.0.1:11434/v1 --model "$MODEL" \
               --seed "$SEED" --temperature "$TEMPERATURE" --num-ctx "$NUM_CTX" --max-tokens "$MAX_TOKENS" \
               --max-turns "$MAX_TURNS" --shapes "$SHAPE" --tasks $TASKS --transport mcp --request-timeout 900 \
               --run-dir "out/$NAME" 2>&1 | tee -a "out/$NAME.log" && break

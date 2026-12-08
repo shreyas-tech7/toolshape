@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from . import __version__
+from .shapes import SHAPES
 
 ROOT: Path | None = None  # tests set this. None means the current folder.
 
@@ -68,7 +69,7 @@ def cmd_sizes(a) -> int:
 
     out = {"meta": {"date": _today(), "transport": a.transport, "measure": "compact JSON of name, description and inputSchema"}, "shapes": {}}
     with TaskDeskServer() as server:
-        for shape in ("A", "B", "C"):
+        for shape in sorted(SHAPES):
             defs = _tool_defs(shape, a.transport, server.url)
             n = len(json.dumps(defs, separators=(",", ":"), sort_keys=True).encode())
             out["shapes"][shape] = {"tools": len(defs), "bytes": n, "est_tokens": est(n)}
@@ -83,7 +84,7 @@ def cmd_export_tools(a) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     with TaskDeskServer() as server:
-        for shape in ("A", "B", "C"):
+        for shape in sorted(SHAPES):
             defs = _tool_defs(shape, "inprocess", server.url)
             _write_json(out / f"shape_{shape}.json", {"tools": defs})
             print(f"wrote {out / f'shape_{shape}.json'}")
@@ -106,7 +107,7 @@ def cmd_scripted(a) -> int:
     traces = oracle_traces()
     with FakeProvider(traces) as prov:
         cfg = RunConfig(Path(a.run_dir), model="fake-oracle-replay", provider_label="local fake endpoint", transport=a.transport,
-                        max_turns=a.max_turns)
+                        max_turns=a.max_turns, shapes=tuple(sorted(SHAPES)))
         state = run(cfg, lambda: HttpChat(prov.url, cfg.model), log=(lambda *_: None))
     print(f"{a.run_dir}: {state.counts()}")
     return 0 if state.counts()["done"] == len(state.items) else 1
@@ -121,12 +122,19 @@ def cmd_record(a) -> int:
     if not a.key_env and a.lane != "ollama":
         print("toolcut record: --key-env is required unless --lane ollama (a local server needs no key)", file=sys.stderr)
         raise SystemExit(2)
-    extra = {"task_ids": tuple(a.tasks)} if a.tasks else {}
+    from .apis import shape_keys, tasks
+
+    extra = {"task_ids": tuple(a.tasks) if a.tasks else tuple(tasks(a.api))}
+    shapes = tuple(a.shapes) if a.shapes else (("A", "B", "C") if a.api == "taskdesk" else shape_keys(a.api))
+    bad = [s for s in shapes if s not in shape_keys(a.api)]
+    if bad:
+        print(f"toolcut record: the {a.api} api has no shape {', '.join(bad)}", file=sys.stderr)
+        raise SystemExit(2)
     local = urlsplit(a.base_url).hostname in ("127.0.0.1", "localhost")
     digest = ollama_digest(a.base_url, a.model) if local and a.lane == "ollama" else ""
     cfg = RunConfig(Path(a.run_dir), model=a.model, provider_label="ollama on the runner" if a.lane == "ollama" else a.base_url,
-                    shapes=tuple(a.shapes), reps=a.reps, transport=a.transport, max_turns=a.max_turns, seed=a.seed,
-                    temperature=a.temperature, num_ctx=a.num_ctx, max_tokens=a.max_tokens, model_digest=digest, lane=a.lane, **extra)
+                    shapes=shapes, reps=a.reps, transport=a.transport, max_turns=a.max_turns, seed=a.seed,
+                    temperature=a.temperature, num_ctx=a.num_ctx, max_tokens=a.max_tokens, model_digest=digest, lane=a.lane, api=a.api, **extra)
     state = run(cfg, lambda: HttpChat(a.base_url, a.model, key_env=a.key_env, wait=a.wait, timeout=a.request_timeout), limit=a.limit)
     print(f"{a.run_dir}: {state.counts()}")
     return 1 if state.counts()["failed"] else 0
@@ -151,7 +159,7 @@ def cmd_replay(a) -> int:
                     shapes=tuple(sorted({k.split("|")[1] for k in keys})), reps=1 + max(int(k.split("|")[2]) for k in keys),
                     transport=meta["meta"]["transport"], max_turns=meta["meta"]["max_turns"], provider_label="replay of " + str(src),
                     seed=meta["meta"].get("seed"), temperature=meta["meta"].get("temperature", 0.0),
-                    max_tokens=meta["meta"].get("max_tokens"))
+                    max_tokens=meta["meta"].get("max_tokens"), api=meta["meta"].get("api", "taskdesk"))
     state = run(cfg, log=(lambda *_: None))
     diff = [k for k in keys if state.items.get(k, {}).get("episode", {}).get("passed") != meta["items"][k]["episode"]["passed"]]
     print(f"replayed {state.counts()['done']} items, {len(diff)} outcome differences")
@@ -193,7 +201,7 @@ def cmd_demo(a) -> int:
     task = TASKS_BY_ID[a.task]
     print(f"task {task.id} ({task.category}): {task.prompt}\n")
     with TaskDeskServer() as server:
-        for shape in ("A", "B", "C"):
+        for shape in sorted(SHAPES):
             with open_session(shape, server.url, a.transport) as s:
                 ep = run_episode(server, s, task, shape, "oracle")
                 print(f"shape {shape}: {'PASS' if ep.passed else 'FAIL'}, {ep.tool_calls} tool calls, {ep.api_calls} API requests, "
@@ -219,7 +227,7 @@ def main(argv=None) -> int:
 
     o = sub.add_parser("oracle", help="run the oracle and the wrong agents on every task and shape")
     o.add_argument("--transport", choices=["inprocess", "mcp"], default="mcp")
-    o.add_argument("--shapes", nargs="+", default=["A", "B", "C"])
+    o.add_argument("--shapes", nargs="+", default=sorted(SHAPES))
     o.add_argument("--out", default="results/oracle.json")
     o.set_defaults(fn=cmd_oracle)
 
@@ -250,7 +258,8 @@ def main(argv=None) -> int:
     r.add_argument("--max-tokens", type=int, default=None, help="cap on the tokens of each reply, sent with every request")
     r.add_argument("--request-timeout", type=float, default=120.0, help="seconds to wait for one reply. A CPU server needs more")
     r.add_argument("--lane", default="", help="label stored with the run, for example ollama")
-    r.add_argument("--shapes", nargs="+", default=["A", "B", "C"])
+    r.add_argument("--api", choices=["taskdesk", "petstore"], default="taskdesk", help="which fake API to run against")
+    r.add_argument("--shapes", nargs="+", default=None, help="default: A B C for taskdesk, every shape for other apis")
     r.add_argument("--tasks", nargs="*")
     r.add_argument("--reps", type=int, default=1)
     r.add_argument("--transport", choices=["inprocess", "mcp"], default="mcp")

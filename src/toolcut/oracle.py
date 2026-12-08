@@ -153,6 +153,26 @@ class HB:
         return self._t("users", action="deactivate", user=user_id)
 
 
+class HD(HB):
+    """Shape B's helpers with each action-switch call sent to shape D's one-job tool."""
+
+    ACTIONS = {("comments", "list"): "list_comments", ("comments", "add"): "add_comment", ("comments", "edit"): "edit_comment",
+               ("comments", "delete"): "delete_comment", ("projects", "list"): "list_projects", ("projects", "get"): "get_project",
+               ("projects", "members"): "list_project_members", ("projects", "create"): "create_project",
+               ("projects", "update"): "update_project", ("projects", "archive"): "archive_project",
+               ("projects", "add_member"): "add_project_member", ("users", "list"): "list_users", ("users", "get"): "get_user",
+               ("users", "create"): "create_user", ("users", "update"): "update_user", ("users", "deactivate"): "deactivate_user"}
+
+    def _t(self, tool, **args):
+        if tool == "get_task_details":
+            tool = "get_task"
+        elif "action" in args:
+            tool = self.ACTIONS[tool, args.pop("action")]
+            if tool in ("update_project", "update_user") and "name" in args:
+                args["new_name"] = args.pop("name")
+        return super()._t(tool, **args)
+
+
 def shape_c_script(task_id: str) -> str:
     """The run_code script for shape C: the helper source, the plan, and one call."""
     plan = inspect.getsource(getattr(solutions, task_id))
@@ -160,12 +180,38 @@ def shape_c_script(task_id: str) -> str:
     return f"{body.strip()}\n\n\n{plan.strip()}\n\n\n{task_id}(H)\nprint(\"done\")\n"
 
 
-def run_plan(plan_id: str, shape_key: str, session: Session) -> None:
+def petstore_script(task_id: str) -> str:
+    """The run_code script for a Petstore task in shape C: the plan's helpers, the plan, and one call."""
+    from .petstore import solutions as pet
+
+    src = inspect.getsource(pet.find_pet) + "\n\n" + inspect.getsource(getattr(pet, task_id))
+    return f"{src.strip()}\n\n\n{task_id}(petstore)\nprint(\"done\")\n"
+
+
+def run_petstore_plan(plan_id: str, shape_key: str, session: Session) -> None:
+    from .petstore import solutions as pet
+
+    if shape_key == "A":
+        getattr(pet, plan_id)(ToolProxy(session))
+    elif shape_key == "C":
+        session.call("search_api", {"query": "*"})
+        result = session.call("run_code", {"code": petstore_script(plan_id)})
+        if result.is_error or not result.text.strip().endswith("done"):
+            raise RuntimeError(f"run_code failed: {result.text[-500:]}")
+    else:
+        raise ValueError(f"unknown petstore shape {shape_key}")
+
+
+def run_plan(plan_id: str, shape_key: str, session: Session, api: str = "taskdesk") -> None:
     """Run one task's plan through a shape. Raises if a tool call fails."""
+    if api == "petstore":
+        return run_petstore_plan(plan_id, shape_key, session)
     if shape_key == "A":
         getattr(solutions, plan_id)(helpers_for_shape_a(session))
     elif shape_key == "B":
         getattr(solutions, plan_id)(HB(session))
+    elif shape_key == "D":
+        getattr(solutions, plan_id)(HD(session))
     elif shape_key == "C":
         session.call("search_api", {"query": "*"})
         result = session.call("run_code", {"code": shape_c_script(plan_id)})
@@ -175,12 +221,14 @@ def run_plan(plan_id: str, shape_key: str, session: Session) -> None:
         raise ValueError(f"unknown shape {shape_key}")
 
 
-def plan_for(agent: str, task: Task) -> str | None:
+def plan_for(agent: str, task: Task, api: str = "taskdesk") -> str | None:
     if agent == "oracle":
         return task.id
     if agent == "noop":
         return None
     if agent == "swap":
-        ids = [t.id for t in TASKS]
+        from .apis import tasks
+
+        ids = [t.id for t in TASKS] if api == "taskdesk" else list(tasks(api))
         return ids[(ids.index(task.id) + 1) % len(ids)]
     raise ValueError(f"unknown agent {agent}")

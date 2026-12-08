@@ -33,7 +33,7 @@ class Episode:
         return asdict(self)
 
 
-def run_episode(server: TaskDeskServer, session: Session, task: Task, shape_key: str, agent) -> Episode:
+def run_episode(server: TaskDeskServer, session: Session, task: Task, shape_key: str, agent, api: str = "taskdesk") -> Episode:
     """agent is "oracle", "noop", "swap", or a callable(task, session) that drives the session."""
     server.reset()
     before = world(admin_dump(server.url, server.admin_token)["data"])
@@ -46,9 +46,9 @@ def run_episode(server: TaskDeskServer, session: Session, task: Task, shape_key:
         if callable(agent):
             extra = agent(task, session) or {}
         else:
-            plan = plan_for(agent, task)
+            plan = plan_for(agent, task, api)
             if plan is not None:
-                run_plan(plan, shape_key, session)
+                run_plan(plan, shape_key, session, api)
     except Exception as e:  # noqa: BLE001 - a failed episode is a result, not a crash
         error = f"{type(e).__name__}: {e}"[:500]
     seconds = time.perf_counter() - t0

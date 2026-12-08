@@ -19,7 +19,7 @@ def collateral(task: Task, before: World, after: World) -> list[str]:
     out = []
     for table, rows in before.items():
         ok_ids = allowed.get(table, set())
-        rule = FIELDS.get(task.id, {}).get(table, {})
+        rule = (task.fields if task.fields is not None else FIELDS.get(task.id, {})).get(table, {})
         for row_id, row in rows.items():
             now = after.get(table, {}).get(row_id)
             if row_id in ok_ids:
