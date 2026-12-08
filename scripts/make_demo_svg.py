@@ -33,7 +33,9 @@ TYPE_S, OUT_S, CMD_PAUSE, END_S = 0.03, 0.35, 0.6, 4.0
 
 def session(tmp: Path) -> list[tuple[str, str]]:
     """(kind, text) lines of the session, kind is 'note', 'cmd' or 'out'."""
-    lines = [("note", f"# Task {TASK}: assign task 19 to Aiko Tanaka. Model qwen2.5:7b, recorded in GitHub Actions."),
+    from toolcut.tasks import TASKS_BY_ID
+
+    lines = [("note", f"# Task {TASK}: {TASKS_BY_ID[TASK].prompt} Model qwen2.5:7b, recorded in GitHub Actions."),
              ("note", "# Replayed offline from the committed fixtures. No model, no key, no network.")]
     cmds = [["replay", "--run-dir", run, "--out", f"out/demo/{name}", "--tasks", TASK, "--show"] for run, name in RUNS]
     cmds.append(["readme", "--check"])

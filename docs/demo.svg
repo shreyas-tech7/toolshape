@@ -2,15 +2,15 @@
 <style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;white-space:pre}@keyframes k0{0%,3.02%{opacity:0}3.03%,100%{opacity:1}}.l0{animation:k0 16.53s step-end infinite}@keyframes k1{0%,5.14%{opacity:0}5.1499999999999995%,100%{opacity:1}}.l1{animation:k1 16.53s step-end infinite}@keyframes k2{0%,10.89%{opacity:0}10.9%,100%{opacity:1}}.l2{animation:k2 16.53s step-end infinite}@keyframes k3{0%,30.31%{opacity:0}30.32%,100%{opacity:1}}.l3{animation:k3 16.53s step-end infinite}@keyframes k4{0%,32.43%{opacity:0}32.44%,100%{opacity:1}}.l4{animation:k4 16.53s step-end infinite}@keyframes k5{0%,34.54%{opacity:0}34.55%,100%{opacity:1}}.l5{animation:k5 16.53s step-end infinite}@keyframes k6{0%,36.66%{opacity:0}36.669999999999995%,100%{opacity:1}}.l6{animation:k6 16.53s step-end infinite}@keyframes k7{0%,42.41%{opacity:0}42.419999999999995%,100%{opacity:1}}.l7{animation:k7 16.53s step-end infinite}@keyframes k8{0%,61.46%{opacity:0}61.47%,100%{opacity:1}}.l8{animation:k8 16.53s step-end infinite}@keyframes k9{0%,63.58%{opacity:0}63.589999999999996%,100%{opacity:1}}.l9{animation:k9 16.53s step-end infinite}@keyframes k10{0%,69.33%{opacity:0}69.34%,100%{opacity:1}}.l10{animation:k10 16.53s step-end infinite}@keyframes k11{0%,73.68%{opacity:0}73.69000000000001%,100%{opacity:1}}.l11{animation:k11 16.53s step-end infinite}</style>
 <rect width="934" height="292" rx="8" fill="#0d1117"/>
 <circle cx="20" cy="18" r="6" fill="#ff5f56"/><circle cx="40" cy="18" r="6" fill="#ffbd2e"/><circle cx="60" cy="18" r="6" fill="#27c93f"/>
-<text class="l0" x="16" y="51" fill="#8b949e"># Task t09: assign task 19 to Aiko Tanaka. Model qwen2.5:7b, recorded in GitHub Actions.</text>
+<text class="l0" x="16" y="51" fill="#8b949e"># Task t09: Assign task 19 to Aiko Tanaka. Model qwen2.5:7b, recorded in GitHub Actions.</text>
 <text class="l1" x="16" y="71" fill="#8b949e"># Replayed offline from the committed fixtures. No model, no key, no network.</text>
 <text class="l2" x="16" y="91" fill="#e6edf3">$ toolcut replay --run-dir results/record/full-1/qwen2.5-7b-s1 --out out/demo/replay-abc --tasks t09 --show</text>
-<text class="l3" x="16" y="111" fill="#f85149">t09 shape A seed 1: FAIL, 1 tool calls, 4,161 input tokens, same as recorded</text>
-<text class="l4" x="16" y="131" fill="#7ee787">t09 shape B seed 1: PASS, 1 tool calls, 2,753 input tokens, same as recorded</text>
+<text class="l3" x="16" y="111" fill="#f85149">t09 shape A seed 1: FAIL, 1 tool call, 4,161 input tokens, same as recorded</text>
+<text class="l4" x="16" y="131" fill="#7ee787">t09 shape B seed 1: PASS, 1 tool call, 2,753 input tokens, same as recorded</text>
 <text class="l5" x="16" y="151" fill="#f85149">t09 shape C seed 1: FAIL, 0 tool calls, 470 input tokens, same as recorded</text>
 <text class="l6" x="16" y="171" fill="#7ee787">replayed 3 items, 0 outcome differences</text>
 <text class="l7" x="16" y="191" fill="#e6edf3">$ toolcut replay --run-dir results/record/full-2/qwen2.5-7b-s1 --out out/demo/replay-d --tasks t09 --show</text>
-<text class="l8" x="16" y="211" fill="#7ee787">t09 shape D seed 1: PASS, 1 tool calls, 3,819 input tokens, same as recorded</text>
+<text class="l8" x="16" y="211" fill="#7ee787">t09 shape D seed 1: PASS, 1 tool call, 3,819 input tokens, same as recorded</text>
 <text class="l9" x="16" y="231" fill="#7ee787">replayed 1 items, 0 outcome differences</text>
 <text class="l10" x="16" y="251" fill="#e6edf3">$ toolcut readme --check</text>
 <text class="l11" x="16" y="271" fill="#7ee787">README matches the results files</text>

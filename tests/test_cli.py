@@ -79,3 +79,4 @@ def test_replay_one_task_of_a_record_run(tmp_path):
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert "t09 shape D seed 1: PASS" in proc.stdout and "replayed 1 items, 0 outcome differences" in proc.stdout
     assert main(["replay", "--run-dir", run, "--out", str(tmp_path / "r2"), "--tasks", "t99"]) == 2
+    assert main(["replay", "--run-dir", run, "--out", str(tmp_path / "r3"), "--tasks", "t09, t99"]) == 2

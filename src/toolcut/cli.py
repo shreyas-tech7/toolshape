@@ -156,11 +156,12 @@ def cmd_replay(a) -> int:
     unpack_fixtures(src, dst)
     keys = [k for k, it in meta["items"].items() if it["status"] == "done"]
     if a.tasks:
-        want = set(a.tasks.split(","))
-        keys = [k for k in keys if k.split("|")[0] in want]
-        if not keys:
-            print("no recorded items for those tasks")
+        want = {t.strip() for t in a.tasks.split(",") if t.strip()}
+        unknown = sorted(want - {k.split("|")[0] for k in keys})
+        if unknown or not want:
+            print("no recorded items for: " + (", ".join(unknown) or "(empty list)"))
             return 2
+        keys = [k for k in keys if k.split("|")[0] in want]
     cfg = RunConfig(dst, model=meta["meta"]["model"], mode="replay", task_ids=tuple(sorted({k.split("|")[0] for k in keys})),
                     shapes=tuple(sorted({k.split("|")[1] for k in keys})), reps=1 + max(int(k.split("|")[2]) for k in keys),
                     transport=meta["meta"]["transport"], max_turns=meta["meta"]["max_turns"], provider_label="replay of " + str(src),
@@ -174,7 +175,8 @@ def cmd_replay(a) -> int:
             task, shape, _rep = k.split("|")
             mark = "PASS" if ep.get("passed") else "FAIL"
             same = "same as recorded" if k not in diff else "DIFFERS from recorded"
-            print(f"{task} shape {shape} seed {meta['meta'].get('seed')}: {mark}, {ep.get('tool_calls', 0)} tool calls, "
+            n = ep.get("tool_calls", 0)
+            print(f"{task} shape {shape} seed {meta['meta'].get('seed')}: {mark}, {n} tool call{'' if n == 1 else 's'}, "
                   f"{ep.get('extra', {}).get('prompt_tokens', 0):,} input tokens, {same}")
     print(f"replayed {state.counts()['done']} items, {len(diff)} outcome differences")
     return 0 if not diff else 1
