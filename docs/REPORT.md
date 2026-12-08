@@ -64,14 +64,17 @@ Computed from the oracle run and the scripted agent run. A real model adds wrong
 | llama3.2:3b | A: one tool per endpoint | 80 | 18% [9%, 32%] | 1.2 [1.0, 1.6] | 2,392 [2,330, 2,463] | 72 | 13 |
 | llama3.2:3b | B: task-sized tools | 80 | 15% [7%, 29%] | 1.0 [0.9, 1.2] | 1,597 [1,570, 1,623] | 90 | 13 |
 | llama3.2:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 0.5 [0.3, 0.7] | 645 [591, 706] | 110 | 12 |
+| llama3.2:3b | D: task tools, one job each | 80 | 31% [19%, 47%] | 1.5 [1.0, 2.3] | 2,457 [2,158, 3,034] | 71 | 12 |
 | qwen2.5:3b | A: one tool per endpoint | 80 | 21% [11%, 36%] | 1.9 [1.5, 2.3] | 5,293 [4,677, 5,993] | 86 | 22 |
 | qwen2.5:3b | B: task-sized tools | 80 | 30% [18%, 45%] | 2.2 [1.4, 3.5] | 4,678 [3,091, 7,272] | 128 | 24 |
 | qwen2.5:3b | C: search_api + run_code | 80 | 0% [0%, 9%] | 2.8 [1.2, 4.6] | 8,113 [2,644, 15,025] | 181 | 45 |
+| qwen2.5:3b | D: task tools, one job each | 80 | 42% [29%, 58%] | 1.7 [1.4, 2.1] | 4,926 [4,283, 5,631] | 99 | 23 |
 | qwen2.5:7b | A: one tool per endpoint | 80 | 20% [10%, 35%] | 3.5 [2.1, 5.8] | 6,176 [5,253, 7,233] | 116 | 81 |
 | qwen2.5:7b | B: task-sized tools | 80 | 60% [45%, 74%] | 2.4 [1.9, 2.9] | 4,762 [3,953, 5,621] | 106 | 29 |
 | qwen2.5:7b | C: search_api + run_code | 80 | 2% [0%, 13%] | 2.6 [1.6, 3.7] | 3,438 [2,024, 5,218] | 209 | 52 |
+| qwen2.5:7b | D: task tools, one job each | 80 | 60% [45%, 74%] | 1.9 [1.6, 2.3] | 5,482 [4,686, 6,412] | 81 | 46 |
 
-Source: `results/record/full-1/`, finished 2026-12-08, lane ollama on the runner over MCP stdio, models `llama3.2:3b` (digest a80c4f17acd5), `qwen2.5:3b` (digest 357c53fb659c), `qwen2.5:7b` (digest 845dbda0ea48), seeds 1 and 2, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
+Source: `results/record/full-1/` and `results/record/full-2/`, finished 2026-12-08, lane ollama on the runner over MCP stdio, models `llama3.2:3b` (digest a80c4f17acd5), `qwen2.5:3b` (digest 357c53fb659c), `qwen2.5:7b` (digest 845dbda0ea48), seeds 1 and 2, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
 
 ## Paired shape comparisons from the real run
 
@@ -80,14 +83,20 @@ Source: `results/record/full-1/`, finished 2026-12-08, lane ollama on the runner
 | llama3.2:3b | B minus A | 40 | -2 [-18, 15] pts | -0.2 [-0.6, 0.1] | -795 [-877, -723] |
 | llama3.2:3b | C minus A | 40 | -18 [-30, -8] pts | -0.8 [-1.1, -0.4] | -1,747 [-1,833, -1,667] |
 | llama3.2:3b | C minus B | 40 | -15 [-28, -5] pts | -0.5 [-0.7, -0.3] | -952 [-1,015, -885] |
+| llama3.2:3b | D minus A | 40 | 14 [2, 26] pts | 0.2 [-0.4, 1.1] | 65 [-274, 682] |
+| llama3.2:3b | D minus B | 40 | 16 [2, 30] pts | 0.4 [-0.1, 1.3] | 860 [547, 1,457] |
 | qwen2.5:3b | B minus A | 40 | 9 [-4, 21] pts | 0.3 [-0.6, 1.5] | -615 [-2,254, 1,782] |
 | qwen2.5:3b | C minus A | 40 | -21 [-34, -10] pts | 0.9 [-0.6, 2.7] | 2,820 [-2,459, 9,538] |
 | qwen2.5:3b | C minus B | 40 | -30 [-45, -18] pts | 0.6 [-1.4, 2.8] | 3,435 [-2,356, 10,637] |
+| qwen2.5:3b | D minus A | 40 | 21 [8, 36] pts | -0.1 [-0.6, 0.3] | -368 [-1,038, 365] |
+| qwen2.5:3b | D minus B | 40 | 12 [0, 26] pts | -0.5 [-1.8, 0.4] | 248 [-2,419, 1,965] |
 | qwen2.5:7b | B minus A | 40 | 40 [25, 55] pts | -1.2 [-3.5, 0.2] | -1,414 [-2,634, -314] |
 | qwen2.5:7b | C minus A | 40 | -18 [-30, -8] pts | -1.0 [-3.4, 0.8] | -2,738 [-4,325, -1,000] |
 | qwen2.5:7b | C minus B | 40 | -57 [-72, -42] pts | 0.2 [-0.7, 1.2] | -1,324 [-2,635, 329] |
+| qwen2.5:7b | D minus A | 40 | 40 [25, 55] pts | -1.6 [-3.9, -0.2] | -694 [-1,832, 415] |
+| qwen2.5:7b | D minus B | 40 | 0 [-12, 12] pts | -0.4 [-0.8, -0.1] | 719 [-84, 1,518] |
 
-Source: `results/record/full-1/`. Each row subtracts the first shape from the second on the same tasks with the same model. A task's value is its mean over seeds. The interval is a paired bootstrap over tasks (2,000 resamples, seed 7). An interval that excludes 0 is a difference these runs can see. One that includes 0 is not.
+Source: `results/record/full-1/` and `results/record/full-2/`. Each row subtracts the first shape from the second on the same tasks with the same model. A task's value is its mean over seeds. The interval is a paired bootstrap over tasks (2,000 resamples, seed 7). An interval that excludes 0 is a difference these runs can see. One that includes 0 is not.
 
 ## Failure taxonomy
 
@@ -158,7 +167,7 @@ No real-model run on Petstore is committed yet. `record/request.json` asks for o
 | input tokens per task (40 tasks) | qwen2.5:3b | 5,293 | 8,113 | 53.3% more | 21% | 0% |
 | input tokens per task (40 tasks) | qwen2.5:7b | 6,176 | 3,438 | 44.3% less | 20% | 2% |
 
-Their numbers come from `results/outside_check.json`, read on 2026-12-08. Ours come from `results/tool_sizes.json` and `results/record/full-1/`.
+Their numbers come from `results/outside_check.json`, read on 2026-12-08. Ours come from `results/tool_sizes.json` and `results/record/full-1/` and `results/record/full-2/`.
 
 - Anthropic: One example workflow (copy a meeting transcript from Google Drive into a Salesforce lead). The page gives no measured baseline or model.
 - Cloudflare: The Cloudflare API with over 2,500 endpoints. The page summary says one tool per endpoint would take over 2 million tokens and Code Mode takes about 1,000. The page body may give a lower baseline, so the reduction is at least 99.9% either way.
@@ -166,7 +175,7 @@ Their numbers come from `results/outside_check.json`, read on 2026-12-08. Ours c
 
 **Tool list.** Shape C's tool list is 86.3% smaller than shape A's here, against 99.95% smaller for Cloudflare. The direction matches and the size does not. The reason is scale. Shape C costs about the same at any API size, because it has two tools whatever the API holds. Shape A grows with every endpoint. TaskDesk has 25 endpoints. The Cloudflare API has over 2,500, so the same design saves a far larger share there.
 
-**Input tokens per task.** Shape C used fewer input tokens than shape A for 2 of 3 models here (`llama3.2:3b` 73.0% less, `qwen2.5:3b` 53.3% more, `qwen2.5:7b` 44.3% less), against Anthropic 98.7% less and AIMultiple 78.5% less. The direction matches for most models and the size is smaller for every model. For `qwen2.5:3b` the paired interval of the difference includes 0, so these runs cannot tell the two shapes apart on input tokens. One likely reason for the gap is that shape C passed at most 2% of tasks here, while the measured outside run passed every run with both designs. These small CPU models seldom write working code against `search_api`. 119 of 238 failed shape C episodes ended with an empty reply, a call written as text or giving up (see the taxonomy above). So part of the saving here is the cost of stopping early, not of doing the same work more cheaply. A model that keeps going in shape C resends the whole history each turn, which is how `qwen2.5:3b` paid more on average. The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.
+**Input tokens per task.** Shape C used fewer input tokens than shape A for 2 of 3 models here (`llama3.2:3b` 73.0% less, `qwen2.5:3b` 53.3% more, `qwen2.5:7b` 44.3% less), against Anthropic 98.7% less and AIMultiple 78.5% less. The direction matches for most models and the size is smaller for every model. For `qwen2.5:3b` the paired interval of the difference includes 0, so these runs cannot tell the two shapes apart on input tokens. One likely reason for the gap is that shape C passed at most 2% of tasks here, while the measured outside run passed every run with both designs. These small CPU models seldom write working code against `search_api`. So part of the saving here is the cost of stopping early, not of doing the same work more cheaply. A model that keeps going in shape C resends the whole history each turn, which is how `qwen2.5:3b` paid more on average. The Anthropic figure is one example workflow with no measured baseline, so it shows a direction, not a size to match.
 
 ## Per task
 
