@@ -158,7 +158,24 @@ model: It seems that project 19 does not exist in TaskDesk. I will list the avai
 
 ## Second API: Swagger Petstore
 
-No real-model run on Petstore is committed yet. `record/request.json` asks for one.
+| Model | Shape | Episodes | Pass rate [95% CI] | Tool calls per task [95% CI] | Input tokens per task [95% CI] | Output tokens per task | Seconds per task |
+|---|---|---:|---|---|---|---:|---:|
+| llama3.2:3b | A: one tool per endpoint | 50 | 36% [20%, 55%] | 2.7 [1.6, 4.3] | 2,590 [2,021, 3,524] | 94 | 15 |
+| llama3.2:3b | C: search_api + run_code | 50 | 0% [0%, 13%] | 3.5 [1.4, 6.3] | 3,029 [996, 6,491] | 240 | 20 |
+| qwen2.5:3b | A: one tool per endpoint | 50 | 32% [17%, 52%] | 1.8 [1.2, 2.6] | 3,563 [3,058, 4,305] | 92 | 12 |
+| qwen2.5:3b | C: search_api + run_code | 50 | 0% [0%, 13%] | 1.5 [0.9, 2.2] | 1,507 [1,061, 1,992] | 213 | 24 |
+| qwen2.5:7b | A: one tool per endpoint | 50 | 40% [23%, 59%] | 3.0 [2.0, 4.3] | 4,766 [3,914, 5,741] | 108 | 46 |
+| qwen2.5:7b | C: search_api + run_code | 50 | 26% [13%, 46%] | 2.8 [1.6, 4.6] | 4,088 [1,467, 8,742] | 204 | 55 |
+
+Source: `results/record/pet-2/`, finished 2026-12-08, lane ollama on the runner over MCP stdio, models `llama3.2:3b` (digest a80c4f17acd5), `qwen2.5:3b` (digest 357c53fb659c), `qwen2.5:7b` (digest 845dbda0ea48), seeds 1 and 2, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
+
+| Model | Comparison | Tasks | Pass rate difference [95% CI] | Tool calls difference [95% CI] | Input tokens difference [95% CI] |
+|---|---|---:|---|---|---|
+| llama3.2:3b | C minus A | 25 | -36 [-56, -16] pts | 0.8 [-1.7, 3.8] | 439 [-1,923, 3,846] |
+| qwen2.5:3b | C minus A | 25 | -32 [-52, -16] pts | -0.3 [-1.3, 0.6] | -2,056 [-2,830, -1,413] |
+| qwen2.5:7b | C minus A | 25 | -14 [-32, 2] pts | -0.2 [-2.2, 1.8] | -678 [-3,744, 4,170] |
+
+Source: `results/record/pet-2/`. Each row subtracts the first shape from the second on the same tasks with the same model. A task's value is its mean over seeds. The interval is a paired bootstrap over tasks (2,000 resamples, seed 7). An interval that excludes 0 is a difference these runs can see. One that includes 0 is not.
 
 ## Outside check
 
