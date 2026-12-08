@@ -2,6 +2,7 @@
 
 import json
 
+from toolcut import __version__
 from toolcut.cli import main
 
 
@@ -38,7 +39,7 @@ def test_version(capsys):
 
     with pytest.raises(SystemExit):
         main(["--version"])
-    assert "toolcut 0.1.0rc1" in capsys.readouterr().out
+    assert f"toolcut {__version__}" in capsys.readouterr().out
 
 
 def test_replay_refuses_to_overwrite_its_source(tmp_path):

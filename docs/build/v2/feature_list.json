@@ -154,7 +154,7 @@
       "twine check dist/*",
       "actionlint .github/workflows/release.yml"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S05",

@@ -636,7 +636,8 @@ def status_line(sizes: dict, oracle: dict, run: dict | None = None) -> str:
     version = __version__.replace("rc", "-rc")
     scripted = f"The oracle solves {solved} and the wrong agents solve {sum(e['passed'] for e in wrong)} of {len(wrong)}. "
     head = f"{real_headline(run)} The scripted {scripted[4:]}" if run else scripted
-    return (f"**Status:** v{version}, a release candidate. {head}Shape C's tool list is {c:,} bytes against {a:,} for shape A. "
+    kind = "a release candidate" if "rc" in __version__ else "four tool shapes compared on two APIs"
+    return (f"**Status:** v{version}, {kind}. {head}Shape C's tool list is {c:,} bytes against {a:,} for shape A. "
             + ("" if run else "No real model has run yet, so the model results are blocked (see Limits)."))
 
 

@@ -96,3 +96,11 @@ The README lists three human checks as "not done yet". Change each one only afte
 ## 14. v2: check the outside numbers
 
 The README's Outside check compares shape C with public numbers from Anthropic, Cloudflare and AIMultiple. They are stored with their links and dates in `results/outside_check.json`. Open each link and confirm the figures. The Cloudflare post gives two baselines for one tool per endpoint. The file uses the one in its summary. If you prefer the other, change `before` in that file and run `.venv/bin/toolcut readme`.
+
+## 15. v2: release 0.2.0 and, if you want, publish to PyPI
+
+The version is `0.2.0`. `.github/workflows/release.yml` builds the package when you publish a GitHub release and attaches the wheel and sdist to it. It publishes to PyPI only when you turn that on.
+
+1. Merge the v2 pull request into `main`.
+2. To publish to PyPI: on pypi.org, add a pending trusted publisher for project `toolcut`, owner and repo of this GitHub repo, workflow `release.yml`, environment `pypi`. In this repo's Settings, create the environment `pypi` and the repository variable `PUBLISH_PYPI` with the value `true`. The name `toolcut` answered 404 on PyPI on 2026-12-08.
+3. Create a release with the tag `v0.2.0` on `main`. The workflow checks that the tag matches the version.

@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.2.0 (unreleased)
+
+Real models, a fourth shape, a second API and an outside check.
+
+- Real runs with three small open models (two families) in GitHub Actions over MCP stdio, with replay caches committed and replayed offline in CI.
+- Paired shape comparisons with a bootstrap over tasks, and a failure taxonomy of every failed real episode.
+- Shape D, task tools with one job each, built from that taxonomy and measured the same way.
+- A second API from the public Swagger Petstore OpenAPI spec, with shapes A and C generated from the spec.
+- `toolcut audit` reads any OpenAPI 3 spec and prints tool list sizes, likely failure risks and a suggested shape. `toolcut export-openapi` writes TaskDesk as a spec.
+- An Outside check against published numbers from Anthropic, Cloudflare and AIMultiple.
+- A tool design rules page and a side-by-side transcript viewer, both built from the results files.
+- A release workflow that builds the package on a published GitHub release and publishes to PyPI only when the owner turns it on.
+
 ## v0.1.0-rc1 (2026-11-20)
 
 Release commit: 84a5e62f4580d08cabb6747a2b6eb1a6ab52cec5.
