@@ -69,6 +69,72 @@ Computed from the oracle run and the scripted agent run. A real model adds wrong
 
 Source: `results/record/full-1/`, finished 2026-12-08, lane ollama on the runner over MCP stdio, models `llama3.2:3b` (digest a80c4f17acd5), `qwen2.5:3b` (digest 357c53fb659c), `qwen2.5:7b` (digest 845dbda0ea48), seeds 1 and 2, temperature 0.0, context length 32768, at most 1024 tokens per reply. The unit is the task: each task is scored by its pass rate across seeds. Pass intervals are Wilson over tasks. Mean intervals are a bootstrap over per-task means (2,000 resamples, seed 7). Tokens come from the usage field of each Ollama response. Seconds are wall time per episode on a 4 CPU runner. These are small open models on a CPU, not frontier models. The numbers describe these models only and do not rank the shapes for other models.
 
+## Paired shape comparisons from the real run
+
+| Model | Comparison | Tasks | Pass rate difference [95% CI] | Tool calls difference [95% CI] | Input tokens difference [95% CI] |
+|---|---|---:|---|---|---|
+| llama3.2:3b | B minus A | 40 | -2 [-18, 15] pts | -0.2 [-0.6, 0.1] | -795 [-877, -723] |
+| llama3.2:3b | C minus A | 40 | -18 [-30, -8] pts | -0.8 [-1.1, -0.4] | -1,747 [-1,833, -1,667] |
+| llama3.2:3b | C minus B | 40 | -15 [-28, -5] pts | -0.5 [-0.7, -0.3] | -952 [-1,015, -885] |
+| qwen2.5:3b | B minus A | 40 | 9 [-4, 21] pts | 0.3 [-0.6, 1.5] | -615 [-2,254, 1,782] |
+| qwen2.5:3b | C minus A | 40 | -21 [-34, -10] pts | 0.9 [-0.6, 2.7] | 2,820 [-2,459, 9,538] |
+| qwen2.5:3b | C minus B | 40 | -30 [-45, -18] pts | 0.6 [-1.4, 2.8] | 3,435 [-2,356, 10,637] |
+| qwen2.5:7b | B minus A | 40 | 40 [25, 55] pts | -1.2 [-3.5, 0.2] | -1,414 [-2,634, -314] |
+| qwen2.5:7b | C minus A | 40 | -18 [-30, -8] pts | -1.0 [-3.4, 0.8] | -2,738 [-4,325, -1,000] |
+| qwen2.5:7b | C minus B | 40 | -57 [-72, -42] pts | 0.2 [-0.7, 1.2] | -1,324 [-2,635, 329] |
+
+Source: `results/record/full-1/`. Each row subtracts the first shape from the second on the same tasks with the same model. A task's value is its mean over seeds. The interval is a paired bootstrap over tasks (2,000 resamples, seed 7). An interval that excludes 0 is a difference these runs can see. One that includes 0 is not.
+
+## Failure taxonomy
+
+| Primary tag | Shape A | Shape B | Shape C | All |
+| --- | --- | --- | --- | --- |
+| loop | 1 | 7 | 17 | 25 |
+| invented field | 25 | 26 | 55 | 106 |
+| bad code | 0 | 0 | 9 | 9 |
+| bad arguments | 93 | 73 | 31 | 197 |
+| call as text | 8 | 7 | 42 | 57 |
+| empty reply | 1 | 4 | 59 | 64 |
+| gave up | 0 | 0 | 18 | 18 |
+| wrong end state | 65 | 39 | 7 | 111 |
+| failed episodes | 193 | 156 | 238 | 587 |
+
+Source: `results/taxonomy.json`, every failed episode of run `full-1`, replayed offline and tagged by the rules in `src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. The rules read the transcript only, never the model's own account of what it did.
+
+### Three example transcripts
+
+**Shape A, bad arguments** (`llama3.2:3b`, seed 1, task t06). Tags: bad arguments, gave up. Scorer: expected exactly one new comment on task 31, found 0.
+
+```text
+call:  add_comment {"author_id":null,"task_id":31,"body":"Starting today."}
+tool:  ERROR: {"error": "missing required parameter author_id", "status": 400}
+call:  add_comment {"author_id":"Sam Okafor","body":"Starting today.","task_id":31}
+tool:  ERROR: {"error": "author_id must be an integer", "status": 400}
+call:  add_comment {"task_id":31,"author_id":123,"body":"Starting today."}
+tool:  ERROR: {"error": "user 123 not found", "status": 404}
+model: Task 31 was not found in the database. Please provide a valid task_id.
+```
+
+**Shape B, bad arguments** (`llama3.2:3b`, seed 1, task t02). Tags: bad arguments, gave up. Scorer: tasks 44 priority is 'urgent', expected 'high'.
+
+```text
+call:  update_tasks {"task_ids":"[44]","priority":"high"}
+tool:  ERROR: {"error": "task [: task_id must be an integer. Updated before the error: none", "status": 400}
+model: The task ID 44 is not an integer. Please provide the correct task ID.
+```
+
+**Shape C, invented field** (`llama3.2:3b`, seed 1, task t05). Tags: invented field, gave up. Scorer: task 37 still has label 'design'.
+
+```text
+call:  run_code {"code":"taskdesk.update_task(id=37, fields={'labels': [{'name': 'design', 'value': ''}]})"}
+tool:  ERROR: Error: TypeError: update_task() got unexpected argument(s): fields, id (script line 1)
+call:  run_code {"code":"taskdesk.update_task(id=37, labels=[{'name': 'design', 'value': ''}])"}
+tool:  ERROR: Error: TypeError: update_task() got unexpected argument(s): id, labels (script line 1)
+call:  run_code {"code":"taskdesk.update_task(id=37, task={'labels': [{'name': 'design', 'value': ''}]})"}
+tool:  ERROR: Error: TypeError: update_task() got unexpected argument(s): id, task (script line 1)
+model: taskdesk.update_task(id=37, task={'labels': [{'name': 'design', 'value': ''}]})
+```
+
 ## Per task
 
 | Task | Category | Calls A | Calls B | Calls C | Input tokens A | Input tokens B | Input tokens C |

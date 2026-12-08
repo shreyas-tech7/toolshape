@@ -266,6 +266,89 @@ def model_table(run: dict) -> str:
     return "\n".join(rows)
 
 
+PAIRS = (("A", "B"), ("A", "C"), ("B", "C"))
+
+
+def real_paired_table(run: dict) -> str:
+    """Paired differences between shapes on the same tasks, per model. Each task is scored by its mean over seeds, and the bootstrap
+    resamples tasks, so a pair is (task, model) seen in both shapes."""
+    cells = _model_eps(run)
+    rows = ["| Model | Comparison | Tasks | Pass rate difference [95% CI] | Tool calls difference [95% CI] | Input tokens difference [95% CI] |",
+            "|---|---|---:|---|---|---|"]
+    for model in sorted(cells):
+        for x, y in PAIRS:
+            ex, ey = cells[model].get(x, {}).get("done", []), cells[model].get(y, {}).get("done", [])
+            common = sorted({e["task"] for e in ex} & {e["task"] for e in ey})
+            if not common:
+                continue
+            fx = [e for e in ex if e["task"] in common]
+            fy = [e for e in ey if e["task"] in common]
+            diffs = []
+            for f, nd, scale in ((lambda e: e["passed"], 0, 100), (lambda e: e["tool_calls"], 1, 1), (lambda e: e["extra"]["prompt_tokens"], 0, 1)):
+                m, lo, hi = paired_diff(_task_means(fx, f), _task_means(fy, f))
+                diffs.append(_ci(m * scale, lo * scale, hi * scale, nd) + (" pts" if scale == 100 else ""))
+            rows.append(f"| {model} | {y} minus {x} | {len(common)} | " + " | ".join(diffs) + " |")
+    rows.append("")
+    rows.append(f"Source: `results/record/{run['run_id']}/`. Each row subtracts the first shape from the second on the same tasks with the same model. "
+                f"A task's value is its mean over seeds. The interval is a paired bootstrap over tasks ({BOOT_N:,} resamples, seed {BOOT_SEED}). "
+                "An interval that excludes 0 is a difference these runs can see. One that includes 0 is not.")
+    return "\n".join(rows)
+
+
+def taxonomy_table(root: Path) -> str:
+    from .taxonomy import table
+
+    path = root / "results" / "taxonomy.json"
+    if not path.exists():
+        return "No taxonomy yet. Run `python -m toolcut.taxonomy`."
+    data = load(path)
+    return (table(data) + "\n\n" + f"Source: `results/taxonomy.json`, every failed episode of run `{data['run_id']}`, replayed offline and tagged by the rules in "
+            "`src/toolcut/taxonomy.py`. Each episode gets one primary tag, the first that applies in the order of the table. "
+            "The rules read the transcript only, never the model's own account of what it did.")
+
+
+def _show(msg: dict, limit: int = 240) -> list[str]:
+    def cut(t: str) -> str:
+        t = " ".join(str(t).split())
+        return t if len(t) <= limit else t[:limit] + " ..."
+
+    if msg["role"] == "tool":
+        return ["tool:  " + cut(msg.get("content", ""))]
+    out = []
+    if (msg.get("content") or "").strip():
+        out.append("model: " + cut(msg["content"]))
+    for c in msg.get("tool_calls") or []:
+        fn = c.get("function") or {}
+        out.append(f"call:  {fn.get('name')} {cut(fn.get('arguments') or '')}")
+    if not out:
+        out.append("model: (empty reply)")
+    return out
+
+
+def taxonomy_examples(root: Path) -> str:
+    """Three example transcripts: for each shape, the first episode of three or more lines with that shape's most common primary tag
+    among such episodes."""
+    import gzip
+    from collections import Counter
+
+    path = root / "results" / "taxonomy.json.gz"
+    if not path.exists():
+        return ""
+    data = json.loads(gzip.decompress(path.read_bytes()))
+    parts = []
+    for k in SHAPES:
+        rows = sorted((r for r in data["episodes"] if r["shape"] == k and len([ln for m in r["transcript"][2:] for ln in _show(m)]) >= 3),
+                      key=lambda r: (r["run"], r["task"]))
+        if not rows:
+            continue
+        top = Counter(r["primary"] for r in rows).most_common(1)[0][0]
+        r = next(r for r in rows if r["primary"] == top)
+        body = [ln for m in r["transcript"][2:] for ln in _show(m)][:14]
+        parts.append(f"**Shape {k}, {top}** (`{r['model']}`, seed {r['seed']}, task {r['task']}). Tags: {', '.join(r['tags'])}. "
+                     f"Scorer: {r['reasons'][0] if r['reasons'] else 'no reason given'}.\n\n```text\n" + "\n".join(body) + "\n```")
+    return "\n\n".join(parts)
+
+
 def model_status(root: Path) -> str:
     run = record_run(root)
     if run:
@@ -328,6 +411,8 @@ def sections(root: Path) -> dict[str, str]:
         "wins": wins_table(oracle, run),
         "per_task": per_task_table(oracle, run),
         "model": model_status(root),
+        "real_paired": real_paired_table(record_run(root)) if record_run(root) else "No real-model run yet.",
+        "taxonomy": taxonomy_table(root),
     }
 
 
@@ -342,6 +427,9 @@ def full_report(root: Path) -> str:
         "## Paired differences against shape A", "", s["paired"], "",
         "## When each shape wins", "", s["wins"], "",
         "## Real model run", "", s["model"], "",
+        "## Paired shape comparisons from the real run", "", s["real_paired"], "",
+        "## Failure taxonomy", "", s["taxonomy"], "",
+        "### Three example transcripts", "", taxonomy_examples(root), "",
         "## Per task", "", s["per_task"], "",
     ]
     return "\n".join(parts)

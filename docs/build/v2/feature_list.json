@@ -102,7 +102,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_paired_real.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P04",
@@ -112,7 +112,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_taxonomy.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P05",
