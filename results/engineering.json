@@ -1,0 +1,60 @@
+{
+ "headline": [
+  {
+   "after": "Real open models ran over MCP in GitHub Actions on 2026-12-08. `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%], D 31% [19%, 47%]. `qwen2.5:3b` passes A 21% [11%, 36%], B 30% [18%, 45%], C 0% [0%, 9%], D 42% [29%, 58%]. `qwen2.5:7b` passes A 20% [10%, 35%], B 60% [45%, 74%], C 2% [0%, 13%], D 60% [45%, 74%].",
+   "before": "none, every number came from a fake or scripted model",
+   "measure": "Real model results",
+   "source": "results/record/full-1/, full-2/ and pet-2/"
+  },
+  {
+   "after": "shape C is 86.3% smaller than shape A, against 99.95% for Cloudflare",
+   "before": "no outside comparison",
+   "measure": "Outside check, tool list",
+   "source": "results/tool_sizes.json and results/outside_check.json"
+  }
+ ],
+ "measures": [
+  {
+   "after": "564 passed, 1 skipped of 565",
+   "before": "267 collected, 264 passed and 1 skipped after the baseline fixes",
+   "command": "./init.sh",
+   "measure": "Tests"
+  },
+  {
+   "after": "93.52% (3837 of 4103 statements)",
+   "before": "88% (2,317 statements, 269 missed)",
+   "command": "pytest --cov=src/toolcut --cov-fail-under=85",
+   "measure": "Line coverage on src/toolcut"
+  },
+  {
+   "after": "clean",
+   "before": "clean",
+   "command": "ruff check src tests scripts",
+   "measure": "Ruff check src tests scripts"
+  },
+  {
+   "after": "mypy --strict src/, no issues",
+   "before": "none configured",
+   "command": "mypy --strict src/",
+   "measure": "Type check"
+  },
+  {
+   "after": "53.6% (586 of 1094 mutants killed)",
+   "before": "none",
+   "command": "mutmut run",
+   "measure": "Mutation score"
+  },
+  {
+   "after": "0.2.0, release workflow with PyPI behind the PUBLISH_PYPI switch",
+   "before": "0.1.0rc1, no release workflow",
+   "command": "python -m build",
+   "measure": "Package version"
+  }
+ ],
+ "meta": {
+  "after_branch": "upgrade/v2",
+  "after_date": "2026-12-10",
+  "before_date": "2026-12-07",
+  "v01_commit": "8cc98c6"
+ }
+}

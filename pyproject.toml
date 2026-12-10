@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.5"]
+dev = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6", "mypy>=1.10", "mutmut>=3", "ruff>=0.5"]
 
 [project.urls]
 Homepage = "https://github.com/shreyas-tech7/toolshape"
@@ -45,3 +45,20 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 ignore = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.coverage.run]
+source = ["src/toolcut"]
+
+[tool.coverage.report]
+fail_under = 85
+skip_covered = true
+
+[tool.mutmut]
+source_paths = ["src/toolcut"]
+only_mutate = ["src/toolcut/shapes/*", "src/toolcut/sandbox.py"]
+also_copy = ["tests", "results", "runs", "record", "evals", "docs", "scripts"]
+pytest_add_cli_args_test_selection = ["tests/test_shapes.py", "tests/test_shape_d.py", "tests/test_sandbox.py"]
