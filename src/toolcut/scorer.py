@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from .tasks import ANY, FIELDS, Task, World
 
@@ -16,7 +17,7 @@ class Score:
 def collateral(task: Task, before: World, after: World) -> list[str]:
     """Rows the task may not touch must equal the seed. New rows only in the task's tables."""
     allowed = task.touch(before)
-    out = []
+    out: list[str] = []
     for table, rows in before.items():
         ok_ids = allowed.get(table, set())
         rule = (task.fields if task.fields is not None else FIELDS.get(task.id, {})).get(table, {})
@@ -39,9 +40,10 @@ def collateral(task: Task, before: World, after: World) -> list[str]:
     return out
 
 
-def _field_check(table, row_id, row, now, rule, before, after) -> list[str]:
+def _field_check(table: str, row_id: int, row: dict[str, Any], now: dict[str, Any], rule: Any, before: World,
+                 after: World) -> list[str]:
     """On a row the task may touch, only its listed fields may change, and list fields only by the listed items."""
-    out = []
+    out: list[str] = []
     for k in row:
         if row.get(k) == now.get(k) or k == "updated_at":
             continue
