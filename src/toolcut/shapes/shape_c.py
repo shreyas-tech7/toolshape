@@ -33,7 +33,7 @@ _WORD = re.compile(r"[a-z]+")
 
 
 def _words(text: str) -> set[str]:
-    out: set[str] = set()
+    out = set()
     for w in _WORD.findall(text.lower()):
         out.add(w)
         if w.endswith("s") and len(w) > 3:
@@ -79,7 +79,7 @@ class ShapeC(Shape):
             hits = search(str(args["query"]), args.get("limit") or 5)
             return {"results": hits} if hits else {"results": [], "hint": 'No match. Try query "*" for the full list.'}
         extra = set(args) - {"code"}
-        if not isinstance(args.get("code"), str) or extra:
+        if extra or not isinstance(args.get("code"), str):
             raise ValueError("run_code takes one string argument: code")
         result = run_code(args["code"], self.api_url, timeout=self.timeout)
         return ToolResult(result.as_text(), is_error=result.error is not None)
