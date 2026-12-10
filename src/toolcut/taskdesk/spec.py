@@ -3,13 +3,15 @@ outside tools can read TaskDesk the same way they read any other API."""
 
 from __future__ import annotations
 
+from typing import Any
+
 from .ops import OPS, Param
 
-_TYPES = {"integer": {"type": "integer"}, "string": {"type": "string"}, "boolean": {"type": "boolean"},
+_TYPES: dict[str, dict[str, Any]] = {"integer": {"type": "integer"}, "string": {"type": "string"}, "boolean": {"type": "boolean"},
           "date": {"type": "string", "format": "date"}, "integer_or_null": {"type": "integer", "nullable": True}}
 
 
-def _schema(p: Param) -> dict:
+def _schema(p: Param) -> dict[str, Any]:
     s = dict(_TYPES[p.type])
     if p.enum:
         s["enum"] = list(p.enum)
@@ -18,15 +20,15 @@ def _schema(p: Param) -> dict:
     return s
 
 
-def openapi_spec(version: str = "") -> dict:
+def openapi_spec(version: str = "") -> dict[str, Any]:
     from .. import __version__
 
-    paths: dict[str, dict] = {}
+    paths: dict[str, dict[str, Any]] = {}
     for op in OPS:
         params = [{"name": p.name, "in": p.where, "required": p.required or p.where == "path", "schema": _schema(p),
                    **({"description": p.description} if p.description else {})} for p in op.params if p.where in ("path", "query")]
         body = [p for p in op.params if p.where == "body"]
-        entry: dict = {"operationId": op.name, "summary": op.summary, "responses": {"200": {"description": "OK"}}}
+        entry: dict[str, Any] = {"operationId": op.name, "summary": op.summary, "responses": {"200": {"description": "OK"}}}
         if params:
             entry["parameters"] = params
         if body:

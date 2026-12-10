@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 API_NAMES = ("taskdesk", "petstore")
 PETSTORE_SHAPES = ("A", "C")
 
@@ -18,7 +20,7 @@ def shape_keys(api: str) -> tuple[str, ...]:
     return tuple(sorted(SHAPES)) if check(api) == "taskdesk" else PETSTORE_SHAPES
 
 
-def make_shape(key: str, api_url: str, api: str = "taskdesk"):
+def make_shape(key: str, api_url: str, api: str = "taskdesk") -> Any:
     from .shapes import SHAPES
 
     if check(api) == "taskdesk":
@@ -33,7 +35,7 @@ def make_shape(key: str, api_url: str, api: str = "taskdesk"):
     raise ValueError(f"the petstore api has shapes {', '.join(PETSTORE_SHAPES)}, not {key}")
 
 
-def server(api: str = "taskdesk"):
+def server(api: str = "taskdesk") -> Any:
     if check(api) == "taskdesk":
         from .taskdesk.server import TaskDeskServer
 
@@ -43,7 +45,7 @@ def server(api: str = "taskdesk"):
     return PetstoreServer()
 
 
-def tasks(api: str = "taskdesk") -> dict:
+def tasks(api: str = "taskdesk") -> dict[str, Any]:
     if check(api) == "taskdesk":
         from .tasks import TASKS_BY_ID
 

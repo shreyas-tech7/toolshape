@@ -6,6 +6,8 @@ every operation, and runs the oracle through it.
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 from ..taskdesk.client import TaskDesk
 from ..taskdesk.ops import OPS
 from .base import Shape
@@ -32,12 +34,12 @@ class ShapeE(Shape):
     key = "E"
     title = "E: one tool per resource"
 
-    def __init__(self, api_url: str):
+    def __init__(self, api_url: str) -> None:
         super().__init__(api_url)
         self.client = TaskDesk(api_url)
 
-    def tools(self) -> list[dict]:
-        out = []
+    def tools(self) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
         for group, desc in GROUPS.items():
             ops = [op for op in OPS if group_of(op.name) == group]
             lines = "; ".join(f"{op.name}({', '.join(p.name for p in op.params)}): {op.summary}" for op in ops)
@@ -48,8 +50,8 @@ class ShapeE(Shape):
                         }, "required": ["operation"], "additionalProperties": False}})
         return out
 
-    def dispatch(self, name: str, args: dict) -> object:
+    def dispatch(self, name: str, args: dict[str, Any]) -> object:
         op = args.get("operation")
         if group_of(str(op)) != name:
             raise ValueError(f"{op} is not an operation of {name}")
-        return self.client.call(op, args.get("args") or {})
+        return self.client.call(cast(str, op), args.get("args") or {})

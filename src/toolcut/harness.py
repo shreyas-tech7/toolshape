@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import asdict, dataclass, field
+from typing import Any
 
 from .oracle import plan_for, run_plan
 from .scorer import score
@@ -27,19 +28,19 @@ class Episode:
     api_calls: int
     seconds: float
     error: str | None = None
-    extra: dict = field(default_factory=dict)
+    extra: dict[str, Any] = field(default_factory=dict)
 
-    def as_dict(self) -> dict:
+    def as_dict(self) -> dict[str, Any]:
         return asdict(self)
 
 
-def run_episode(server: TaskDeskServer, session: Session, task: Task, shape_key: str, agent, api: str = "taskdesk") -> Episode:
+def run_episode(server: TaskDeskServer, session: Session, task: Task, shape_key: str, agent: Any, api: str = "taskdesk") -> Episode:
     """agent is "oracle", "noop", "swap", or a callable(task, session) that drives the session."""
     server.reset()
     before = world(admin_dump(server.url, server.admin_token)["data"])
     start_log = len(session.log)
     error = None
-    extra = {}
+    extra: dict[str, Any] = {}
     name = getattr(agent, "name", "model") if callable(agent) else agent
     t0 = time.perf_counter()
     try:
