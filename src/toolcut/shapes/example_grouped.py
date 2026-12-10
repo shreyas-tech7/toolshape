@@ -39,7 +39,7 @@ class ShapeE(Shape):
         self.client = TaskDesk(api_url)
 
     def tools(self) -> list[dict[str, Any]]:
-        out: list[dict[str, Any]] = []
+        out = []
         for group, desc in GROUPS.items():
             ops = [op for op in OPS if group_of(op.name) == group]
             lines = "; ".join(f"{op.name}({', '.join(p.name for p in op.params)}): {op.summary}" for op in ops)
