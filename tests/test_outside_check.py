@@ -50,6 +50,19 @@ def test_the_gap_and_a_reason_are_stated():
     assert "reason for the gap" in block
 
 
+def test_a_stock_mcp_client_lists_every_shape(api):
+    """P10: the official MCP SDK client lists each shape's tools with no error, and the README says so."""
+    from toolcut.sessions import McpSession
+
+    sizes = json.loads((ROOT / "results" / "tool_sizes.json").read_text())["shapes"]
+    for key in "ABCD":
+        with McpSession(key, api.url) as client:
+            tools = client.list_tools()
+        assert len(tools) == sizes[key]["tools"], key
+        assert all(t["name"] for t in tools)
+    assert "**Stock client.**" in _block()
+
+
 def test_built_without_a_real_run(tmp_path):
     """A checkout with no recorded run still gets the tool list comparison and no crash."""
     (tmp_path / "results").mkdir()
