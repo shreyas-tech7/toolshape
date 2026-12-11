@@ -100,6 +100,7 @@ TaskDesk is a small invented project tracker. Holding it fixed is what lets the 
 - `scripts/make_demo.sh` writes `docs/DEMO.md` from a real terminal session.
 - `scripts/make_cli_reference.py` writes `docs/cli.md` from the toolcut argument parser.
 - `scripts/make_demo_svg.py` writes `docs/demo.svg`, an animated recording of a real replay run, with no outside tool. `--check` fails if it is stale.
+- `scripts/make_demo_gif.py` writes `docs/demo.gif`, the quickstart recording in the README, by running three commands and drawing their output. It needs Pillow, which `uv run --no-project --with pillow` provides.
 - `scripts/check_links.py` checks every relative link offline.
 - `scripts/prove_sandbox_tests.py` breaks the sandbox on purpose and checks that its tests then fail.
 - `README.md` is the front page. `docs/REPORT.md` is the full report.
