@@ -138,13 +138,13 @@ You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). Nothing here
 git clone https://github.com/shreyas-tech7/toolshape.git
 cd toolshape
 ./init.sh                                   # install, lint, run every test offline
+.venv/bin/toolcut readme --check            # run first: the commands below rewrite the results files
 .venv/bin/toolcut demo --task t07           # one task solved in each shape over MCP
 .venv/bin/toolcut sizes                     # results/tool_sizes.json
 .venv/bin/toolcut oracle --transport mcp    # results/oracle.json
 .venv/bin/toolcut scripted --fresh          # runs/scripted, the agent loop against a local fake endpoint
 .venv/bin/toolcut replay                    # replays runs/scripted from its fixtures, offline
 .venv/bin/toolcut report                    # docs/REPORT.md
-.venv/bin/toolcut readme --check            # fails if this page differs from the results files
 ```
 
 To record a run with a real model, put a free key in an environment variable and point `toolcut record` at any OpenAI-compatible endpoint. The run is resumable. Stop it at any time and run the same command again.
