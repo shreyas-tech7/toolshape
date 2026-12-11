@@ -13,6 +13,7 @@ import json
 import shutil
 import time
 from pathlib import Path
+from typing import Any
 
 from .bundle import pack_fixtures
 
@@ -21,9 +22,11 @@ def _read(path: Path) -> str:
     return path.read_text().strip() if path.is_file() else ""
 
 
-def collect(shards: Path, out: Path, matrix: dict, now: str | None = None) -> dict:
+def collect(shards: Path, out: Path, matrix: dict[str, Any], now: str | None = None) -> dict[str, Any]:
     out.mkdir(parents=True, exist_ok=True)
-    jobs, groups, warnings = [], {}, []
+    jobs: list[Any] = []
+    groups: dict[str, Any] = {}
+    warnings: list[Any] = []
     for j in matrix["include"]:
         name = j["name"]
         d = shards / f"shard-{name}"

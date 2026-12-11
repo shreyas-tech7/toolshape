@@ -1,0 +1,65 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "c3c8c6b8ad96c3b4b2add24631f5b412e74f7d5c92cfe44550f71101bad4ad6b",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [37], \"remove_labels\": [\"design\"]}",
+          "name": "update_tasks"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-9",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 50,
+     "prompt_tokens": 2181
+    }
+   },
+   "seconds": 0.0101
+  },
+  {
+   "request_sha": "afa1987f403e638691e636bf8dc6c88a525c0e0f9859d89625c4dfa58a62e3c5",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-10",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2300
+    }
+   },
+   "seconds": 0.0105
+  }
+ ],
+ "meta": {
+  "key": "t05|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

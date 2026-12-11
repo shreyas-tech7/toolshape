@@ -1,0 +1,105 @@
+{
+ "expected": 12,
+ "finished": "2026-12-08T20:52:11Z",
+ "jobs": [
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-3b-s1-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-3b-s2-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-3b-s2-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-7b-s1-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-7b-s1-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-7b-s2-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "qwen2.5-7b-s2-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "llama3.2-3b-s1-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "llama3.2-3b-s1-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "llama3.2-3b-s2-A",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  },
+  {
+   "done": 25,
+   "failed": 0,
+   "name": "llama3.2-3b-s2-C",
+   "ollama": "ollama version is 0.40.21",
+   "pending": 0,
+   "result": "success"
+  }
+ ],
+ "missing": [],
+ "run_id": "pet-2",
+ "warnings": []
+}

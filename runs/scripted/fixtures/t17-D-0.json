@@ -1,0 +1,197 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "570f77d55073d1eb95a2bd3a44ec3f410a1da12ba45fb5ea8bcb6afbe7e32461",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Grace Liu\"}",
+          "name": "get_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-43",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2177
+    }
+   },
+   "seconds": 0.0076
+  },
+  {
+   "request_sha": "d0bf829e4bd0ebf148a48b9681d55996e1f2d2bdf4943889354d92a5a36923c0",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_id\": 71}",
+          "name": "get_task"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-44",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 40,
+     "prompt_tokens": 2261
+    }
+   },
+   "seconds": 0.0068
+  },
+  {
+   "request_sha": "e106161dd2247683f7ac747fdd500851c9f5b1a2323994cefdebabab6724fbcf",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 1}",
+          "name": "list_project_members"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-45",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 43,
+     "prompt_tokens": 2426
+    }
+   },
+   "seconds": 0.0074
+  },
+  {
+   "request_sha": "d3ab851253a7f2754bc3568a20c48525a44f877939f008364102a6ba1acdd258",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 1, \"user\": 9}",
+          "name": "add_project_member"
+         },
+         "id": "call_3",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-46",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2627
+    }
+   },
+   "seconds": 0.0067
+  },
+  {
+   "request_sha": "6d8946023c40f1a4f166719d61ab061bbb2bd9d4cbd9c83396ed5e7aeca97c95",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [71], \"assignee\": 9}",
+          "name": "update_tasks"
+         },
+         "id": "call_4",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-47",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 46,
+     "prompt_tokens": 2725
+    }
+   },
+   "seconds": 0.0104
+  },
+  {
+   "request_sha": "a534b10869b97fa29c2028abfcc68c03d992676f6129a2eaae572cc76398557f",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-48",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2842
+    }
+   },
+   "seconds": 0.0085
+  }
+ ],
+ "meta": {
+  "key": "t17|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

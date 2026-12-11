@@ -1,6 +1,6 @@
 # Plan
 
-The brief in docs/build/BUILD_PROMPT.md (Part 2) is the spec. This plan turns it into build steps. Assumptions are marked and also logged in DECISIONS.md.
+The brief in docs/build/BUILD_PROMPT.md (Part 2) is the spec. This plan turns it into build steps. Assumptions are marked and also logged in docs/build/v1/DECISIONS.md.
 
 ## Goal
 

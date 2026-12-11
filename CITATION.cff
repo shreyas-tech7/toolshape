@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use toolcut or its results, please cite this repository."
+title: "toolshape (toolcut): how MCP tool shapes change agent success, tokens and speed"
+type: software
+authors:
+  - name: "The toolshape owner"
+repository-code: "https://github.com/shreyas-tech7/toolshape"
+license: MIT
+version: "0.2.0"
+keywords:
+  - mcp
+  - agents
+  - tool-use
+  - benchmark

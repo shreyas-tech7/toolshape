@@ -5,7 +5,9 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
+from typing import Any
 
+from ..openapi import ApiCallError
 from ..taskdesk.client import TaskDeskError
 
 _SUGGESTION = re.compile(r"\. Did you mean '[^']*'\?$")
@@ -28,20 +30,20 @@ class Shape:
     key = "?"
     title = "?"
 
-    def __init__(self, api_url: str):
+    def __init__(self, api_url: str) -> None:
         self.api_url = api_url
 
-    def tools(self) -> list[dict]:
+    def tools(self) -> list[dict[str, Any]]:
         """MCP tool definitions: dicts with name, description and inputSchema."""
         raise NotImplementedError
 
-    def dispatch(self, name: str, args: dict) -> object:
+    def dispatch(self, name: str, args: dict[str, Any]) -> object:
         raise NotImplementedError
 
-    def list_tools(self) -> list[dict]:
+    def list_tools(self) -> list[dict[str, Any]]:
         return self.tools()
 
-    def call_tool(self, name: str, args: dict | None) -> ToolResult:
+    def call_tool(self, name: str, args: dict[str, Any] | None) -> ToolResult:
         """Run one tool call. Errors come back as text with is_error set, never as exceptions."""
         args = args or {}
         if name not in {t["name"] for t in self.tools()}:
@@ -50,7 +52,7 @@ class Shape:
             return ToolResult(json.dumps({"error": "arguments must be a JSON object"}), True)
         try:
             out = self.dispatch(name, args)
-        except TaskDeskError as e:
+        except (TaskDeskError, ApiCallError) as e:
             return ToolResult(json.dumps({"error": e.message, "status": e.status}), True)
         except (TypeError, ValueError, KeyError) as e:
             return ToolResult(json.dumps({"error": _plain(str(e))}), True)

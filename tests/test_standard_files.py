@@ -8,7 +8,7 @@ import pytest
 from toolcut.sandbox import ScriptRejected, check_script
 
 ROOT = Path(__file__).resolve().parent.parent
-STANDARD = ["AGENTS.md", "CLAUDE.md", "README.md", "RUNBOOK.md", "SCOPE.md", ".env.example", ".gitignore",
+STANDARD = ["AGENTS.md", "CLAUDE.md", "README.md", "docs/RUNBOOK.md", "docs/SCOPE.md", ".env.example", ".gitignore",
             ".gitattributes", "evals/cases.jsonl"]
 CASES = [json.loads(ln) for ln in (ROOT / "evals/cases.jsonl").read_text().splitlines() if ln.strip()]
 

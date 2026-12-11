@@ -12,11 +12,11 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import apis
 from .agent import Fixture, RecordingChat, ReplayChat, run_agent
 from .harness import run_episode
 from .sessions import open_session
-from .taskdesk.server import TaskDeskServer
-from .tasks import TASKS, TASKS_BY_ID
+from .tasks import TASKS
 
 PENDING, DONE, FAILED = "pending", "done", "failed"
 
@@ -43,6 +43,7 @@ class RunConfig:
     max_tokens: int | None = None
     model_digest: str = ""
     lane: str = ""
+    api: str = "taskdesk"
 
 
 class RunState:
@@ -58,7 +59,7 @@ class RunState:
         keys = [item_key(t, s, r) for t in cfg.task_ids for s in cfg.shapes for r in range(cfg.reps)]
         if path.exists():
             d = json.loads(path.read_text())
-            for field_name, old in (("model", None), ("transport", None), ("max_turns", None), ("seed", None), ("temperature", 0.0)):
+            for field_name, old in (("model", None), ("transport", None), ("max_turns", None), ("seed", None), ("temperature", 0.0), ("api", "taskdesk")):
                 if d["meta"].get(field_name, old) != getattr(cfg, field_name):
                     raise ValueError(f"{path} was recorded with {field_name}={d['meta'].get(field_name, old)!r}. "
                                      "Use a new --run-dir for a different setting.")
@@ -70,6 +71,8 @@ class RunState:
             return st
         meta = {"model": cfg.model, "mode": cfg.mode, "provider": cfg.provider_label, "transport": cfg.transport,
                 "max_turns": cfg.max_turns, "created": time.strftime("%Y-%m-%d", time.gmtime())}
+        if cfg.api != "taskdesk":  # TaskDesk runs from before the second API carry no api field
+            meta["api"] = cfg.api
         if cfg.mode == "record":
             meta.update(seed=cfg.seed, temperature=cfg.temperature, num_ctx=cfg.num_ctx, max_tokens=cfg.max_tokens, model_digest=cfg.model_digest, lane=cfg.lane)
         st = cls(path, meta, {k: {"status": PENDING, "attempts": 0} for k in keys})
@@ -104,7 +107,9 @@ def run(cfg: RunConfig, chat_factory=None, limit: int | None = None, log=print) 
     todo = state.todo(cfg.max_attempts)
     if limit is not None:
         todo = todo[:limit]
-    with TaskDeskServer() as server:
+    by_id = apis.tasks(cfg.api)
+    system = apis.system_prompt(cfg.api)
+    with apis.server(cfg.api) as server:
         sessions = {}
         try:
             for key in todo:
@@ -123,16 +128,17 @@ def run(cfg: RunConfig, chat_factory=None, limit: int | None = None, log=print) 
                     fixture = Fixture({"key": key, "model": cfg.model, "provider": cfg.provider_label})
                     chat = RecordingChat(chat_factory(), fixture)
                 if shape not in sessions:
-                    sessions[shape] = open_session(shape, server.url, cfg.transport)
+                    sessions[shape] = open_session(shape, server.url, cfg.transport, cfg.api)
 
                 def agent(task, session, chat=chat):
-                    stats = run_agent(task, session, chat, cfg.model, max_turns=cfg.max_turns, temperature=cfg.temperature, seed=cfg.seed, max_tokens=cfg.max_tokens)
+                    stats = run_agent(task, session, chat, cfg.model, max_turns=cfg.max_turns, temperature=cfg.temperature, seed=cfg.seed,
+                                      max_tokens=cfg.max_tokens, system=system)
                     if isinstance(chat, ReplayChat):
                         chat.check_used()
                     return stats
 
                 agent.name = "model"
-                ep = run_episode(server, sessions[shape], TASKS_BY_ID[task_id], shape, agent)
+                ep = run_episode(server, sessions[shape], by_id[task_id], shape, agent, cfg.api)
                 if ep.error:
                     item.update(status=FAILED, error=ep.error)
                     log(f"{key}: failed: {ep.error}")

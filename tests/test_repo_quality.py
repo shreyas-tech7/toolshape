@@ -29,7 +29,7 @@ REQUIRED = [
     "docs/build/BUILD_PROMPT.md",
     ".env.example",
     ".pre-commit-config.yaml",
-    "PROJECT_CONTEXT.md",
+    "docs/build/v1/PROJECT_CONTEXT.md",
     "docs/PLAN.md",
 ]
 BANNED = ["it is important to note", "testament", "not just", "pivotal", "seamless", "delve"]
@@ -109,9 +109,8 @@ def _prose(text: str) -> str:
 
 def _docs() -> list[Path]:
     skip = {"BUILD_PROMPT.md", "UPGRADE_PROMPT.md", "DEMO.md"}
-    files = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "CHANGELOG.md", ROOT / "PROJECT_CONTEXT.md"]
+    files = [ROOT / "README.md", ROOT / "CONTRIBUTING.md", ROOT / "CHANGELOG.md"]
     files += sorted(ROOT.glob("docs/**/*.md"))
-    files += [ROOT / f for f in ("DECISIONS.md", "HANDOVER.md", "BLOCKERS.md", "PROGRESS.md") if (ROOT / f).exists()]
     return [f for f in files if f.name not in skip]
 
 
@@ -153,7 +152,7 @@ def test_readme_parts_in_order():
     assert "not done yet" in text.split("## How this was built")[1]
 
 
-STUDY = ["docs/WALKTHROUGH.md", "docs/INTERVIEW_QA.md", "DECISIONS.md"]
+STUDY = ["docs/WALKTHROUGH.md", "docs/INTERVIEW_QA.md", "docs/build/v2/DECISIONS.md"]
 
 
 def test_study_kit_exists():
@@ -183,7 +182,7 @@ def test_study_walkthrough_tours_every_file():
     assert sorted(n for n in names if n not in text) == []
 
 
-RELEASE = ["docs/RELEASE_CHECK.md", "docs/HUMAN_STEPS.md", "HANDOVER.md"]
+RELEASE = ["docs/RELEASE_CHECK.md", "docs/HUMAN_STEPS.md", "docs/build/v1/HANDOVER.md"]
 HANDOFF = {"CHANGELOG.md", "docs/HUMAN_STEPS.md", "HANDOVER.md", "PROGRESS.md", "docs/RELEASE_CHECK.md"}
 # The go-public tidy pass (2026-11-26) deleted agent-only notes and edited these files. No code changed.
 # Deleted files are left out of the diff below.
@@ -209,7 +208,7 @@ def _release_line(path: Path) -> str:
 def test_handoff_release_sha_is_recorded():
     """The release commit says "this commit". The next commit records the full SHA, and only hand-off
     files change after it, so the tagged tree passes its own tests."""
-    lines = {_release_line(ROOT / f) for f in ("CHANGELOG.md", "docs/HUMAN_STEPS.md", "HANDOVER.md")}
+    lines = {_release_line(ROOT / f) for f in ("CHANGELOG.md", "docs/HUMAN_STEPS.md", "docs/build/v1/HANDOVER.md")}
     assert len(lines) == 1, lines
     line = lines.pop()
     steps = (ROOT / "docs/HUMAN_STEPS.md").read_text()
@@ -238,3 +237,17 @@ def test_release_check_lists_every_tool():
     assert "PENDING" not in text
     for tool in ("gitleaks", "pip-audit", "ruff check --select S", "actionlint", "check_links", "Outside check"):
         assert tool in text, tool
+
+
+ROOT_ALLOWED = {"README.md", "AGENTS.md", "CLAUDE.md", "LICENSE", "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", "CITATION.cff",
+                "pyproject.toml", "init.sh", "Makefile"}
+ROOT_DIRS = {"src", "tests", "docs", "results", "scripts", "evals", "record", "runs", "site", ".github"}
+
+
+def test_root_holds_only_allowed_files():
+    tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True, timeout=30).stdout.split()
+    top_files = {f for f in tracked if "/" not in f and not f.startswith(".")}
+    top_dirs = {f.split("/")[0] for f in tracked if "/" in f}
+    assert top_files <= ROOT_ALLOWED, top_files - ROOT_ALLOWED
+    assert top_dirs <= ROOT_DIRS, top_dirs - ROOT_DIRS
+

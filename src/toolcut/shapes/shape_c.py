@@ -4,6 +4,7 @@ against the typed TaskDesk client in the sandbox (see toolcut.sandbox)."""
 from __future__ import annotations
 
 import re
+from typing import Any
 
 from ..sandbox import ALLOWED_IMPORTS, DEFAULT_TIMEOUT, run_code
 from ..taskdesk.ops import OPS, PAGE_SIZE, signature
@@ -40,12 +41,12 @@ def _words(text: str) -> set[str]:
     return out
 
 
-def describe(op) -> dict:
+def describe(op: Any) -> dict[str, Any]:
     return {"method": op.name, "signature": signature(op), "summary": op.summary,
             "params": {p.name: p.description or p.type for p in op.params if p.description or p.enum}}
 
 
-def search(query: str, limit: int = 5) -> list[dict]:
+def search(query: str, limit: int = 5) -> list[dict[str, Any]]:
     if query.strip() == "*":
         return [{"method": op.name, "summary": op.summary} for op in OPS]
     q = _words(query)
@@ -63,14 +64,14 @@ class ShapeC(Shape):
     key = "C"
     title = "search_api plus run_code"
 
-    def __init__(self, api_url: str, timeout: float = DEFAULT_TIMEOUT):
+    def __init__(self, api_url: str, timeout: float = DEFAULT_TIMEOUT) -> None:
         super().__init__(api_url)
         self.timeout = timeout
 
-    def tools(self) -> list[dict]:
+    def tools(self) -> list[dict[str, Any]]:
         return TOOLS
 
-    def dispatch(self, name: str, args: dict) -> object:
+    def dispatch(self, name: str, args: dict[str, Any]) -> object:
         if name == "search_api":
             extra = set(args) - {"query", "limit"}
             if extra or "query" not in args:

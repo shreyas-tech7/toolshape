@@ -11,7 +11,7 @@ import sys
 import time
 from dataclasses import dataclass, field
 
-from .shapes import ToolResult, make_shape
+from .shapes import ToolResult
 
 
 @dataclass
@@ -51,9 +51,11 @@ class Session:
 
 
 class InProcessSession(Session):
-    def __init__(self, shape_key: str, api_url: str):
+    def __init__(self, shape_key: str, api_url: str, api: str = "taskdesk"):
+        from .apis import make_shape
+
         super().__init__()
-        self.shape = make_shape(shape_key, api_url)
+        self.shape = make_shape(shape_key, api_url, api)
 
     def list_tools(self) -> list[dict]:
         return self.shape.list_tools()
@@ -65,14 +67,15 @@ class InProcessSession(Session):
 class McpSession(Session):
     """Starts `python -m toolcut.mcp_server` as a child and talks MCP over stdio."""
 
-    def __init__(self, shape_key: str, api_url: str, timeout: float = 60.0):
+    def __init__(self, shape_key: str, api_url: str, timeout: float = 60.0, api: str = "taskdesk"):
         super().__init__()
         from anyio.from_thread import start_blocking_portal
         from mcp import Client, StdioServerParameters
 
         self._portal_cm = start_blocking_portal()
         self._portal = self._portal_cm.__enter__()
-        params = StdioServerParameters(command=sys.executable, args=["-m", "toolcut.mcp_server", "--shape", shape_key, "--api-url", api_url])
+        extra = [] if api == "taskdesk" else ["--api", api]
+        params = StdioServerParameters(command=sys.executable, args=["-m", "toolcut.mcp_server", "--shape", shape_key, "--api-url", api_url, *extra])
         try:
             self._client_cm = self._portal.wrap_async_context_manager(Client(params, read_timeout_seconds=timeout))
             self._client = self._client_cm.__enter__()
@@ -96,9 +99,9 @@ class McpSession(Session):
             self._portal_cm.__exit__(None, None, None)
 
 
-def open_session(shape_key: str, api_url: str, transport: str = "inprocess") -> Session:
+def open_session(shape_key: str, api_url: str, transport: str = "inprocess", api: str = "taskdesk") -> Session:
     if transport == "mcp":
-        return McpSession(shape_key, api_url)
+        return McpSession(shape_key, api_url, api=api)
     if transport == "inprocess":
-        return InProcessSession(shape_key, api_url)
+        return InProcessSession(shape_key, api_url, api)
     raise ValueError(f"unknown transport {transport}")

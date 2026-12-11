@@ -92,7 +92,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_outside_check.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P03",
@@ -102,7 +102,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_paired_real.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P04",
@@ -112,7 +112,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_taxonomy.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P05",
@@ -122,7 +122,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_second_api.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P06",
@@ -132,7 +132,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_shape_d.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S03",
@@ -154,7 +154,7 @@
       "twine check dist/*",
       "actionlint .github/workflows/release.yml"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S05",
@@ -176,7 +176,7 @@
     "steps": [
       "mkdocs build --strict"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S07",
@@ -186,7 +186,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_writeup.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S08",
@@ -196,7 +196,7 @@
     "steps": [
       "test -f docs/demo.svg"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S09",
@@ -206,7 +206,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_repo_quality.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S10",
@@ -216,7 +216,7 @@
     "steps": [
       "grep -n 'agent reliability stack' README.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P07",
@@ -226,7 +226,7 @@
     "steps": [
       ".venv/bin/python -m pytest -q tests/test_audit.py"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P08",
@@ -236,7 +236,7 @@
     "steps": [
       "test -f docs/rules.md"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "P09",
@@ -246,7 +246,7 @@
     "steps": [
       "test -f docs/viewer/index.html"
     ],
-    "passes": false
+    "passes": true
   },
   {
     "id": "S11",

@@ -18,7 +18,9 @@ from .tasks import TASKS
 def shape_of(tool_names: set[str]) -> str:
     if tool_names == {"search_api", "run_code"}:
         return "C"
-    return "B" if "find_tasks" in tool_names else "A"
+    if "find_tasks" in tool_names:
+        return "D" if "add_comment" in tool_names else "B"
+    return "A"
 
 
 class FakeProvider:
@@ -76,7 +78,7 @@ class FakeProvider:
         self.httpd.server_close()
 
 
-def oracle_traces(shape_keys=("A", "B", "C")) -> dict:
+def oracle_traces(shape_keys=("A", "B", "C", "D")) -> dict:
     """Record the oracle's tool calls for every task and shape, against a fresh fake API."""
     from .harness import run_episode
     from .sessions import InProcessSession

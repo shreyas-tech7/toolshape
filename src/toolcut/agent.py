@@ -170,11 +170,11 @@ class ReplayChat:
 
 
 def run_agent(task: Task, session: Session, chat, model: str, max_turns: int = 20, temperature: float = 0.0,
-              seed: int | None = None, max_tokens: int | None = None) -> dict:
+              seed: int | None = None, max_tokens: int | None = None, system: str = SYSTEM) -> dict:
     """Drive the session with a model until it stops calling tools. Returns token and turn counts."""
     tools = openai_tools(session.list_tools())
     tools_tokens = est_tokens(json.dumps(tools, separators=(",", ":")))
-    messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": task.prompt}]
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": task.prompt}]
     stats = {"turns": 0, "prompt_tokens": 0, "completion_tokens": 0, "tool_def_tokens": 0, "token_source": "provider",
              "model_seconds": 0.0, "stop": "max_turns", "bad_tool_calls": 0}
     for _ in range(max_turns):

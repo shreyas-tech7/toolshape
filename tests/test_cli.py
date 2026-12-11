@@ -2,6 +2,7 @@
 
 import json
 
+from toolcut import __version__
 from toolcut.cli import main
 
 
@@ -38,7 +39,7 @@ def test_version(capsys):
 
     with pytest.raises(SystemExit):
         main(["--version"])
-    assert "toolcut 0.1.0rc1" in capsys.readouterr().out
+    assert f"toolcut {__version__}" in capsys.readouterr().out
 
 
 def test_replay_refuses_to_overwrite_its_source(tmp_path):
@@ -62,3 +63,20 @@ def test_record_needs_key_env():
 
     with pytest.raises(SystemExit):
         main(["record", "--base-url", "http://127.0.0.1:1", "--model", "m"])
+
+
+
+def test_replay_one_task_of_a_record_run(tmp_path):
+    """Run as a child process: the MCP client binds sys.stderr when first imported, so no output capture here."""
+    import subprocess
+    import sys
+    from pathlib import Path
+
+    toolcut = str(Path(sys.executable).parent / "toolcut")
+    run = "results/record/full-2/qwen2.5-7b-s1"
+    cmd = [toolcut, "replay", "--run-dir", run, "--out", str(tmp_path / "r"), "--tasks", "t09", "--show"]
+    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert "t09 shape D seed 1: PASS" in proc.stdout and "replayed 1 items, 0 outcome differences" in proc.stdout
+    assert main(["replay", "--run-dir", run, "--out", str(tmp_path / "r2"), "--tasks", "t99"]) == 2
+    assert main(["replay", "--run-dir", run, "--out", str(tmp_path / "r3"), "--tasks", "t09, t99"]) == 2

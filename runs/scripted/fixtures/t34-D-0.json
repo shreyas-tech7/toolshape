@@ -1,0 +1,131 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "893f09ce1284072798b8d3e55e88a8ed9a423cbd2d82133dbbd15bb12263ef70",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{}",
+          "name": "find_tasks"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-188",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 37,
+     "prompt_tokens": 2210
+    }
+   },
+   "seconds": 0.0108
+  },
+  {
+   "request_sha": "98a5da8207e0e054c299100400f3eb585a3af4d43ba7b74a4ac7c315d495fa77",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Ops\"}",
+          "name": "get_project"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-189",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 6452
+    }
+   },
+   "seconds": 0.0111
+  },
+  {
+   "request_sha": "f87ba2588d7f49a85b76f99ddc506da84ad6f5a5c1c123f498b294bdd441d01a",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 4, \"title\": \"Unassigned open tasks: 10\"}",
+          "name": "create_task"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-190",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 51,
+     "prompt_tokens": 6544
+    }
+   },
+   "seconds": 0.0072
+  },
+  {
+   "request_sha": "44e9fc2c6f7675399acac1ee47ff9a94d9698d630ff1bd28b37cfaef2183c72e",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-191",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 6659
+    }
+   },
+   "seconds": 0.0111
+  }
+ ],
+ "meta": {
+  "key": "t34|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

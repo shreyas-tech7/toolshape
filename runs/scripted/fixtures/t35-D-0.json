@@ -1,0 +1,164 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "e6444bbf506ad2b5f570f572ded4c561625be282a9b015aa005b56f434a15c71",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{}",
+          "name": "find_tasks"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-192",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 37,
+     "prompt_tokens": 2203
+    }
+   },
+   "seconds": 0.0074
+  },
+  {
+   "request_sha": "f82cb46886d978ea7afbf73a4724b173f2e7c2dfb30eedf3b2f5ea6cbbae14b9",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{}",
+          "name": "list_projects"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-193",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 37,
+     "prompt_tokens": 6446
+    }
+   },
+   "seconds": 0.008
+  },
+  {
+   "request_sha": "3510211b53fbcdb09a4f4ab4fae2a1a86dbef27a8989df0ceb0f0b9ab5958292",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Priya Raman\"}",
+          "name": "get_user"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-194",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 6729
+    }
+   },
+   "seconds": 0.0112
+  },
+  {
+   "request_sha": "b59b45e77dce25142862e6c384d32e7040910ae621e82421879e3fda6aa11bfb",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_id\": 71, \"body\": \"Website Relaunch\", \"author\": 1}",
+          "name": "add_comment"
+         },
+         "id": "call_3",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-195",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 52,
+     "prompt_tokens": 6813
+    }
+   },
+   "seconds": 0.0072
+  },
+  {
+   "request_sha": "9ac17d27d8df979d97237272abc3d8498b91c81a4fd262dd0bf647f628c6c255",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-196",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 6906
+    }
+   },
+   "seconds": 0.0122
+  }
+ ],
+ "meta": {
+  "key": "t35|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

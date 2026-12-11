@@ -1,6 +1,6 @@
 # Human steps
 
-Steps that only Shreyas can do, in order. While Shreyas was away, Claude was allowed to open and merge the pull request, create the pre-release and set the About box and topics. Check each of those on GitHub before you redo it.
+Steps that only the owner can do, in order. While the owner was away, Claude was allowed to open and merge the pull request, create the pre-release and set the About box and topics. Check each of those on GitHub before you redo it.
 
 Release commit: 84a5e62f4580d08cabb6747a2b6eb1a6ab52cec5.
 
@@ -47,7 +47,7 @@ The build ran it on the full history with no findings.
 
 ## 6. Record a run with a free model
 
-This is the step the build could not do. There was no key, and the proxy refused every model host (`BLOCKERS.md`). Until it is done, the README has no model numbers.
+This is the step the build could not do. There was no key, and the proxy refused every model host (`docs/build/v1/BLOCKERS.md`). Until it is done, the README has no model numbers.
 
 1. Create a free key at Groq (https://console.groq.com/keys) or OpenRouter. Check the free limits first. Only the synthetic TaskDesk data is sent.
 2. Run locally:
@@ -79,7 +79,7 @@ Settings, Pages, deploy from the `main` branch and the `/docs` folder. `docs/ind
 
 ## 10. Rename the repo (optional)
 
-The package and command are called `toolcut`, because `toolshape` is taken on npm (DECISIONS.md). The repo can stay `toolshape` or be renamed to `toolcut` in Settings, General. If you rename it, update the CI badge and clone links in the README.
+The package and command are called `toolcut`, because `toolshape` is taken on npm (docs/build/v1/DECISIONS.md). The repo can stay `toolshape` or be renamed to `toolcut` in Settings, General. If you rename it, update the CI badge and clone links in the README.
 
 ## 11. Publish to PyPI (optional)
 
@@ -92,3 +92,23 @@ The name `toolcut` answered 404 on PyPI on 2026-11-20. If you want the package, 
 ## 13. Update the human checks in the README
 
 The README lists three human checks as "not done yet". Change each one only after you do it.
+
+## 14. v2: check the outside numbers
+
+The README's Outside check compares shape C with public numbers from Anthropic, Cloudflare and AIMultiple. They are stored with their links and dates in `results/outside_check.json`. Open each link and confirm the figures. The Cloudflare post gives two baselines for one tool per endpoint. The file uses the one in its summary. If you prefer the other, change `before` in that file and run `.venv/bin/toolcut readme`.
+
+## 15. v2: release 0.2.0 and, if you want, publish to PyPI
+
+The version is `0.2.0`. `.github/workflows/release.yml` builds the package when you publish a GitHub release and attaches the wheel and sdist to it. It publishes to PyPI only when you turn that on.
+
+1. Merge the v2 pull request into `main`.
+2. To publish to PyPI: on pypi.org, add a pending trusted publisher for project `toolcut`, owner and repo of this GitHub repo, workflow `release.yml`, environment `pypi`. In this repo's Settings, create the environment `pypi`, give it yourself as a required reviewer so every publish waits for you, and create the repository variable `PUBLISH_PYPI` with the value `true`. The name `toolcut` answered 404 on PyPI on 2026-12-08.
+3. Create a release with the tag `v0.2.0` on `main`. The workflow checks that the tag matches the version.
+
+## Private vulnerability reporting
+
+`SECURITY.md` asks people to use the "Report a vulnerability" button. Turn it on under Settings, Security, Private vulnerability reporting. An agent may not change repo settings.
+
+## Docs site
+
+`.github/workflows/pages.yml` builds the site with mkdocs-material and deploys it from Actions. It runs only on `main` or by hand. Before the first deploy, set Settings, Pages, Source to "GitHub Actions". An agent may not change repo settings. After the first deploy the transcript viewer link in the README works.

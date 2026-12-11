@@ -26,7 +26,7 @@ No model provider key is set.
 ## What this means
 
 - Everything except record mode runs here.
-- Record mode against a real model cannot run here. It is tested against a local fake provider. See BLOCKERS.md.
+- Record mode against a real model cannot run here. It is tested against a local fake provider. See docs/build/v1/BLOCKERS.md.
 
 ## Host probes, 2026-12-07 (v2, first session)
 

@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 
 from . import __version__
+from .shapes import SHAPES
 
 ROOT: Path | None = None  # tests set this. None means the current folder.
 
@@ -68,7 +69,7 @@ def cmd_sizes(a) -> int:
 
     out = {"meta": {"date": _today(), "transport": a.transport, "measure": "compact JSON of name, description and inputSchema"}, "shapes": {}}
     with TaskDeskServer() as server:
-        for shape in ("A", "B", "C"):
+        for shape in sorted(SHAPES):
             defs = _tool_defs(shape, a.transport, server.url)
             n = len(json.dumps(defs, separators=(",", ":"), sort_keys=True).encode())
             out["shapes"][shape] = {"tools": len(defs), "bytes": n, "est_tokens": est(n)}
@@ -83,7 +84,7 @@ def cmd_export_tools(a) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     with TaskDeskServer() as server:
-        for shape in ("A", "B", "C"):
+        for shape in sorted(SHAPES):
             defs = _tool_defs(shape, "inprocess", server.url)
             _write_json(out / f"shape_{shape}.json", {"tools": defs})
             print(f"wrote {out / f'shape_{shape}.json'}")
@@ -106,7 +107,7 @@ def cmd_scripted(a) -> int:
     traces = oracle_traces()
     with FakeProvider(traces) as prov:
         cfg = RunConfig(Path(a.run_dir), model="fake-oracle-replay", provider_label="local fake endpoint", transport=a.transport,
-                        max_turns=a.max_turns)
+                        max_turns=a.max_turns, shapes=tuple(sorted(SHAPES)))
         state = run(cfg, lambda: HttpChat(prov.url, cfg.model), log=(lambda *_: None))
     print(f"{a.run_dir}: {state.counts()}")
     return 0 if state.counts()["done"] == len(state.items) else 1
@@ -121,12 +122,19 @@ def cmd_record(a) -> int:
     if not a.key_env and a.lane != "ollama":
         print("toolcut record: --key-env is required unless --lane ollama (a local server needs no key)", file=sys.stderr)
         raise SystemExit(2)
-    extra = {"task_ids": tuple(a.tasks)} if a.tasks else {}
+    from .apis import shape_keys, tasks
+
+    extra = {"task_ids": tuple(a.tasks) if a.tasks else tuple(tasks(a.api))}
+    shapes = tuple(a.shapes) if a.shapes else (("A", "B", "C") if a.api == "taskdesk" else shape_keys(a.api))
+    bad = [s for s in shapes if s not in shape_keys(a.api)]
+    if bad:
+        print(f"toolcut record: the {a.api} api has no shape {', '.join(bad)}", file=sys.stderr)
+        raise SystemExit(2)
     local = urlsplit(a.base_url).hostname in ("127.0.0.1", "localhost")
     digest = ollama_digest(a.base_url, a.model) if local and a.lane == "ollama" else ""
     cfg = RunConfig(Path(a.run_dir), model=a.model, provider_label="ollama on the runner" if a.lane == "ollama" else a.base_url,
-                    shapes=tuple(a.shapes), reps=a.reps, transport=a.transport, max_turns=a.max_turns, seed=a.seed,
-                    temperature=a.temperature, num_ctx=a.num_ctx, max_tokens=a.max_tokens, model_digest=digest, lane=a.lane, **extra)
+                    shapes=shapes, reps=a.reps, transport=a.transport, max_turns=a.max_turns, seed=a.seed,
+                    temperature=a.temperature, num_ctx=a.num_ctx, max_tokens=a.max_tokens, model_digest=digest, lane=a.lane, api=a.api, **extra)
     state = run(cfg, lambda: HttpChat(a.base_url, a.model, key_env=a.key_env, wait=a.wait, timeout=a.request_timeout), limit=a.limit)
     print(f"{a.run_dir}: {state.counts()}")
     return 1 if state.counts()["failed"] else 0
@@ -147,13 +155,29 @@ def cmd_replay(a) -> int:
     (dst / "state.json").unlink(missing_ok=True)
     unpack_fixtures(src, dst)
     keys = [k for k, it in meta["items"].items() if it["status"] == "done"]
+    if a.tasks:
+        want = {t.strip() for t in a.tasks.split(",") if t.strip()}
+        unknown = sorted(want - {k.split("|")[0] for k in keys})
+        if unknown or not want:
+            print("no recorded items for: " + (", ".join(unknown) or "(empty list)"))
+            return 2
+        keys = [k for k in keys if k.split("|")[0] in want]
     cfg = RunConfig(dst, model=meta["meta"]["model"], mode="replay", task_ids=tuple(sorted({k.split("|")[0] for k in keys})),
                     shapes=tuple(sorted({k.split("|")[1] for k in keys})), reps=1 + max(int(k.split("|")[2]) for k in keys),
                     transport=meta["meta"]["transport"], max_turns=meta["meta"]["max_turns"], provider_label="replay of " + str(src),
                     seed=meta["meta"].get("seed"), temperature=meta["meta"].get("temperature", 0.0),
-                    max_tokens=meta["meta"].get("max_tokens"))
+                    max_tokens=meta["meta"].get("max_tokens"), api=meta["meta"].get("api", "taskdesk"))
     state = run(cfg, log=(lambda *_: None))
     diff = [k for k in keys if state.items.get(k, {}).get("episode", {}).get("passed") != meta["items"][k]["episode"]["passed"]]
+    if a.show:
+        for k in sorted(keys):
+            ep = state.items.get(k, {}).get("episode", {})
+            task, shape, _rep = k.split("|")
+            mark = "PASS" if ep.get("passed") else "FAIL"
+            same = "same as recorded" if k not in diff else "DIFFERS from recorded"
+            n = ep.get("tool_calls", 0)
+            print(f"{task} shape {shape} seed {meta['meta'].get('seed')}: {mark}, {n} tool call{'' if n == 1 else 's'}, "
+                  f"{ep.get('extra', {}).get('prompt_tokens', 0):,} input tokens, {same}")
     print(f"replayed {state.counts()['done']} items, {len(diff)} outcome differences")
     return 0 if not diff else 1
 
@@ -166,20 +190,30 @@ def cmd_report(a) -> int:
     return 0
 
 
+GENERATED = ("README.md", "docs/rules.md", "docs/results.md")
+
+
 def cmd_readme(a) -> int:
     from .report import fill, sections, stale
 
-    path = _root() / "README.md"
-    text = path.read_text()
     secs = sections(_root())
     if a.check:
-        bad = stale(text, secs)
+        bad = []
+        for name in GENERATED:
+            path = _root() / name
+            if path.exists():
+                bad += [f"{name} ({s})" for s in stale(path.read_text(), secs)]
+            else:
+                bad.append(f"{name} (missing)")
         if bad:
-            print("README is out of date in: " + ", ".join(bad) + ". Run `toolcut readme`.")
+            print("Out of date: " + ", ".join(bad) + ". Run `toolcut readme`.")
             return 1
         print("README matches the results files")
         return 0
-    path.write_text(fill(text, secs))
+    for name in GENERATED:
+        path = _root() / name
+        if path.exists():
+            path.write_text(fill(path.read_text(), secs))
     print("README tables rewritten from results files")
     return 0
 
@@ -193,7 +227,7 @@ def cmd_demo(a) -> int:
     task = TASKS_BY_ID[a.task]
     print(f"task {task.id} ({task.category}): {task.prompt}\n")
     with TaskDeskServer() as server:
-        for shape in ("A", "B", "C"):
+        for shape in sorted(SHAPES):
             with open_session(shape, server.url, a.transport) as s:
                 ep = run_episode(server, s, task, shape, "oracle")
                 print(f"shape {shape}: {'PASS' if ep.passed else 'FAIL'}, {ep.tool_calls} tool calls, {ep.api_calls} API requests, "
@@ -212,14 +246,29 @@ def cmd_demo(a) -> int:
     return 0
 
 
-def main(argv=None) -> int:
-    p = argparse.ArgumentParser(prog="toolcut", description="Compare three MCP tool shapes over one fixed fake API.")
+def cmd_audit(a) -> int:
+    from .audit import main as audit_main
+
+    return audit_main([a.spec, "--context", str(a.context), *(["--json"] if a.json else []), *(["--results", a.results] if a.results else [])])
+
+
+def cmd_export_openapi(a) -> int:
+    from .taskdesk.spec import openapi_spec
+
+    _write_json(Path(a.out), openapi_spec())
+    print(f"wrote {a.out}")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """The toolcut command line. scripts/make_cli_reference.py writes docs/cli.md from it."""
+    p = argparse.ArgumentParser(prog="toolcut", description="Compare MCP tool shapes over one fixed fake API.")
     p.add_argument("--version", action="version", version=f"toolcut {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     o = sub.add_parser("oracle", help="run the oracle and the wrong agents on every task and shape")
     o.add_argument("--transport", choices=["inprocess", "mcp"], default="mcp")
-    o.add_argument("--shapes", nargs="+", default=["A", "B", "C"])
+    o.add_argument("--shapes", nargs="+", default=sorted(SHAPES))
     o.add_argument("--out", default="results/oracle.json")
     o.set_defaults(fn=cmd_oracle)
 
@@ -250,7 +299,8 @@ def main(argv=None) -> int:
     r.add_argument("--max-tokens", type=int, default=None, help="cap on the tokens of each reply, sent with every request")
     r.add_argument("--request-timeout", type=float, default=120.0, help="seconds to wait for one reply. A CPU server needs more")
     r.add_argument("--lane", default="", help="label stored with the run, for example ollama")
-    r.add_argument("--shapes", nargs="+", default=["A", "B", "C"])
+    r.add_argument("--api", choices=["taskdesk", "petstore"], default="taskdesk", help="which fake API to run against")
+    r.add_argument("--shapes", nargs="+", default=None, help="default: A B C for taskdesk, every shape for other apis")
     r.add_argument("--tasks", nargs="*")
     r.add_argument("--reps", type=int, default=1)
     r.add_argument("--transport", choices=["inprocess", "mcp"], default="mcp")
@@ -262,6 +312,8 @@ def main(argv=None) -> int:
     rp = sub.add_parser("replay", help="replay a recorded run from its fixtures, offline")
     rp.add_argument("--run-dir", default="runs/scripted")
     rp.add_argument("--out", default="runs/scratch/replay")
+    rp.add_argument("--tasks", help="comma separated task ids to replay (default: every recorded task)")
+    rp.add_argument("--show", action="store_true", help="print one line per replayed episode")
     rp.set_defaults(fn=cmd_replay)
 
     rep = sub.add_parser("report", help="write docs/REPORT.md from the results files")
@@ -277,7 +329,21 @@ def main(argv=None) -> int:
     d.add_argument("--transport", choices=["inprocess", "mcp"], default="mcp")
     d.set_defaults(fn=cmd_demo)
 
-    a = p.parse_args(argv)
+    au = sub.add_parser("audit", help="read an OpenAPI 3 spec: tool list sizes, likely failure risks and a suggested shape")
+    au.add_argument("spec", help="path to an OpenAPI 3 JSON file")
+    au.add_argument("--context", type=int, default=32768, help="the model's context window in tokens")
+    au.add_argument("--json", action="store_true", help="print JSON instead of text")
+    au.add_argument("--results", default=None, help="folder that holds this repo's results/ (default: the current folder)")
+    au.set_defaults(fn=cmd_audit)
+
+    eo = sub.add_parser("export-openapi", help="write TaskDesk as an OpenAPI 3 JSON file")
+    eo.add_argument("--out", default="out/taskdesk-openapi.json")
+    eo.set_defaults(fn=cmd_export_openapi)
+    return p
+
+
+def main(argv=None) -> int:
+    a = build_parser().parse_args(argv)
     return a.fn(a)
 
 

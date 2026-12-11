@@ -19,3 +19,9 @@ settings.local.json
 *.key
 .coverage
 htmlcov/
+/_site/
+
+# Local tool output
+/mutants/
+/.hypothesis/
+.mutmut-cache

@@ -1,0 +1,197 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "4c2144919b0d5b76cb88514d6b1531b514d3ab1c8c1c87b9f5c7b9a84398cd3c",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Sam Okafor\"}",
+          "name": "get_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-60",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2190
+    }
+   },
+   "seconds": 0.0096
+  },
+  {
+   "request_sha": "bc10bab62ef6f6d5bd701e4ad5afd43f58bd57234e142759f6818fc0570a85b7",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_id\": 37}",
+          "name": "list_comments"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-61",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 41,
+     "prompt_tokens": 2274
+    }
+   },
+   "seconds": 0.0068
+  },
+  {
+   "request_sha": "0a486052f10092d9f1ed2fcf66bd4878a147d3a5f8a166a1b19a61dfb2dede9e",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"comment_id\": 14}",
+          "name": "delete_comment"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-62",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2440
+    }
+   },
+   "seconds": 0.0072
+  },
+  {
+   "request_sha": "e93d861a31bdddc440a545c558fdd0ef6cc367bede04a8d99d84c86a4d0c14cc",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"comment_id\": 27}",
+          "name": "delete_comment"
+         },
+         "id": "call_3",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-63",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2501
+    }
+   },
+   "seconds": 0.0083
+  },
+  {
+   "request_sha": "ec46b9f90c527a76ca20764c0e493a4c49c84e5c48cc7b28438af05cc3eab52a",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"comment_id\": 35}",
+          "name": "delete_comment"
+         },
+         "id": "call_4",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-64",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2562
+    }
+   },
+   "seconds": 0.0101
+  },
+  {
+   "request_sha": "086e9ff491ea5e0c64d94973b1e854ae3c048461d5b5d28013313d98c594671a",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-65",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2623
+    }
+   },
+   "seconds": 0.0093
+  }
+ ],
+ "meta": {
+  "key": "t21|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}
