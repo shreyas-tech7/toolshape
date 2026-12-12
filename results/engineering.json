@@ -33,7 +33,7 @@
    "measure": "Ruff check src tests scripts"
   },
   {
-   "after": "727 errors on this branch, no issues in the session workspace",
+   "after": "mypy --strict src/, no issues",
    "before": "none configured",
    "command": "mypy --strict src/",
    "measure": "Type check"
