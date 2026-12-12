@@ -16,10 +16,10 @@
 
 - What happened: `git push` still fails with the same error as B2. The GitHub app does work, but a call that carries more than about 25 KB of file text comes back as `403`. `src/toolcut/tasks.py` (21.6 KB) landed. `README.md` (27.9 KB) and `src/toolcut/report.py` (44.6 KB) were each tried twice and both came back `403`, through two different app tools.
 - What else was tried: `sessions.py` failed as text three times and landed as base64, so base64 gets past a text filter. It does not help the two large files, because their base64 is larger still.
-- What landed: 25 of the 26 changed files under `src/toolcut/`, plus `scripts/measure_engineering.py`, `results/engineering.json`, `docs/build/v2/feature_list.json`, `docs/INTERVIEW_QA.md`, `docs/HUMAN_STEPS.md`, `pyproject.toml` and the session lock. The branch holds the typed `tasks`, `scorer`, `runner`, `sandbox`, `agent`, `sessions`, `taxonomy`, `apis`, `harness`, `audit`, `openapi`, `cli`, `oracle`, `oracle_helpers`, `solutions`, `fake_provider`, `shape_b`, `shape_d`, `spec_shapes`, `taskdesk/` and `petstore/` modules.
-- Still out: `src/toolcut/report.py`, `README.md`, `docs/REPORT.md`, `docs/WALKTHROUGH.md`, `docs/build/v2/DECISIONS.md` and `docs/HUMAN_STEPS.md` (this session's version).
-- Consequence for the branch: S03, S05, S11, P10 and S02 do not pass on the branch tip, and S12 stays open. Their `passes` flags are true in `docs/build/v2/feature_list.json` because they were checked in the session workspace, and this file says which one the branch is missing.
-- What the owner does: from a machine with credentials, push the session workspace branch, or copy `src/toolcut/report.py` and `README.md` from the chat workspace folder. Nothing was force pushed, no history was rewritten and no branch was deleted.
+- What landed: 25 of the 26 changed files under `src/toolcut/`, plus `scripts/measure_engineering.py`, `results/engineering.json`, `docs/build/v2/feature_list.json`, `docs/INTERVIEW_QA.md`, `docs/HUMAN_STEPS.md`, `pyproject.toml` and the session lock.
+- Still out: `src/toolcut/report.py`, `README.md`, `docs/REPORT.md`, `docs/WALKTHROUGH.md` and `docs/build/v2/DECISIONS.md`.
+- Consequence for the branch: S03, S05, S11, P10 and S02 do not pass on the branch tip, and S12 stays open. Their `passes` flags are true in `docs/build/v2/feature_list.json` because they were checked in the session workspace, and this file says which part the branch is missing.
+- What the owner does: follow step 1 of `docs/HUMAN_STEPS.md`. Nothing was force pushed, no history was rewritten and no branch was deleted.
 
 ## B6. Pull request 5 is still a draft (open, session 4)
 
