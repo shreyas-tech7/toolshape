@@ -15,6 +15,7 @@ D reaches the same operations as A, B and C through shape B's code (tests/test_c
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from ..taskdesk.client import TaskDeskError
 from ..taskdesk.ops import ROLES
@@ -27,7 +28,7 @@ USER = _d(REF, "User name, email or id.")
 PROJECT = _d(REF, "Project name or id.")
 
 # tool name -> (description, input schema, shape B tool, fixed B arguments, D argument -> B argument)
-SPEC: dict[str, tuple[str, dict, str, dict, dict]] = {
+SPEC: dict[str, tuple[str, dict[str, Any], str, dict[str, Any], dict[str, Any]]] = {
     "find_tasks": (_B["find_tasks"]["description"], _B["find_tasks"]["inputSchema"], "find_tasks", {}, {}),
     "get_task": ("Get one task with its description, project, assignee and all comments.", _obj({"task_id": INT}, ["task_id"]),
                  "get_task_details", {}, {}),
@@ -61,13 +62,13 @@ TOOLS = [{"name": n, "description": d, "inputSchema": s} for n, (d, s, *_rest) i
 LOOKUP = {"user": "list_users", "project": "list_projects", "task": "find_tasks", "comment": "list_comments"}
 
 
-def _int(v):
+def _int(v: Any) -> Any:
     if isinstance(v, str) and v.strip().lstrip("-").isdigit():
         return int(v.strip())
     return v
 
 
-def coerce(value, schema: dict):
+def coerce(value: Any, schema: dict[str, Any]) -> Any:
     """Forgive the two type slips the real runs showed most: an integer as a string, a list as JSON text or a single value."""
     t = schema.get("type")
     if t == "integer":
@@ -88,10 +89,10 @@ class ShapeD(ShapeB):
     key = "D"
     title = "Task tools, one job each"
 
-    def tools(self) -> list[dict]:
+    def tools(self) -> list[dict[str, Any]]:
         return TOOLS
 
-    def dispatch(self, name: str, args: dict) -> object:
+    def dispatch(self, name: str, args: dict[str, Any]) -> object:
         _desc, schema, b_tool, fixed, rename = SPEC[name]
         props = schema["properties"]
         extra = sorted(set(args) - set(props))
