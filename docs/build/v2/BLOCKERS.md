@@ -14,11 +14,11 @@
 
 ## B5. No git credentials, and the app write path is one file per call (open, session 4)
 
-- What happened: `git push -u origin upgrade/v2` fails with the same error as B2. The GitHub app does work, but each call carries the full text of one file, so about 395 KB of changed source and docs cannot all be sent from a session that must also write the final report.
-- What was done instead: the small files went to the branch through the app, and the rest is committed on the session workspace branch and written to `v2-session4.patch` at the root of the chat workspace folder (177 KB, sha256 3a86adad1cefb2be8e279d130344086af2abad91fc71edbe108e21007000913e). The patch applies cleanly to `origin/upgrade/v2` at `3c0c948`, checked with `git apply --check` on a clean worktree of that commit.
+- What happened: `git push -u origin upgrade/v2` fails with the same error as B2. The GitHub app does work, but each call carries the full text of one file, so 360 KB of changed source and docs cannot all be sent from a session that must also write the final report.
+- What was done instead: the small files went to the branch through the app, and the rest is in `v2-session4.patch` at the root of the chat workspace folder. It is 171,641 bytes with sha256 `1af5386de2aff931ccb7d02f6a268b1753fba6dd29552aa19eaf8c1ca90c446f`, it covers 33 files, and it applies cleanly to `a3b77b4`, the tip this session pushed. Applying it and comparing the two trees with `diff -r` gives no differing file.
 - Consequence for the branch: S03, S05, S11, P10 and S12 stay false. Their `passes` flags are still false in `feature_list.json`, so no file on the branch claims otherwise.
-- Fallback and manual step: `docs/HUMAN_STEPS.md` step 1 applies the patch or pushes the workspace branch. Nothing was force pushed, no history was rewritten and no branch was deleted.
+- Fallback and manual step: `docs/HUMAN_STEPS.md` steps 1 and 2. Nothing was force pushed, no history was rewritten and no branch was deleted.
 
 ## B6. Pull request 5 is still a draft (open, session 4)
 
-- PR 5 is open into `main` and still a draft. Its body describes the phase C and D work as local only and points at `v2-phase-cd.patch`, which was never in the repo. The body was rewritten in this session but the draft state stays until phase D passes. Marking it ready while S03 to S12 fail would be a false claim.
+- PR 5 is open into `main` and still a draft. The GitHub app offered no way to update a pull request in this session, so the body still says the phase C and D work is local only and still names `v2-phase-cd.patch`. The draft state stays until phase D passes, because marking it ready while S03 to S12 fail would be a false claim.

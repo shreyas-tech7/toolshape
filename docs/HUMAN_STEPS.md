@@ -8,7 +8,7 @@ That SHA is the v0.1.0-rc1 release commit on `main`. The v2 work sits on `upgrad
 
 ## 1. Put the session 4 work on `upgrade/v2`
 
-Session 4 finished S03, S05, S11, P10 and S12 in its workspace, but it could push only three small files (blocker B5 in `docs/build/v2/BLOCKERS.md`). The rest is in `v2-session4.patch` at the root of the chat workspace folder, and it applies cleanly to `origin/upgrade/v2`. From a machine with access:
+Session 4 finished S03, S05, S11, P10 and S12 in its workspace, but it could push only the small files (blocker B5 in `docs/build/v2/BLOCKERS.md`). The rest is in `v2-session4.patch` at the root of the chat workspace folder: 171,641 bytes, sha256 `1af5386de2aff931ccb7d02f6a268b1753fba6dd29552aa19eaf8c1ca90c446f`, 33 files. It applies cleanly to the branch tip this session pushed, `a3b77b4`, and applying it makes the tree equal to the session workspace. From a machine with access:
 
 ```bash
 git fetch origin
@@ -24,7 +24,7 @@ Expect `480 passed, 1 skipped`, no mypy issues in 42 files, and `README matches 
 
 ## 2. Refresh pull request 5 and mark it ready
 
-Pull request 5 is open and still a draft. Its body was updated in session 4. After step 1 lands and CI is green, press "Ready for review".
+Pull request 5 is open and still a draft. Session 4 could not edit its body, because the GitHub app offered no way to update a pull request, so the body still says the phase C and D work is local only and still names `v2-phase-cd.patch`. After step 1 lands and CI is green, edit the body and press "Ready for review".
 
 ## 3. Review and merge pull request 5
 
