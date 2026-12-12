@@ -10,8 +10,9 @@ import json
 import sys
 import time
 from dataclasses import dataclass, field
+from typing import Any
 
-from .shapes import ToolResult
+from .shapes import Shape, ToolResult
 
 
 @dataclass
@@ -27,13 +28,13 @@ class CallLog:
 class Session:
     log: list[CallLog] = field(default_factory=list)
 
-    def list_tools(self) -> list[dict]:
+    def list_tools(self) -> list[dict[str, Any]]:
         raise NotImplementedError
 
-    def _call(self, name: str, args: dict) -> ToolResult:
+    def _call(self, name: str, args: dict[str, Any]) -> ToolResult:
         raise NotImplementedError
 
-    def call(self, name: str, args: dict) -> ToolResult:
+    def call(self, name: str, args: dict[str, Any]) -> ToolResult:
         start = time.perf_counter()
         result = self._call(name, args)
         self.log.append(CallLog(name, len(json.dumps(args, separators=(",", ":"), ensure_ascii=False).encode()), len(result.text.encode()),
@@ -43,10 +44,10 @@ class Session:
     def close(self) -> None:
         pass
 
-    def __enter__(self):
+    def __enter__(self) -> Session:
         return self
 
-    def __exit__(self, *exc):
+    def __exit__(self, *exc: object) -> None:
         self.close()
 
 
@@ -55,12 +56,12 @@ class InProcessSession(Session):
         from .apis import make_shape
 
         super().__init__()
-        self.shape = make_shape(shape_key, api_url, api)
+        self.shape: Shape = make_shape(shape_key, api_url, api)
 
-    def list_tools(self) -> list[dict]:
+    def list_tools(self) -> list[dict[str, Any]]:
         return self.shape.list_tools()
 
-    def _call(self, name, args):
+    def _call(self, name: str, args: dict[str, Any]) -> ToolResult:
         return self.shape.call_tool(name, args)
 
 
@@ -73,8 +74,10 @@ class McpSession(Session):
         from mcp import Client, StdioServerParameters
 
         self._portal_cm = start_blocking_portal()
-        self._portal = self._portal_cm.__enter__()
-        extra = [] if api == "taskdesk" else ["--api", api]
+        self._portal: Any = self._portal_cm.__enter__()
+        self._client: Any = None
+        self._client_cm: Any = None
+        extra: list[str] = [] if api == "taskdesk" else ["--api", api]
         params = StdioServerParameters(command=sys.executable, args=["-m", "toolcut.mcp_server", "--shape", shape_key, "--api-url", api_url, *extra])
         try:
             self._client_cm = self._portal.wrap_async_context_manager(Client(params, read_timeout_seconds=timeout))
@@ -83,11 +86,14 @@ class McpSession(Session):
             self._portal_cm.__exit__(None, None, None)
             raise
 
-    def list_tools(self) -> list[dict]:
+    def list_tools(self) -> list[dict[str, Any]]:
         result = self._portal.call(self._client.list_tools)
-        return [t.model_dump(by_alias=True, exclude_none=True) for t in result.tools]
+        out: list[dict[str, Any]] = []
+        for tool in result.tools:
+            out.append(dict(tool.model_dump(by_alias=True, exclude_none=True)))
+        return out
 
-    def _call(self, name, args):
+    def _call(self, name: str, args: dict[str, Any]) -> ToolResult:
         result = self._portal.call(self._client.call_tool, name, args)
         text = "".join(c.text for c in result.content if getattr(c, "type", "") == "text")
         return ToolResult(text, bool(result.is_error))
