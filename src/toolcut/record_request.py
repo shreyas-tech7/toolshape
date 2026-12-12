@@ -10,6 +10,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 from .apis import API_NAMES, shape_keys
 from .apis import tasks as api_tasks
@@ -19,7 +20,7 @@ TAG = re.compile(r"^[A-Za-z0-9._:-]{1,60}$")
 FAMILY = re.compile(r"^[a-z0-9]{1,20}$")
 
 
-def pick_tasks(spec, api: str = "taskdesk") -> list[str]:
+def pick_tasks(spec: Any, api: str = "taskdesk") -> list[str]:
     """All task ids, an explicit list, or N ids taken round-robin over the categories in task order."""
     items = list(api_tasks(api).values())
     ids = [t.id for t in items]
@@ -41,7 +42,7 @@ def pick_tasks(spec, api: str = "taskdesk") -> list[str]:
     raise ValueError(f"tasks must be 'all', a list of ids or a count from 1 to {len(ids)}, got {spec!r}")
 
 
-def validate(req: dict) -> dict:
+def validate(req: dict[str, Any]) -> dict[str, Any]:
     if not isinstance(req.get("run_id"), str) or not RUN_ID.match(req["run_id"]):
         raise ValueError("run_id must be 1 to 40 letters, digits, dots, dashes or underscores and start with a letter or digit")
     models = req.get("models")
@@ -79,7 +80,7 @@ def slug(tag: str) -> str:
     return re.sub(r"[^A-Za-z0-9.]+", "-", tag).strip("-")
 
 
-def build_matrix(req: dict) -> dict:
+def build_matrix(req: dict[str, Any]) -> dict[str, Any]:
     validate(req)
     api = req.get("api", "taskdesk")
     tasks = " ".join(pick_tasks(req["tasks"], api))
