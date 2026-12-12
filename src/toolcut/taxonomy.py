@@ -14,7 +14,9 @@ import gzip
 import json
 import re
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from .agent import Fixture, ReplayChat, run_agent
 from .bundle import BUNDLE, run_dirs
@@ -46,7 +48,7 @@ WRITE_PREFIXES = ("create_", "update_", "delete_", "add_", "remove_", "assign_",
                   "close_", "reopen_", "bulk_", "label_", "unlabel_", "comment", "rename_", "run_code")
 
 
-def _calls(messages: list[dict]) -> list[tuple[str, str, str, bool]]:
+def _calls(messages: list[dict[str, Any]]) -> list[tuple[str, str, str, bool]]:
     """(tool name, argument text, result text, is_error) for every tool call in the transcript."""
     results = {m.get("tool_call_id"): m.get("content", "") for m in messages if m.get("role") == "tool"}
     out = []
@@ -58,7 +60,7 @@ def _calls(messages: list[dict]) -> list[tuple[str, str, str, bool]]:
     return out
 
 
-def tag(messages: list[dict], episode: dict, tool_names: set[str]) -> list[str]:
+def tag(messages: list[dict[str, Any]], episode: dict[str, Any], tool_names: set[str]) -> list[str]:
     """Every tag that applies to one failed episode, in ORDER."""
     extra = episode.get("extra") or {}
     calls = _calls(messages)
@@ -95,36 +97,36 @@ def tag(messages: list[dict], episode: dict, tool_names: set[str]) -> list[str]:
 class _Capture:
     """Wraps the replay chat and keeps the last request and reply, which hold the whole transcript."""
 
-    def __init__(self, inner):
+    def __init__(self, inner: Any):
         self.inner = inner
-        self.payload: dict = {}
-        self.reply: dict = {}
+        self.payload: dict[str, Any] = {}
+        self.reply: dict[str, Any] = {}
 
-    def complete(self, payload: dict) -> dict:
-        resp = self.inner.complete(payload)
+    def complete(self, payload: dict[str, Any]) -> dict[str, Any]:
+        resp: dict[str, Any] = self.inner.complete(payload)
         self.payload, self.reply = payload, resp
         return resp
 
 
-def transcript(cap: _Capture) -> list[dict]:
+def transcript(cap: _Capture) -> list[dict[str, Any]]:
     """The agent loop appends to the same list it sends, so the last request holds every turn and tool result."""
     return [dict(m) for m in cap.payload.get("messages", [])]
 
 
-def failed_transcripts(run_dir: Path) -> dict[str, tuple[dict, list[dict]]]:
+def failed_transcripts(run_dir: Path) -> dict[str, tuple[dict[str, Any], list[dict[str, Any]]]]:
     """key -> (episode, transcript) for every failed item of one committed run, replayed in process."""
     return replay_transcripts(run_dir, lambda key, ep: not ep["passed"])
 
 
-def replay_transcripts(run_dir: Path, select) -> dict[str, tuple[dict, list[dict]]]:
+def replay_transcripts(run_dir: Path, select: Callable[[str, dict[str, Any]], bool]) -> dict[str, tuple[dict[str, Any], list[dict[str, Any]]]]:
     """key -> (episode, transcript) for every done item of one committed run that select(key, episode) keeps."""
     state = json.loads((run_dir / "state.json").read_text())
     meta = state["meta"]
     bundle = json.loads(gzip.decompress((run_dir / BUNDLE).read_bytes()))
     chosen = {k: it["episode"] for k, it in state["items"].items() if it.get("status") == "done" and select(k, it["episode"])}
-    out: dict[str, tuple[dict, list[dict]]] = {}
+    out: dict[str, tuple[dict[str, Any], list[dict[str, Any]]]] = {}
     with TaskDeskServer() as server:
-        sessions: dict = {}
+        sessions: dict[str, Any] = {}
         try:
             for key in sorted(chosen):
                 task_id, shape, _ = key.split("|")
@@ -133,12 +135,13 @@ def replay_transcripts(run_dir: Path, select) -> dict[str, tuple[dict, list[dict
                 fx = bundle[key.replace("|", "-") + ".json"]
                 cap = _Capture(ReplayChat(Fixture(fx["meta"], fx["exchanges"])))
 
-                def agent(task, session, cap=cap):
+                def agent(task: Any, session: Any, cap: Any = cap) -> Any:
                     return run_agent(task, session, cap, meta["model"], max_turns=meta["max_turns"], temperature=meta.get("temperature", 0.0),
                                      seed=meta.get("seed"), max_tokens=meta.get("max_tokens"))
 
-                agent.name = "model"
-                ep = run_episode(server, sessions[shape], TASKS_BY_ID[task_id], shape, agent)
+                named: Any = agent
+                named.name = "model"
+                ep = run_episode(server, sessions[shape], TASKS_BY_ID[task_id], shape, named)
                 if ep.passed != chosen[key]["passed"] or ep.error:
                     raise RuntimeError(f"{run_dir.name} {key}: replay does not match the record ({ep.error})")
                 out[key] = (chosen[key], transcript(cap))
@@ -148,7 +151,7 @@ def replay_transcripts(run_dir: Path, select) -> dict[str, tuple[dict, list[dict
     return out
 
 
-def build(root: Path, run_id: str | None = None) -> dict:
+def build(root: Path, run_id: str | None = None) -> dict[str, Any]:
     """Tag every failed episode of one committed run, or by default of the merged TaskDesk runs the README's model table shows."""
     dirs = run_dirs(root)
     if run_id is None:
@@ -162,7 +165,7 @@ def build(root: Path, run_id: str | None = None) -> dict:
         run_ids, cells = [run_id], None
     dirs = [d for d in dirs if d.parent.name in run_ids]
     names_by_shape: dict[str, set[str]] = {}
-    rows = []
+    rows: list[dict[str, Any]] = []
     for d in dirs:
         meta = json.loads((d / "state.json").read_text())["meta"]
         if meta.get("api", "taskdesk") != "taskdesk":
@@ -181,7 +184,7 @@ def build(root: Path, run_id: str | None = None) -> dict:
     return {"run_id": run_ids[-1], "run_ids": run_ids, "order": list(ORDER), "definitions": DEFINITIONS, "episodes": rows}
 
 
-def table(data: dict) -> str:
+def table(data: dict[str, Any]) -> str:
     """Markdown table: primary tag counts per shape, plus totals."""
     shapes = sorted({r["shape"] for r in data["episodes"]})
     counts = Counter((r["primary"], r["shape"]) for r in data["episodes"])
