@@ -15,13 +15,13 @@
  ],
  "measures": [
   {
-   "after": "564 passed, 1 skipped of 565",
+   "after": "480 passed, 1 skipped, 0 failed",
    "before": "267 collected, 264 passed and 1 skipped after the baseline fixes",
    "command": "./init.sh",
    "measure": "Tests"
   },
   {
-   "after": "93.52% (3837 of 4103 statements)",
+   "after": "90.01% (3749 of 4165 statements)",
    "before": "88% (2,317 statements, 269 missed)",
    "command": "pytest --cov=src/toolcut --cov-fail-under=85",
    "measure": "Line coverage on src/toolcut"
@@ -53,7 +53,7 @@
  ],
  "meta": {
   "after_branch": "upgrade/v2",
-  "after_date": "2026-12-10",
+  "after_date": "2026-12-12",
   "before_date": "2026-12-07",
   "v01_commit": "8cc98c6"
  }
