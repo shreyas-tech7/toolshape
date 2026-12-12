@@ -206,7 +206,7 @@ class RunResult:
         return text or "(no output)"
 
 
-def _kill_group(child: subprocess.Popen) -> None:
+def _kill_group(child: subprocess.Popen[str]) -> None:
     """Kill the child and anything it started, since it runs in its own session."""
     import os
     import signal
