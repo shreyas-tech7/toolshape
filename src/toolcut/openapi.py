@@ -14,7 +14,9 @@ from __future__ import annotations
 import http.client
 import json
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import Any
 from urllib.parse import quote, urlencode, urlsplit
 
 METHODS = ("get", "post", "put", "patch", "delete")
@@ -25,7 +27,7 @@ class SpecParam:
     name: str
     where: str  # path | query | body | body_raw
     required: bool
-    schema: dict
+    schema: dict[str, Any]
     description: str = ""
 
 
@@ -42,7 +44,7 @@ class SpecOp:
         return self.method != "GET"
 
 
-def resolve(spec: dict, node, depth: int = 0):
+def resolve(spec: dict[str, Any], node: Any, depth: int = 0) -> Any:
     """Inline every local $ref. Stops at depth 8 so a self-referencing schema cannot loop."""
     if depth > 8:
         return {}
@@ -61,7 +63,7 @@ def resolve(spec: dict, node, depth: int = 0):
     return node
 
 
-def _deref(spec: dict, node):
+def _deref(spec: dict[str, Any], node: Any) -> Any:
     """Follow local $refs at the top of a node only (a $ref path item), leaving the rest for resolve."""
     for _ in range(8):
         if not (isinstance(node, dict) and isinstance(node.get("$ref"), str) and node["$ref"].startswith("#/")):
@@ -76,13 +78,13 @@ def _deref(spec: dict, node):
 _NAME = re.compile(r"[^A-Za-z0-9_]")
 
 
-def op_name(method: str, path: str, operation: dict) -> str:
+def op_name(method: str, path: str, operation: dict[str, Any]) -> str:
     name = operation.get("operationId") or f"{method}_{path}"
     return _NAME.sub("_", name).strip("_") or f"{method}_op"
 
 
-def ops_from_spec(spec: dict) -> tuple[SpecOp, ...]:
-    out = []
+def ops_from_spec(spec: dict[str, Any]) -> tuple[SpecOp, ...]:
+    out: list[SpecOp] = []
     paths = spec.get("paths") if isinstance(spec, dict) else None
     if not isinstance(paths, dict):
         raise ValueError("the spec has no paths object")
@@ -95,7 +97,7 @@ def ops_from_spec(spec: dict) -> tuple[SpecOp, ...]:
             operation = item.get(method)
             if not isinstance(operation, dict):
                 continue
-            params = []
+            params: list[SpecParam] = []
             for p in shared + (operation.get("parameters") or []):
                 p = resolve(spec, p)
                 if isinstance(p, dict) and p.get("name") and p.get("in") in ("path", "query"):
@@ -118,20 +120,20 @@ def ops_from_spec(spec: dict) -> tuple[SpecOp, ...]:
     return tuple(out)
 
 
-def _clean(schema: dict) -> dict:
+def _clean(schema: dict[str, Any]) -> dict[str, Any]:
     """A JSON schema for a tool argument: drop OpenAPI-only keys."""
     if not isinstance(schema, dict):
         return {}
     drop = {"xml", "format", "example", "examples", "readOnly", "writeOnly", "deprecated", "externalDocs"}
-    out = {k: (_clean(v) if isinstance(v, dict) else [_clean(x) for x in v] if k in ("allOf", "anyOf", "oneOf") else v)
+    out: dict[str, Any] = {k: (_clean(v) if isinstance(v, dict) else [_clean(x) for x in v] if k in ("allOf", "anyOf", "oneOf") else v)
            for k, v in schema.items() if k not in drop}
     if "properties" in out:
         out["properties"] = {k: _clean(v) for k, v in schema["properties"].items()}
     return out
 
 
-def input_schema(op: SpecOp) -> dict:
-    props = {}
+def input_schema(op: SpecOp) -> dict[str, Any]:
+    props: dict[str, Any] = {}
     for p in op.params:
         s = _clean(p.schema)
         if p.description and "description" not in s:
@@ -144,7 +146,7 @@ _PY = {"integer": "int", "number": "float", "string": "str", "boolean": "bool", 
 
 
 def signature(op: SpecOp, var: str) -> str:
-    def t(p):
+    def t(p: SpecParam) -> str:
         return _PY.get(str(p.schema.get("type")), "dict")
 
     req = [f"{p.name}: {t(p)}" for p in op.params if p.required]
@@ -161,13 +163,15 @@ class ApiCallError(Exception):
         self.message = message
 
 
-def call(base_url: str, op: SpecOp, kwargs: dict, timeout: float = 10.0):
+def call(base_url: str, op: SpecOp, kwargs: dict[str, Any], timeout: float = 10.0) -> Any:
     known = {p.name for p in op.params}
     unknown = set(kwargs) - known
     if unknown:
         raise TypeError(f"{op.name}() got unexpected argument(s): {', '.join(sorted(unknown))}")
-    path, query, body = op.path, [], {}
-    raw = None
+    path: str = op.path
+    query: list[tuple[str, Any]] = []
+    body: dict[str, Any] = {}
+    raw: Any = None
     for p in op.params:
         if kwargs.get(p.name) is None:
             if p.required:
@@ -186,7 +190,10 @@ def call(base_url: str, op: SpecOp, kwargs: dict, timeout: float = 10.0):
     if query:
         path += "?" + urlencode(query)
     url = urlsplit(base_url)
-    conn = http.client.HTTPConnection(url.hostname, url.port, timeout=timeout)
+    host = url.hostname
+    if host is None:
+        raise ValueError(f"not a full URL: {base_url}")
+    conn = http.client.HTTPConnection(host, url.port, timeout=timeout)
     try:
         payload_in = raw if raw is not None else body
         data = json.dumps(payload_in).encode() if op.method in ("POST", "PUT", "PATCH") and (raw is not None or body) else None
@@ -207,21 +214,21 @@ def call(base_url: str, op: SpecOp, kwargs: dict, timeout: float = 10.0):
 class SpecClient:
     """A client with one method per operation. Example: SpecClient(url, ops).getPetById(petId=10)."""
 
-    def __init__(self, base_url: str, ops: tuple[SpecOp, ...]):
+    def __init__(self, base_url: str, ops: Sequence[SpecOp]) -> None:
         self.base_url = base_url
-        self.ops = {op.name: op for op in ops}
+        self.ops: dict[str, SpecOp] = {op.name: op for op in ops}
 
-    def call(self, name: str, args: dict):
+    def call(self, name: str, args: dict[str, Any]) -> Any:
         op = self.ops.get(name)
         if op is None:
             raise ApiCallError(404, f"unknown operation {name}")
         return call(self.base_url, op, args)
 
-    def __getattr__(self, name: str):
+    def __getattr__(self, name: str) -> Any:
         if name.startswith("_") or name not in self.__dict__.get("ops", {}):
             raise AttributeError(name)
 
-        def method(**kwargs):
+        def method(**kwargs: Any) -> Any:
             return self.call(name, kwargs)
 
         return method

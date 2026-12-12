@@ -18,6 +18,8 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Protocol, cast
 
 from .sessions import CallLog, Session
 from .tasks import PREAMBLE, Task
@@ -36,12 +38,12 @@ def est_tokens(text: str) -> int:
     return math.ceil(len(text.encode()) / 4)
 
 
-def openai_tools(mcp_tools: list[dict]) -> list[dict]:
+def openai_tools(mcp_tools: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [{"type": "function", "function": {"name": t["name"], "description": t.get("description", ""),
                                               "parameters": t["inputSchema"]}} for t in mcp_tools]
 
 
-def request_sha(payload: dict) -> str:
+def request_sha(payload: dict[str, Any]) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
@@ -82,7 +84,7 @@ class HttpChat:
 
         return urlsplit(self.base_url).hostname in ("127.0.0.1", "localhost")
 
-    def complete(self, payload: dict) -> dict:
+    def complete(self, payload: dict[str, Any]) -> dict[str, Any]:
         headers = {"Content-Type": "application/json"}
         key = os.environ.get(self.key_env or "", "")
         if key:
@@ -97,10 +99,12 @@ class HttpChat:
             req = urllib.request.Request(self.base_url + "/chat/completions", data=data, headers=headers, method="POST")  # noqa: S310 - scheme checked in __init__
             self.requests += 1
             try:
-                kw = {"context": ctx} if self.base_url.startswith("https") else {}
-                resp_cm = urllib.request.urlopen(req, timeout=self.timeout, **kw)  # noqa: S310 - scheme checked in __init__
+                if self.base_url.startswith("https"):
+                    resp_cm = urllib.request.urlopen(req, timeout=self.timeout, context=ctx)  # noqa: S310 - scheme checked in __init__
+                else:
+                    resp_cm = urllib.request.urlopen(req, timeout=self.timeout)  # noqa: S310 - scheme checked in __init__
                 with resp_cm as resp:
-                    return json.loads(resp.read())
+                    return cast(dict[str, Any], json.loads(resp.read()))
             except urllib.error.HTTPError as e:
                 if e.code in (429, 500, 502, 503, 504) and attempt < 4:
                     time.sleep(wait)
@@ -116,29 +120,35 @@ class HttpChat:
         raise AssertionError("unreachable")  # pragma: no cover
 
 
+class Chatter(Protocol):
+    """Anything the loop can talk to: HttpChat, RecordingChat and ReplayChat all fit."""
+
+    def complete(self, payload: dict[str, Any]) -> dict[str, Any]: ...
+
+
 @dataclass
 class Fixture:
-    meta: dict
-    exchanges: list[dict] = field(default_factory=list)
+    meta: dict[str, Any]
+    exchanges: list[dict[str, Any]] = field(default_factory=list)
 
-    def save(self, path) -> None:
+    def save(self, path: Path) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".tmp")
         tmp.write_text(json.dumps({"meta": self.meta, "exchanges": self.exchanges}, indent=1, sort_keys=True))
         tmp.replace(path)
 
     @classmethod
-    def load(cls, path) -> Fixture:
+    def load(cls, path: Path) -> Fixture:
         d = json.loads(path.read_text())
         return cls(d["meta"], d["exchanges"])
 
 
 class RecordingChat:
-    def __init__(self, inner, fixture: Fixture):
+    def __init__(self, inner: Chatter, fixture: Fixture) -> None:
         self.inner = inner
         self.fixture = fixture
 
-    def complete(self, payload: dict) -> dict:
+    def complete(self, payload: dict[str, Any]) -> dict[str, Any]:
         t0 = time.perf_counter()
         resp = self.inner.complete(payload)
         self.fixture.exchanges.append({"request_sha": request_sha(payload), "seconds": round(time.perf_counter() - t0, 4), "response": resp})
@@ -150,18 +160,18 @@ class FixtureMismatch(ChatError):
 
 
 class ReplayChat:
-    def __init__(self, fixture: Fixture):
+    def __init__(self, fixture: Fixture) -> None:
         self.fixture = fixture
         self.i = 0
 
-    def complete(self, payload: dict) -> dict:
+    def complete(self, payload: dict[str, Any]) -> dict[str, Any]:
         if self.i >= len(self.fixture.exchanges):
             raise FixtureMismatch(f"fixture has only {len(self.fixture.exchanges)} exchanges")
         ex = self.fixture.exchanges[self.i]
         if ex["request_sha"] != request_sha(payload):
             raise FixtureMismatch(f"request {self.i} differs from the recorded one")
         self.i += 1
-        return ex["response"]
+        return cast(dict[str, Any], ex["response"])
 
     def check_used(self) -> None:
         """Raise if the loop stopped before it used every recorded exchange."""
@@ -169,16 +179,16 @@ class ReplayChat:
             raise FixtureMismatch(f"the loop used {self.i} of {len(self.fixture.exchanges)} recorded exchanges")
 
 
-def run_agent(task: Task, session: Session, chat, model: str, max_turns: int = 20, temperature: float = 0.0,
-              seed: int | None = None, max_tokens: int | None = None, system: str = SYSTEM) -> dict:
+def run_agent(task: Task, session: Session, chat: Chatter, model: str, max_turns: int = 20, temperature: float = 0.0,
+              seed: int | None = None, max_tokens: int | None = None, system: str = SYSTEM) -> dict[str, Any]:
     """Drive the session with a model until it stops calling tools. Returns token and turn counts."""
     tools = openai_tools(session.list_tools())
     tools_tokens = est_tokens(json.dumps(tools, separators=(",", ":")))
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": task.prompt}]
-    stats = {"turns": 0, "prompt_tokens": 0, "completion_tokens": 0, "tool_def_tokens": 0, "token_source": "provider",
-             "model_seconds": 0.0, "stop": "max_turns", "bad_tool_calls": 0}
+    messages: list[dict[str, Any]] = [{"role": "system", "content": system}, {"role": "user", "content": task.prompt}]
+    stats: dict[str, Any] = {"turns": 0, "prompt_tokens": 0, "completion_tokens": 0, "tool_def_tokens": 0, "token_source": "provider",
+                            "model_seconds": 0.0, "stop": "max_turns", "bad_tool_calls": 0}
     for _ in range(max_turns):
-        payload = {"model": model, "messages": messages, "tools": tools, "temperature": temperature}
+        payload: dict[str, Any] = {"model": model, "messages": messages, "tools": tools, "temperature": temperature}
         if seed is not None:  # added only when set, so the request hash of older fixtures does not change
             payload["seed"] = seed
         if max_tokens is not None:
