@@ -8,6 +8,7 @@ import platform
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 from . import __version__
 from .shapes import SHAPES
@@ -23,19 +24,19 @@ def _today() -> str:
     return time.strftime("%Y-%m-%d", time.gmtime())
 
 
-def _write_json(path: Path, data) -> None:
+def _write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=1, sort_keys=True) + "\n")
 
 
-def cmd_oracle(a) -> int:
+def cmd_oracle(a: argparse.Namespace) -> int:
     from .harness import run_episode
     from .sessions import open_session
     from .taskdesk.db import SEED
     from .taskdesk.server import TaskDeskServer
     from .tasks import TASKS
 
-    episodes = []
+    episodes: list[dict[str, Any]] = []
     with TaskDeskServer() as server:
         for shape in a.shapes:
             with open_session(shape, server.url, a.transport) as session:
@@ -55,7 +56,7 @@ def cmd_oracle(a) -> int:
     return 0 if good else 1
 
 
-def _tool_defs(shape: str, transport: str, url: str) -> list[dict]:
+def _tool_defs(shape: str, transport: str, url: str) -> list[dict[str, Any]]:
     from .sessions import open_session
 
     with open_session(shape, url, transport) as s:
@@ -63,11 +64,11 @@ def _tool_defs(shape: str, transport: str, url: str) -> list[dict]:
     return [{"name": t["name"], "description": t.get("description", ""), "inputSchema": t["inputSchema"]} for t in tools]
 
 
-def cmd_sizes(a) -> int:
+def cmd_sizes(a: argparse.Namespace) -> int:
     from .report import est
     from .taskdesk.server import TaskDeskServer
 
-    out = {"meta": {"date": _today(), "transport": a.transport, "measure": "compact JSON of name, description and inputSchema"}, "shapes": {}}
+    out: dict[str, Any] = {"meta": {"date": _today(), "transport": a.transport, "measure": "compact JSON of name, description and inputSchema"}, "shapes": {}}
     with TaskDeskServer() as server:
         for shape in sorted(SHAPES):
             defs = _tool_defs(shape, a.transport, server.url)
@@ -78,7 +79,7 @@ def cmd_sizes(a) -> int:
     return 0
 
 
-def cmd_export_tools(a) -> int:
+def cmd_export_tools(a: argparse.Namespace) -> int:
     from .taskdesk.server import TaskDeskServer
 
     out = Path(a.out)
@@ -91,7 +92,7 @@ def cmd_export_tools(a) -> int:
     return 0
 
 
-def cmd_scripted(a) -> int:
+def cmd_scripted(a: argparse.Namespace) -> int:
     from .agent import HttpChat
     from .fake_provider import FakeProvider, oracle_traces
     from .runner import RunConfig, run
@@ -113,7 +114,7 @@ def cmd_scripted(a) -> int:
     return 0 if state.counts()["done"] == len(state.items) else 1
 
 
-def cmd_record(a) -> int:
+def cmd_record(a: argparse.Namespace) -> int:
     from urllib.parse import urlsplit
 
     from .agent import HttpChat, ollama_digest
@@ -124,7 +125,7 @@ def cmd_record(a) -> int:
         raise SystemExit(2)
     from .apis import shape_keys, tasks
 
-    extra = {"task_ids": tuple(a.tasks) if a.tasks else tuple(tasks(a.api))}
+    extra: dict[str, Any] = {"task_ids": tuple(a.tasks) if a.tasks else tuple(tasks(a.api))}
     shapes = tuple(a.shapes) if a.shapes else (("A", "B", "C") if a.api == "taskdesk" else shape_keys(a.api))
     bad = [s for s in shapes if s not in shape_keys(a.api)]
     if bad:
@@ -140,7 +141,7 @@ def cmd_record(a) -> int:
     return 1 if state.counts()["failed"] else 0
 
 
-def cmd_replay(a) -> int:
+def cmd_replay(a: argparse.Namespace) -> int:
     """Replay a recorded run from its fixtures into a fresh state file and compare outcomes."""
     from .bundle import unpack_fixtures
     from .runner import RunConfig, run
@@ -182,7 +183,7 @@ def cmd_replay(a) -> int:
     return 0 if not diff else 1
 
 
-def cmd_report(a) -> int:
+def cmd_report(a: argparse.Namespace) -> int:
     from .report import full_report
 
     Path(a.out).write_text(full_report(_root()))
@@ -193,12 +194,12 @@ def cmd_report(a) -> int:
 GENERATED = ("README.md", "docs/rules.md", "docs/results.md")
 
 
-def cmd_readme(a) -> int:
+def cmd_readme(a: argparse.Namespace) -> int:
     from .report import fill, sections, stale
 
     secs = sections(_root())
     if a.check:
-        bad = []
+        bad: list[str] = []
         for name in GENERATED:
             path = _root() / name
             if path.exists():
@@ -218,7 +219,7 @@ def cmd_readme(a) -> int:
     return 0
 
 
-def cmd_demo(a) -> int:
+def cmd_demo(a: argparse.Namespace) -> int:
     from .harness import run_episode
     from .sessions import open_session
     from .taskdesk.server import TaskDeskServer
@@ -232,7 +233,7 @@ def cmd_demo(a) -> int:
                 ep = run_episode(server, s, task, shape, "oracle")
                 print(f"shape {shape}: {'PASS' if ep.passed else 'FAIL'}, {ep.tool_calls} tool calls, {ep.api_calls} API requests, "
                       f"{ep.arg_bytes + ep.result_bytes} bytes through the tools")
-                groups: list[list] = []
+                groups: list[list[Any]] = []
                 for c in s.log:
                     if groups and groups[-1][0] == c.name:
                         groups[-1][1] += 1
@@ -246,13 +247,13 @@ def cmd_demo(a) -> int:
     return 0
 
 
-def cmd_audit(a) -> int:
+def cmd_audit(a: argparse.Namespace) -> int:
     from .audit import main as audit_main
 
     return audit_main([a.spec, "--context", str(a.context), *(["--json"] if a.json else []), *(["--results", a.results] if a.results else [])])
 
 
-def cmd_export_openapi(a) -> int:
+def cmd_export_openapi(a: argparse.Namespace) -> int:
     from .taskdesk.spec import openapi_spec
 
     _write_json(Path(a.out), openapi_spec())
@@ -342,9 +343,9 @@ def build_parser() -> argparse.ArgumentParser:
     return p
 
 
-def main(argv=None) -> int:
+def main(argv: list[str] | None = None) -> int:
     a = build_parser().parse_args(argv)
-    return a.fn(a)
+    return int(a.fn(a))
 
 
 if __name__ == "__main__":
