@@ -12,8 +12,9 @@ import argparse
 import json
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
-from .openapi import SpecOp, ops_from_spec
+from .openapi import SpecOp, SpecParam, ops_from_spec
 
 DEFAULT_CONTEXT = 32768
 BUDGET_SHARE = 0.25
@@ -21,16 +22,16 @@ MANY_OPTIONAL = 5
 URL = "http://127.0.0.1:1"
 
 
-def _bytes(tools: list[dict]) -> int:
+def _bytes(tools: list[dict[str, Any]]) -> int:
     defs = [{"name": t["name"], "description": t.get("description", ""), "inputSchema": t["inputSchema"]} for t in tools]
     return len(json.dumps(defs, separators=(",", ":"), sort_keys=True).encode())
 
 
-def sizes(ops: tuple[SpecOp, ...], label: str = "the") -> dict[str, dict]:
+def sizes(ops: tuple[SpecOp, ...], label: str = "the") -> dict[str, dict[str, Any]]:
     from .report import est
     from .shapes.spec_shapes import SpecShapeA, SpecShapeC
 
-    out = {}
+    out: dict[str, dict[str, Any]] = {}
     for key, shape in (("A", SpecShapeA(URL, ops, label)), ("C", SpecShapeC(URL, ops, label, "api", "petstore"))):
         tools = shape.tools()
         n = _bytes(tools)
@@ -38,7 +39,7 @@ def sizes(ops: tuple[SpecOp, ...], label: str = "the") -> dict[str, dict]:
     return out
 
 
-def _type(schema) -> str:
+def _type(schema: Any) -> str:
     """The schema type, reading OpenAPI 3.1 type lists such as ["integer", "null"] as their non-null type."""
     t = schema.get("type") if isinstance(schema, dict) else None
     if isinstance(t, list):
@@ -46,11 +47,11 @@ def _type(schema) -> str:
     return str(t or "")
 
 
-def _id_param(op: SpecOp):
+def _id_param(op: SpecOp) -> SpecParam | None:
     return next((p for p in op.params if p.where == "path" and _type(p.schema) == "integer"), None)
 
 
-def _list_paths(spec: dict, ops: tuple[SpecOp, ...]) -> set[str]:
+def _list_paths(spec: dict[str, Any], ops: tuple[SpecOp, ...]) -> set[str]:
     """Paths of GET operations that return a list. Read from the 200 response schema when the spec gives one,
     otherwise every GET without a path parameter counts."""
     from .openapi import resolve
@@ -75,7 +76,7 @@ def _list_paths(spec: dict, ops: tuple[SpecOp, ...]) -> set[str]:
     return out
 
 
-def find_risks(ops: tuple[SpecOp, ...], tool_tokens: int, budget: int, spec: dict | None = None) -> list[dict]:
+def find_risks(ops: tuple[SpecOp, ...], tool_tokens: int, budget: int, spec: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     """Spec features tied to the failure tags of the real runs. Each risk: tag, title, operations, why."""
     risks = []
     lists = _list_paths(spec or {}, ops)
@@ -111,9 +112,9 @@ def find_risks(ops: tuple[SpecOp, ...], tool_tokens: int, budget: int, spec: dic
     return risks
 
 
-def evidence(root: Path) -> dict:
+def evidence(root: Path) -> dict[str, Any]:
     """Counts and pass rates from this repo's committed results, or empty values when they are missing."""
-    tags: Counter = Counter()
+    tags: Counter[str] = Counter()
     path = root / "results" / "taxonomy.json"
     if path.exists():
         try:
@@ -135,7 +136,7 @@ def evidence(root: Path) -> dict:
     return {"tags": dict(tags), "best_pass": best, "run_ids": run["run_ids"] if run else []}
 
 
-def suggest(size: dict[str, dict], budget: int, ev: dict) -> dict:
+def suggest(size: dict[str, dict[str, Any]], budget: int, ev: dict[str, Any]) -> dict[str, str]:
     a_tokens = size["A"]["est_tokens"]
     best = ev["best_pass"]
     if a_tokens > budget:
@@ -152,7 +153,7 @@ def suggest(size: dict[str, dict], budget: int, ev: dict) -> dict:
     return {"shape": top, "why": f"The tool list fits the budget. In this repo's real runs the best pass rate per shape was {rates}."}
 
 
-def audit(spec: dict, root: Path, context: int = DEFAULT_CONTEXT) -> dict:
+def audit(spec: dict[str, Any], root: Path, context: int = DEFAULT_CONTEXT) -> dict[str, Any]:
     ops = ops_from_spec(spec)
     if not ops:
         raise ValueError("the spec has no operations under paths")
@@ -167,7 +168,7 @@ def audit(spec: dict, root: Path, context: int = DEFAULT_CONTEXT) -> dict:
             "budget_tokens": budget, "sizes": size, "risks": risks, "suggestion": suggest(size, budget, ev), "evidence_runs": ev["run_ids"]}
 
 
-def render(r: dict) -> str:
+def render(r: dict[str, Any]) -> str:
     s = r["spec"]
     lines = [f"{s['title']} {s['version']}: {s['operations']} operations", "", "Tool list size (compact JSON, about bytes / 4 tokens):"]
     for k, v in r["sizes"].items():
