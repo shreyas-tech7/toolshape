@@ -8,16 +8,19 @@ import re
 import secrets
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
 from urllib.parse import parse_qs, unquote, urlsplit
 
+from ..openapi import SpecOp
 from . import OPS
 from .db import ApiError, PetDB
 
 MAX_BODY = 64 * 1024
-ROUTES = [(op, re.compile("^" + re.sub(r"\{(\w+)\}", r"(?P<\1>[^/]+)", op.path) + "$")) for op in OPS]
+ROUTES: list[tuple[SpecOp, re.Pattern[str]]] = [(op, re.compile("^" + re.sub(r"\{(\w+)\}", r"(?P<\1>[^/]+)", op.path) + "$"))
+                                                for op in OPS]
 
 
-def bind(op, path_args: dict, query: dict, body) -> dict:
+def bind(op: SpecOp, path_args: dict[str, str], query: dict[str, list[str]], body: Any) -> dict[str, Any]:
     raw = [p for p in op.params if p.where == "body_raw"]
     if raw:
         if body is None:
@@ -32,7 +35,7 @@ def bind(op, path_args: dict, query: dict, body) -> dict:
         raise ApiError(400, f"unknown parameter: {', '.join(sorted(extra))}")
     args = {}
     for p in op.params:
-        src = {"path": path_args, "query": query, "body": body}[p.where]
+        src: Any = {"path": path_args, "query": query, "body": body}[p.where]
         if src.get(p.name) is None:
             if p.required:
                 raise ApiError(400, f"missing required parameter {p.name}")
@@ -47,16 +50,23 @@ def bind(op, path_args: dict, query: dict, body) -> dict:
 class PetstoreServer:
     """Runs the Petstore mock on 127.0.0.1 in a background thread. Use as a context manager."""
 
-    def __init__(self):
+    db: PetDB
+    admin_token: str
+    httpd: ThreadingHTTPServer
+    host: str
+    port: int
+    url: str
+
+    def __init__(self) -> None:
         self.db = PetDB()
         self.admin_token = secrets.token_hex(16)
         server = self
 
         class Handler(BaseHTTPRequestHandler):
-            def log_message(self, *a):
+            def log_message(self, *a: Any) -> None:
                 pass
 
-            def _send(self, status, payload):
+            def _send(self, status: int, payload: Any) -> None:
                 data = json.dumps(payload).encode()
                 self.send_response(status)
                 self.send_header("Content-Type", "application/json")
@@ -64,7 +74,7 @@ class PetstoreServer:
                 self.end_headers()
                 self.wfile.write(data)
 
-            def _handle(self, method):
+            def _handle(self, method: str) -> None:
                 url = urlsplit(self.path)
                 try:
                     length = int(self.headers.get("Content-Length") or 0)
@@ -84,6 +94,7 @@ class PetstoreServer:
                     except json.JSONDecodeError:
                         raise ApiError(400, "body is not valid JSON") from None
                     query = dict(parse_qs(url.query).items())
+                    assert m is not None
                     args = bind(op, {k: unquote(v) for k, v in m.groupdict().items()}, query, body)
                     self._send(200, server.db.call(op.name, args))
                 except ApiError as e:
@@ -91,7 +102,7 @@ class PetstoreServer:
                 except TypeError as e:
                     self._send(400, {"error": str(e)})
 
-            def _admin(self, method, path):
+            def _admin(self, method: str, path: str) -> None:
                 if not secrets.compare_digest(self.headers.get("X-Admin-Token", ""), server.admin_token):
                     raise ApiError(403, "admin token required")
                 if method == "GET" and path == "/_admin/dump":
@@ -99,31 +110,33 @@ class PetstoreServer:
                     return self._send(200, {"data": {t: list(rows.values()) for t, rows in d.items()}, "calls": list(server.db.calls)})
                 raise ApiError(404, "no such admin route")
 
-            def do_GET(self):
+            def do_GET(self) -> None:
                 self._handle("GET")
 
-            def do_POST(self):
+            def do_POST(self) -> None:
                 self._handle("POST")
 
-            def do_PUT(self):
+            def do_PUT(self) -> None:
                 self._handle("PUT")
 
-            def do_DELETE(self):
+            def do_DELETE(self) -> None:
                 self._handle("DELETE")
 
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.httpd.daemon_threads = True
-        self.host, self.port = self.httpd.server_address[:2]
+        host = self.httpd.server_address[0]
+        self.host = host if isinstance(host, str) else host.decode()
+        self.port = self.httpd.server_address[1]
         self.url = f"http://{self.host}:{self.port}"
         self._thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
 
-    def __enter__(self):
+    def __enter__(self) -> PetstoreServer:
         self._thread.start()
         return self
 
-    def __exit__(self, *exc):
+    def __exit__(self, *exc: Any) -> None:
         self.httpd.shutdown()
         self.httpd.server_close()
 
-    def reset(self):
+    def reset(self) -> None:
         self.db.reset()

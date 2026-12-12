@@ -3,7 +3,13 @@ seed ("before") with plain code. No model writes or sees these checks."""
 
 from __future__ import annotations
 
+from collections.abc import Callable
+from typing import Any
+
 from ..tasks import ANY, Task, World, expect, new_rows
+
+Check = Callable[[World, World], list[str]]
+Touch = Callable[[World], dict[str, set[int]]]
 
 PREAMBLE = "The store sells pets in four categories: Dogs (id 1), Cats (id 2), Birds (id 3) and Fish (id 4)."
 SYSTEM = (
@@ -15,15 +21,15 @@ SYSTEM = (
 
 
 def pet_named(w: World, name: str) -> int:
-    return next(p["id"] for p in w["pets"].values() if p["name"] == name)
+    return int(next(p["id"] for p in w["pets"].values() if p["name"] == name))
 
 
 def user_named(w: World, username: str) -> int:
-    return next(u["id"] for u in w["users"].values() if u["username"] == username)
+    return int(next(u["id"] for u in w["users"].values() if u["username"] == username))
 
 
-def is_(table: str, row_id: int, **want):
-    def check(after, before):
+def is_(table: str, row_id: int, **want: Any) -> Check:
+    def check(after: World, before: World) -> list[str]:
         row = after[table].get(row_id)
         if row is None:
             return [f"{table} {row_id} is missing"]
@@ -31,20 +37,24 @@ def is_(table: str, row_id: int, **want):
     return check
 
 
-def gone(table: str, row_id: int):
-    return lambda after, before: expect(row_id not in after[table], f"{table} {row_id} still exists")
+def gone(table: str, row_id: int) -> Check:
+    def check(after: World, before: World) -> list[str]:
+        return expect(row_id not in after[table], f"{table} {row_id} still exists")
+    return check
 
 
-def both(*checks):
-    return lambda after, before: [m for c in checks for m in c(after, before)]
+def both(*checks: Check) -> Check:
+    def check(after: World, before: World) -> list[str]:
+        return [m for c in checks for m in c(after, before)]
+    return check
 
 
-def where(table: str, pred):
+def where(table: str, pred: Callable[[dict[str, Any]], bool]) -> Touch:
     return lambda before: {table: {i for i, r in before[table].items() if pred(r)}}
 
 
-def every(table: str, pred, **want):
-    def check(after, before):
+def every(table: str, pred: Callable[[dict[str, Any]], bool], **want: Any) -> Check:
+    def check(after: World, before: World) -> list[str]:
         out = []
         for i in sorted(i for i, r in before[table].items() if pred(r)):
             out += is_(table, i, **want)(after, before)
@@ -52,14 +62,14 @@ def every(table: str, pred, **want):
     return check
 
 
-def all_gone(table: str, pred):
-    def check(after, before):
+def all_gone(table: str, pred: Callable[[dict[str, Any]], bool]) -> Check:
+    def check(after: World, before: World) -> list[str]:
         return [f"{table} {i} still exists" for i in sorted(i for i, r in before[table].items() if pred(r)) if i in after[table]]
     return check
 
 
-def one_new(table: str, **want):
-    def check(after, before):
+def one_new(table: str, **want: Any) -> Check:
+    def check(after: World, before: World) -> list[str]:
         rows = new_rows(after, before, table)
         if len(rows) != 1:
             return [f"expected exactly one new {table[:-1]}, found {len(rows)}"]
@@ -67,8 +77,8 @@ def one_new(table: str, **want):
     return check
 
 
-def new_users(*specs):
-    def check(after, before):
+def new_users(*specs: dict[str, Any]) -> Check:
+    def check(after: World, before: World) -> list[str]:
         rows = {r["username"]: r for r in new_rows(after, before, "users")}
         out = expect(len(rows) == len(specs), f"expected {len(specs)} new users, found {len(rows)}")
         for spec in specs:
@@ -81,8 +91,8 @@ def new_users(*specs):
     return check
 
 
-def tag_added(pet_id: int, tag: str):
-    def check(after, before):
+def tag_added(pet_id: int, tag: str) -> Check:
+    def check(after: World, before: World) -> list[str]:
         row = after["pets"].get(pet_id)
         if row is None:
             return [f"pet {pet_id} is missing"]
@@ -93,17 +103,17 @@ def tag_added(pet_id: int, tag: str):
     return check
 
 
-def only(table: str, *ids):
+def only(table: str, *ids: int) -> Touch:
     return lambda before: {table: set(ids)}
 
 
-def _available(w):
-    return sum(p["status"] == "available" for p in w["pets"].values())
+def _available(w: World) -> int:
+    return int(sum(p["status"] == "available" for p in w["pets"].values()))
 
 
-def _biggest_live_order(w):
+def _biggest_live_order(w: World) -> int:
     live = [o for o in w["orders"].values() if o["petId"] in w["pets"]]
-    return max(live, key=lambda o: (o["quantity"], -o["id"]))["id"]
+    return int(max(live, key=lambda o: (o["quantity"], -o["id"]))["id"])
 
 
 STATUS = {"pets": {"status": None}}
@@ -129,7 +139,8 @@ TASKS: list[Task] = [
       one_new("pets", name="Shadow", category={"id": 2, "name": "Cats"}, status="available", photoUrls=["https://img.petstore.test/shadow.jpg"]),
       create=("pets",)),
     T("p12", "multi", "Bella was sold through order 13. Mark Bella as sold and delete order 13.",
-      both(is_("pets", 12, status="sold"), gone("orders", 13)), lambda b: {"pets": {12}, "orders": {13}}, (), {"pets": {"status": None}, "orders": ANY}),
+      both(is_("pets", 12, status="sold"), gone("orders", 13)), lambda b: {"pets": {12}, "orders": {13}}, (),
+      {"pets": {"status": None}, "orders": ANY}),
     T("p13", "multi", "Create a user with username fpatel, first name Farah, last name Patel and email farah@petstore.test.",
       new_users({"username": "fpatel", "firstName": "Farah", "lastName": "Patel", "email": "farah@petstore.test"}), create=("users",)),
     T("p14", "multi", "Rename the fish Dory to Marlin and mark it pending.", is_("pets", 22, name="Marlin", status="pending"), only("pets", 22), (),
