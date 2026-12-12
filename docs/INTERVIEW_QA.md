@@ -62,6 +62,34 @@ When a provider returns a usage field, the loop uses it and marks the episode as
 
 No number is typed into it. `toolcut readme` writes each table from a results file between markers, `toolcut readme --check` fails when they differ, and CI runs the check. `tests/test_readme_sync.py` edits a number by hand and confirms the check catches it.
 
+## What do the real model runs show?
+
+Three small open models ran over MCP in GitHub Actions on 2026-12-08, on the same tasks and seeds. The best pass rate was shape D with `qwen2.5:7b` at 60 per cent and the worst was shape C with `qwen2.5:3b` at 0 per cent. Every rate carries a Wilson interval over tasks, and the per model table is in `results/record/full-1/` and `results/record/full-2/`.
+
+## Which shape won on success, and which on tokens?
+
+They differ. Shape D won on pass rate for every model. Shape C won on tokens, because its tool list is 1,136 bytes against 8,265 for shape A, about 86 per cent smaller (`results/tool_sizes.json`). Shape C also failed most tasks, so part of its saving is the cost of stopping early, not of doing the same work for less. The paired table that shows both sides is written from the same runs by `src/toolcut/report.py`.
+
+## What does the outside check say?
+
+Shape C's tool list is 86.3 per cent smaller than shape A's here. Cloudflare reports a reduction of at least 99.9 per cent on an API with over 2,500 endpoints, and AIMultiple reports 78.5 per cent fewer input tokens with GPT-4.1. The direction matches and the size does not. The reason the repo gives is scale plus the low pass rate of these models on shape C. Every outside number, its link and its date is in `results/outside_check.json`.
+
+## What does the failure taxonomy say about tool design?
+
+Of the 720 failed episodes in `results/taxonomy.json`, 270 first failed on a refused argument value and 106 on an invented argument or field. Shape C contributed 238 failures, shape A 193, shape B 156 and shape D 133. The reading is that names and types of arguments matter more than the size of the tool list for a small model, which is why shape D gives one job per tool and lists the valid arguments in its errors.
+
+## What was the hardest bug of this run?
+
+A replay that passed on one Python version and drifted on another. Three of 720 items differed on Python 3.13 because two pieces of Python text reached the model: a wrapper function's qualified name inside shape C, and a hint that 3.13 adds to a wrong keyword error. Both are now pinned in `src/toolcut/sandbox.py` and `src/toolcut/shapes/base.py`, and every committed run replays with 0 differences on 3.11 and 3.13. The rule the bug taught is that anything the model sees is part of the record.
+
+## What does `toolcut audit` tell a team before they ship an MCP server?
+
+It reads any OpenAPI 3 spec and prints the tool list size of shapes A and C, the spec features that drew failures in this repo's real runs, and a suggested shape. Each risk names the taxonomy tag it comes from and that tag's count, so a risk is a pointer to evidence and not a prediction. It is tested on both APIs in `tests/test_audit.py`.
+
+## What did the second API show?
+
+The Swagger Petstore run `pet-2` is the one out of sample check in the repo. No shape was designed from that spec, and shapes A and C are generated from it. Shape C did better there for the largest model than on TaskDesk, and its interval for that model still includes 0, so the repo says that it cannot tell the two shapes apart on that API. The tasks and their checks are in `src/toolcut/petstore/tasks.py`.
+
 ## What would you do next?
 
 Record a run with a real free model in all three shapes, then a second model to see whether the ranking holds. After that, add a fourth shape that loads tool definitions on demand, and grow the API to see how the gap changes with size.
