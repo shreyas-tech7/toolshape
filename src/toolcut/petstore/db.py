@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import itertools
+from typing import Any
 
 CATEGORIES = {1: "Dogs", 2: "Cats", 3: "Birds", 4: "Fish"}
 STATUSES = ("available", "pending", "sold")
@@ -36,55 +37,64 @@ _USERS = [
 ]
 
 
-def seed() -> dict[str, dict[int, dict]]:
-    pets = {i: {"id": i, "name": n, "category": {"id": c, "name": CATEGORIES[c]}, "photoUrls": [f"https://img.petstore.test/{i}.jpg"],
-                "tags": [{"id": _TAG_IDS[t], "name": t} for t in tags], "status": s} for i, n, c, s, tags in _PETS}
-    orders = {i: {"id": i, "petId": p, "quantity": q, "shipDate": d, "status": s, "complete": c} for i, p, q, d, s, c in _ORDERS}
-    users = {i: {"id": i, "username": u, "firstName": f, "lastName": la, "email": e, "password": "12345", "phone": ph, "userStatus": st}
-             for i, u, f, la, e, ph, st in _USERS}
+Row = dict[str, Any]
+Table = dict[int, Row]
+Data = dict[str, Table]
+
+
+def seed() -> Data:
+    pets: Table = {i: {"id": i, "name": n, "category": {"id": c, "name": CATEGORIES[c]}, "photoUrls": [f"https://img.petstore.test/{i}.jpg"],
+                       "tags": [{"id": _TAG_IDS[t], "name": t} for t in tags], "status": s} for i, n, c, s, tags in _PETS}
+    orders: Table = {i: {"id": i, "petId": p, "quantity": q, "shipDate": d, "status": s, "complete": c} for i, p, q, d, s, c in _ORDERS}
+    users: Table = {i: {"id": i, "username": u, "firstName": f, "lastName": la, "email": e, "password": "12345", "phone": ph,
+                        "userStatus": st} for i, u, f, la, e, ph, st in _USERS}
     return {"pets": pets, "orders": orders, "users": users}
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, message: str):
+    def __init__(self, status: int, message: str) -> None:
         super().__init__(message)
         self.status = status
         self.message = message
 
 
-def _int(name, v):
-    if isinstance(v, bool) or not isinstance(v, int):
-        try:
-            return int(str(v))
-        except ValueError:
-            raise ApiError(400, f"{name} must be an integer") from None
-    return v
+def _int(name: str, v: Any) -> int:
+    if isinstance(v, int) and not isinstance(v, bool):
+        return v
+    try:
+        return int(str(v))
+    except ValueError:
+        raise ApiError(400, f"{name} must be an integer") from None
 
 
 class PetDB:
-    def __init__(self):
+    data: Data
+    calls: list[str]
+    next_id: itertools.count[int]
+
+    def __init__(self) -> None:
         self.reset()
 
-    def reset(self):
+    def reset(self) -> None:
         self.data = seed()
-        self.calls: list[str] = []
+        self.calls = []
         self.next_id = itertools.count(100)
 
-    def dump(self) -> dict:
+    def dump(self) -> Data:
         return copy.deepcopy(self.data)
 
-    def call(self, name: str, args: dict):
+    def call(self, name: str, args: dict[str, Any]) -> Any:
         self.calls.append(name)
         return getattr(self, name)(**args)
 
     # pets
-    def _pet(self, petId):
+    def _pet(self, petId: Any) -> Row:
         pet = self.data["pets"].get(_int("petId", petId))
         if pet is None:
             raise ApiError(404, f"pet {petId} not found")
         return pet
 
-    def _check_pet(self, body: dict) -> dict:
+    def _check_pet(self, body: dict[str, Any]) -> Row:
         if not isinstance(body.get("name"), str) or not body["name"].strip():
             raise ApiError(400, "name is required and must be a string")
         if not isinstance(body.get("photoUrls"), list):
@@ -104,7 +114,7 @@ class PetDB:
         return {"name": body["name"], "category": cat, "photoUrls": [str(u) for u in body["photoUrls"]], "tags": tags,
                 "status": body.get("status")}
 
-    def addPet(self, **body):
+    def addPet(self, **body: Any) -> Row:
         fields = self._check_pet(body)
         pid = _int("id", body["id"]) if body.get("id") is not None else next(self.next_id)
         if pid in self.data["pets"]:
@@ -112,28 +122,28 @@ class PetDB:
         self.data["pets"][pid] = {"id": pid, **fields}
         return self.data["pets"][pid]
 
-    def updatePet(self, **body):
+    def updatePet(self, **body: Any) -> Row:
         if body.get("id") is None:
             raise ApiError(400, "id is required to update a pet")
         pet = self._pet(body["id"])
         pet.update(self._check_pet(body))
         return pet
 
-    def findPetsByStatus(self, status):
+    def findPetsByStatus(self, status: Any) -> list[Row]:
         wanted = [s.strip() for s in str(status).split(",") if s.strip()]
         bad = [s for s in wanted if s not in STATUSES]
         if bad or not wanted:
             raise ApiError(400, f"status must be one or more of {', '.join(STATUSES)}")
         return [p for _, p in sorted(self.data["pets"].items()) if p["status"] in wanted]
 
-    def findPetsByTags(self, tags=None):
+    def findPetsByTags(self, tags: Any = None) -> list[Row]:
         wanted = {t.strip() for item in (tags or []) for t in str(item).split(",") if t.strip()}
         return [p for _, p in sorted(self.data["pets"].items()) if wanted & {t["name"] for t in p["tags"]}]
 
-    def getPetById(self, petId):
+    def getPetById(self, petId: Any) -> Row:
         return self._pet(petId)
 
-    def updatePetWithForm(self, petId, name=None, status=None):
+    def updatePetWithForm(self, petId: Any, name: Any = None, status: Any = None) -> Row:
         pet = self._pet(petId)
         if status is not None and status not in STATUSES:
             raise ApiError(400, f"status must be one of {', '.join(STATUSES)}")
@@ -143,24 +153,24 @@ class PetDB:
             pet["status"] = status
         return pet
 
-    def deletePet(self, petId):
+    def deletePet(self, petId: Any) -> Row:
         self._pet(petId)
         del self.data["pets"][_int("petId", petId)]
         return {"message": f"pet {petId} deleted"}
 
-    def uploadFile(self, petId, additionalMetadata=None):
+    def uploadFile(self, petId: Any, additionalMetadata: Any = None) -> Row:
         self._pet(petId)
         return {"code": 200, "type": "unknown", "message": f"no file sent for pet {petId}"}
 
     # store
-    def getInventory(self):
+    def getInventory(self) -> dict[str, int]:
         out: dict[str, int] = {}
         for p in self.data["pets"].values():
             if p["status"]:
                 out[p["status"]] = out.get(p["status"], 0) + 1
         return out
 
-    def placeOrder(self, **body):
+    def placeOrder(self, **body: Any) -> Row:
         pet_id = _int("petId", body.get("petId")) if body.get("petId") is not None else None
         if pet_id is None:
             raise ApiError(400, "petId is required")
@@ -178,28 +188,28 @@ class PetDB:
                                     "status": status, "complete": bool(body.get("complete", False))}
         return self.data["orders"][oid]
 
-    def _order(self, orderId):
+    def _order(self, orderId: Any) -> Row:
         o = self.data["orders"].get(_int("orderId", orderId))
         if o is None:
             raise ApiError(404, f"order {orderId} not found")
         return o
 
-    def getOrderById(self, orderId):
+    def getOrderById(self, orderId: Any) -> Row:
         return self._order(orderId)
 
-    def deleteOrder(self, orderId):
+    def deleteOrder(self, orderId: Any) -> Row:
         self._order(orderId)
         del self.data["orders"][_int("orderId", orderId)]
         return {"message": f"order {orderId} deleted"}
 
     # users
-    def _user(self, username):
+    def _user(self, username: Any) -> Row:
         hit = next((u for u in self.data["users"].values() if u["username"] == username), None)
         if hit is None:
             raise ApiError(404, f"user {username} not found")
         return hit
 
-    def _check_user(self, body: dict) -> dict:
+    def _check_user(self, body: dict[str, Any]) -> Row:
         if not isinstance(body.get("username"), str) or not body["username"].strip():
             raise ApiError(400, "username is required")
         keys = ("firstName", "lastName", "email", "password", "phone")
@@ -207,7 +217,7 @@ class PetDB:
         out["userStatus"] = _int("userStatus", body.get("userStatus", 0) or 0)
         return out
 
-    def createUser(self, **body):
+    def createUser(self, **body: Any) -> Row:
         fields = self._check_user(body)
         if any(u["username"] == body["username"] for u in self.data["users"].values()):
             raise ApiError(400, f"username {body['username']} is taken")
@@ -217,25 +227,25 @@ class PetDB:
         self.data["users"][uid] = {"id": uid, "username": body["username"], **fields}
         return self.data["users"][uid]
 
-    def createUsersWithListInput(self, body):
+    def createUsersWithListInput(self, body: Any) -> Any:
         if not isinstance(body, list) or not body:
             raise ApiError(400, "body must be a non-empty list of users")
         made = [self.createUser(**u) for u in body]
         return made[-1]
 
-    def loginUser(self, username=None, password=None):
+    def loginUser(self, username: Any = None, password: Any = None) -> str:
         u = self._user(username)
         if u["password"] != password:
             raise ApiError(400, "invalid username or password")
         return f"logged in user session:{u['id']}"
 
-    def logoutUser(self):
+    def logoutUser(self) -> str:
         return "User logged out"
 
-    def getUserByName(self, username):
+    def getUserByName(self, username: Any) -> Row:
         return self._user(username)
 
-    def updateUser(self, username, **body):
+    def updateUser(self, username: Any, **body: Any) -> Row:
         u = self._user(username)
         body.setdefault("username", username)
         fields = self._check_user(body)
@@ -244,7 +254,7 @@ class PetDB:
         u.update({"username": body["username"], **{k: v for k, v in fields.items() if body.get(k) is not None or k == "userStatus" and "userStatus" in body}})
         return u
 
-    def deleteUser(self, username):
+    def deleteUser(self, username: Any) -> Row:
         u = self._user(username)
         del self.data["users"][u["id"]]
         return {"message": f"user {username} deleted"}
