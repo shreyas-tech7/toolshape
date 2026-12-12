@@ -33,7 +33,7 @@ def run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
 
 def main() -> int:
     COV.parent.mkdir(parents=True, exist_ok=True)
-    tests = run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
+    tests = run([sys.executable, "-m", "pytest", "-p", "no:cacheprovider",
                  "--cov=src/toolcut", f"--cov-report=json:{COV}"])
     passed = int(re.search(r"(\d+) passed", tests.stdout).group(1))
     failed = int(re.search(r"(\d+) failed", tests.stdout).group(1)) if " failed" in tests.stdout else 0
