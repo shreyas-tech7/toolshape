@@ -1,4 +1,7 @@
 # ruff: noqa: F821
+# mypy: ignore-errors
+# The text of this module is sent into the run_code sandbox by toolcut.oracle, so it has no imports and no
+# annotations. oracle.py execs it and treats the result as Any.
 """The oracle's helper layer over the typed client. It uses the global `taskdesk`.
 
 This file is plain, sandbox-safe Python (no names that start with _, no imports), because

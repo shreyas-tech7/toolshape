@@ -1,0 +1,164 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "394397bc1164babc835a6ae5e2c210b58be44d030780865b558b5ddca7aebfd3",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"name\": \"Ravi Patel\", \"email\": \"ravi.patel@taskdesk.test\"}",
+          "name": "create_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-284",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 53,
+     "prompt_tokens": 2210
+    }
+   },
+   "seconds": 0.0105
+  },
+  {
+   "request_sha": "1e760fb247cc9acf9e8f5c93a113702d2acc325899c05cd172ef6f6c98400c47",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Data Platform\"}",
+          "name": "get_project"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-285",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 44,
+     "prompt_tokens": 2306
+    }
+   },
+   "seconds": 0.0074
+  },
+  {
+   "request_sha": "a4b8e530d8cadc0cf906465d9607d93f6a5a97a43d6b61560e7bf10320e1d66f",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 5, \"user\": 11}",
+          "name": "add_project_member"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-286",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 46,
+     "prompt_tokens": 2404
+    }
+   },
+   "seconds": 0.009
+  },
+  {
+   "request_sha": "d5a5bdb81ec2ae62376d0bbab80b30f171d1d9177bc16f3ce94c6079e2818a25",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [21], \"assignee\": 11}",
+          "name": "update_tasks"
+         },
+         "id": "call_3",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-287",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 46,
+     "prompt_tokens": 2504
+    }
+   },
+   "seconds": 0.0077
+  },
+  {
+   "request_sha": "2d1d45ce429597fcab868d3618807d187b185db13be324aa023513051e315d4f",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-288",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2626
+    }
+   },
+   "seconds": 0.0102
+  }
+ ],
+ "meta": {
+  "key": "t40|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

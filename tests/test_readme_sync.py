@@ -13,7 +13,9 @@ ROOT = Path(".")
 def _copy(tmp_path):
     dest = tmp_path / "repo"
     dest.mkdir()
-    shutil.copy("README.md", dest / "README.md")
+    (dest / "docs").mkdir()
+    for name in ("README.md", "docs/rules.md", "docs/results.md"):
+        shutil.copy(name, dest / name)
     shutil.copytree("results", dest / "results")
     (dest / "runs" / "scripted").mkdir(parents=True)
     shutil.copy("runs/scripted/state.json", dest / "runs/scripted/state.json")
@@ -25,7 +27,10 @@ def test_readme_matches_results():
 
 
 def test_every_section_has_a_block():
-    text = Path("README.md").read_text()
+    """Each generated section has its block in the README or another file `toolcut readme` writes (docs/rules.md)."""
+    from toolcut.cli import GENERATED
+
+    text = "".join(Path(f).read_text() for f in GENERATED)
     for name in sections(ROOT):
         if name != "per_task":
             assert START.format(name) in text, name
@@ -60,3 +65,10 @@ def test_model_block_says_blocked_without_a_model_run(tmp_path):
     from toolcut.report import model_status
 
     assert "No run with a real model yet" in model_status(tmp_path)
+
+
+def test_missing_generated_file_fails_the_check(tmp_path, monkeypatch):
+    repo = _copy(tmp_path)
+    (repo / "docs/results.md").unlink()
+    monkeypatch.setattr("toolcut.cli.ROOT", repo)
+    assert main(["readme", "--check"]) == 1

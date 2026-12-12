@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>toolcut transcript viewer</title>
+<style>
+  :root {
+    --bg: #fafaf8; --panel: #ffffff; --ink: #1d1d1b; --muted: #6b6b66; --line: #e2e1dc;
+    --pass: #1f7a4d; --fail: #b3382c; --call: #f1f0ea; --err: #fbecea; --accent: #2f5fa7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #161615; --panel: #1f1f1d; --ink: #ecebe6; --muted: #a09f98; --line: #34332f;
+            --pass: #5cc290; --fail: #ec7b6e; --call: #2a2a27; --err: #3a2523; --accent: #8fb3ec; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 20px 16px 8px; max-width: 1400px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 12px; color: var(--muted); max-width: 70ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; padding: 0 16px 12px; max-width: 1400px; margin: 0 auto; }
+  label { display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 4px; }
+  select { font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); max-width: 90vw; }
+  #prompt { max-width: 1400px; margin: 0 auto 12px; padding: 0 16px; }
+  #prompt div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; padding: 0 16px 32px; max-width: 1400px; margin: 0 auto; }
+  .col { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-width: 0; display: flex; flex-direction: column; }
+  .col h2 { font-size: 14px; margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 8px; }
+  .badge { font-weight: 600; }
+  .badge.pass { color: var(--pass); } .badge.fail { color: var(--fail); }
+  .stats { font-size: 12px; color: var(--muted); padding: 6px 12px; border-bottom: 1px solid var(--line); }
+  .msgs { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { font-size: 13px; }
+  .role { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  pre { margin: 2px 0 0; white-space: pre-wrap; word-break: break-word; font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--call); padding: 6px 8px; border-radius: 6px; }
+  .tool.error pre { background: var(--err); }
+  .reasons { font-size: 12px; color: var(--fail); padding: 0 12px 10px; }
+  .empty { color: var(--muted); padding: 12px; font-size: 13px; }
+  footer { max-width: 1400px; margin: 0 auto; padding: 0 16px 24px; color: var(--muted); font-size: 12px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>One task, every shape</h1>
+  <p class="lead">Real transcripts from the committed record runs, replayed offline. Pick a model and a task to see how each tool shape went. Tool results and model text are shown as plain text.</p>
+</header>
+<div class="controls">
+  <label>Model <select id="model"></select></label>
+  <label>Task <select id="task"></select></label>
+</div>
+<div id="prompt"></div>
+<div class="grid" id="grid"><div class="empty">Loading transcripts...</div></div>
+<footer id="foot"></footer>
+<script>
+(function () {
+  "use strict";
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function remember(key, value) { try { localStorage.setItem("toolcut-viewer-" + key, value); } catch (e) { /* storage may be blocked */ } }
+  function recall(key) { try { return localStorage.getItem("toolcut-viewer-" + key); } catch (e) { return null; } }
+
+  fetch("data.json").then(function (r) { return r.json(); }).then(function (data) {
+    var modelSel = document.getElementById("model"), taskSel = document.getElementById("task");
+    data.meta.models.forEach(function (m) { modelSel.appendChild(el("option", null, m)).value = m; });
+    data.tasks.forEach(function (t) { taskSel.appendChild(el("option", null, t.id + " (" + t.category + ")")).value = t.id; });
+    var params = new URLSearchParams(location.hash.slice(1));
+    var m0 = params.get("model") || recall("model"), t0 = params.get("task") || recall("task");
+    if (m0 && data.meta.models.indexOf(m0) >= 0) modelSel.value = m0;
+    if (t0 && data.tasks.some(function (t) { return t.id === t0; })) taskSel.value = t0;
+    document.getElementById("foot").textContent = "Runs " + data.meta.run_ids.join(" and ") + ", seed " + data.meta.seed + ". " + data.meta.note +
+      " Made by " + data.meta.made_by + ".";
+
+    function render() {
+      var model = modelSel.value, taskId = taskSel.value;
+      remember("model", model); remember("task", taskId);
+      history.replaceState(null, "", "#model=" + encodeURIComponent(model) + "&task=" + encodeURIComponent(taskId));
+      var task = data.tasks.filter(function (t) { return t.id === taskId; })[0];
+      var prompt = document.getElementById("prompt");
+      prompt.replaceChildren(el("div", null, task.prompt));
+      var grid = document.getElementById("grid");
+      grid.replaceChildren();
+      Object.keys(data.shapes).forEach(function (shape) {
+        var col = el("section", "col");
+        var ep = ((data.episodes[model] || {})[taskId] || {})[shape];
+        var h = el("h2");
+        h.appendChild(el("span", null, data.shapes[shape]));
+        if (ep) h.appendChild(el("span", "badge " + (ep.passed ? "pass" : "fail"), ep.passed ? "pass" : "fail"));
+        col.appendChild(h);
+        if (!ep) { col.appendChild(el("div", "empty", "No episode for this cell.")); grid.appendChild(col); return; }
+        col.appendChild(el("div", "stats", ep.tool_calls + " tool calls, " + (ep.input_tokens == null ? "?" : ep.input_tokens.toLocaleString()) +
+          " input tokens, run " + ep.run));
+        if (!ep.passed && ep.reasons.length) col.appendChild(el("div", "reasons", ep.reasons.join(" | ")));
+        var msgs = el("div", "msgs");
+        ep.messages.forEach(function (m) {
+          if (m.role === "user") return;
+          var box = el("div", "msg " + m.role + (m.error ? " error" : ""));
+          box.appendChild(el("div", "role", m.role === "tool" ? (m.error ? "tool result (error)" : "tool result") : "model"));
+          if (m.text) box.appendChild(el("pre", null, m.text));
+          (m.calls || []).forEach(function (c) { box.appendChild(el("pre", null, c.name + "(" + c.args + ")")); });
+          if (!m.text && !(m.calls || []).length) box.appendChild(el("pre", null, "(empty reply)"));
+          msgs.appendChild(box);
+        });
+        col.appendChild(msgs);
+        grid.appendChild(col);
+      });
+    }
+    modelSel.addEventListener("change", render);
+    taskSel.addEventListener("change", render);
+    render();
+  }).catch(function (e) {
+    document.getElementById("grid").replaceChildren(el("div", "empty", "Could not load data.json: " + e));
+  });
+})();
+</script>
+</body>
+</html>

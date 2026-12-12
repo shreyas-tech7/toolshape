@@ -7,7 +7,7 @@ import pytest
 from toolcut.sessions import InProcessSession, McpSession
 
 
-@pytest.mark.parametrize("shape_key", ["A", "B", "C"])
+@pytest.mark.parametrize("shape_key", ["A", "B", "C", "D"])
 def test_mcp_tool_list_matches_in_process(api, shape_key):
     with McpSession(shape_key, api.url) as m:
         mcp_tools = m.list_tools()
@@ -43,7 +43,7 @@ def test_server_accepts_only_local_api_urls():
         assert not is_local_url(bad), bad
 
 
-@pytest.mark.parametrize("shape_key", ["A", "B", "C"])
+@pytest.mark.parametrize("shape_key", ["A", "B", "C", "D"])
 def test_mcp_tool_list_bytes_match_the_results_file_and_the_readme(api, shape_key):
     """The bytes the README quotes are the bytes a real MCP client reads from the server."""
     from pathlib import Path

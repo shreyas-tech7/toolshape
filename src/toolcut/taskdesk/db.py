@@ -9,6 +9,7 @@ import copy
 import random
 import re
 import threading
+from typing import Any
 
 from .ops import OPS_BY_NAME, PAGE_SIZE, PRIORITIES, ROLES, STATUSES
 
@@ -51,20 +52,20 @@ COMMENTS = [
 ]
 
 
-def seed_data(seed: int = SEED) -> dict:
+def seed_data(seed: int = SEED) -> dict[str, dict[int, dict[str, Any]]]:
     rng = random.Random(seed)  # noqa: S311 - seeded, for statistics or synthetic data
-    users = {}
+    users: dict[int, dict[str, Any]] = {}
     for i, (name, role) in enumerate(USERS, start=1):
         first, last = name.lower().split()
         users[i] = {"id": i, "name": name, "email": f"{first}.{last}@taskdesk.test", "role": role, "active": True}
     users[10]["active"] = False  # Omar Said left
-    projects = {}
+    projects: dict[int, dict[str, Any]] = {}
     for i, (name, desc, owner) in enumerate(PROJECTS, start=1):
         others = rng.sample([u for u in range(1, 10) if u != owner], 4)
         projects[i] = {"id": i, "name": name, "description": desc, "status": "active", "owner_id": owner,
                        "members": sorted({owner, *others})}
     projects[6]["status"] = "archived"
-    tasks = {}
+    tasks: dict[int, dict[str, Any]] = {}
     for i in range(1, 73):
         pid = rng.choice([1, 1, 2, 2, 3, 4, 4, 5, 5, 6])
         members = projects[pid]["members"]
@@ -76,7 +77,7 @@ def seed_data(seed: int = SEED) -> dict:
             "assignee_id": assignee, "due": due, "labels": sorted(rng.sample(LABELS, rng.choice([0, 1, 1, 2]))),
             "created_at": "2026-01-10", "updated_at": "2026-01-10",
         }
-    comments = {}
+    comments: dict[int, dict[str, Any]] = {}
     for i in range(1, 51):
         tid = rng.randint(1, 72)
         author = rng.choice(projects[tasks[tid]["project_id"]]["members"])
@@ -87,6 +88,9 @@ def seed_data(seed: int = SEED) -> dict:
 class DB:
     """The store. All operation methods are named op_<operation name>."""
 
+    data: dict[str, dict[int, dict[str, Any]]]
+    calls: list[str]
+
     def __init__(self, seed: int = SEED):
         self.lock = threading.Lock()
         self.reset(seed)
@@ -95,10 +99,11 @@ class DB:
         self.data = seed_data(seed)
         self.calls: list[str] = []
 
-    def dump(self) -> dict:
+    def dump(self) -> dict[str, dict[int, dict[str, Any]]]:
         return copy.deepcopy(self.data)
 
-    def call(self, name: str, args: dict) -> object:
+    def call(self, name: str, args: dict[str, Any]) -> Any:
+        """Run one operation by name. The dispatch is built from the names, so this returns Any."""
         if name not in OPS_BY_NAME:
             raise ApiError(404, f"unknown operation {name}")
         with self.lock:
@@ -106,7 +111,7 @@ class DB:
             return copy.deepcopy(getattr(self, "op_" + name)(**args))
 
     # helpers
-    def _get(self, table: str, key, what: str) -> dict:
+    def _get(self, table: str, key: Any, what: str) -> dict[str, Any]:
         try:
             row = self.data[table].get(int(key))
         except (TypeError, ValueError):
@@ -119,7 +124,7 @@ class DB:
         return max(self.data[table], default=0) + 1
 
     @staticmethod
-    def _page(items: list, page) -> dict:
+    def _page(items: list[Any], page: Any) -> dict[str, Any]:
         page = int(page or 1)
         if page < 1:
             raise ApiError(400, "page must be 1 or more")
@@ -129,16 +134,16 @@ class DB:
         return {"items": chunk, "page": page, "total": len(items), "next_page": page + 1 if more else None}
 
     @staticmethod
-    def _check(value, allowed, field):
+    def _check(value: Any, allowed: list[str], field: str) -> None:
         if value is not None and value not in allowed:
             raise ApiError(400, f"{field} must be one of {', '.join(allowed)}")
 
     @staticmethod
-    def _check_date(value, field="due"):
+    def _check_date(value: Any, field: str = "due") -> None:
         if value is not None and not (isinstance(value, str) and _DATE.match(value)):
             raise ApiError(400, f"{field} must be YYYY-MM-DD")
 
-    def _assignable(self, project: dict, user_id) -> None:
+    def _assignable(self, project: dict[str, Any], user_id: Any) -> None:
         if user_id is None:
             return
         user = self._get("users", user_id, "user")
@@ -148,16 +153,16 @@ class DB:
             raise ApiError(400, f"user {user_id} is not a member of project {project['id']}")
 
     # users
-    def op_list_users(self, active=None):
+    def op_list_users(self, active: Any = None) -> dict[str, Any]:
         rows = list(self.data["users"].values())
         if active is not None:
             rows = [u for u in rows if u["active"] == bool(active)]
         return {"items": rows}
 
-    def op_get_user(self, user_id):
+    def op_get_user(self, user_id: Any) -> dict[str, Any]:
         return self._get("users", user_id, "user")
 
-    def op_create_user(self, name, email, role=None):
+    def op_create_user(self, name: Any, email: Any, role: Any = None) -> dict[str, Any]:
         self._check(role, ROLES, "role")
         if any(u["email"].lower() == str(email).lower() for u in self.data["users"].values()):
             raise ApiError(409, f"email {email} is already used")
@@ -165,7 +170,7 @@ class DB:
         self.data["users"][uid] = {"id": uid, "name": name, "email": email, "role": role or "member", "active": True}
         return self.data["users"][uid]
 
-    def op_update_user(self, user_id, name=None, email=None, role=None):
+    def op_update_user(self, user_id: Any, name: Any = None, email: Any = None, role: Any = None) -> dict[str, Any]:
         user = self._get("users", user_id, "user")
         self._check(role, ROLES, "role")
         if email is not None and any(u["email"].lower() == email.lower() and u["id"] != user["id"] for u in self.data["users"].values()):
@@ -175,21 +180,21 @@ class DB:
                 user[k] = v
         return user
 
-    def op_deactivate_user(self, user_id):
+    def op_deactivate_user(self, user_id: Any) -> dict[str, Any]:
         user = self._get("users", user_id, "user")
         user["active"] = False
         return user
 
     # projects
-    def op_list_projects(self, status=None):
+    def op_list_projects(self, status: Any = None) -> dict[str, Any]:
         self._check(status, ["active", "archived"], "status")
         rows = [p for p in self.data["projects"].values() if status is None or p["status"] == status]
         return {"items": rows}
 
-    def op_get_project(self, project_id):
+    def op_get_project(self, project_id: Any) -> dict[str, Any]:
         return self._get("projects", project_id, "project")
 
-    def op_create_project(self, name, owner_id, description=None):
+    def op_create_project(self, name: Any, owner_id: Any, description: Any = None) -> dict[str, Any]:
         owner = self._get("users", owner_id, "user")
         if any(p["name"].lower() == str(name).lower() for p in self.data["projects"].values()):
             raise ApiError(409, f"project name {name} is already used")
@@ -198,7 +203,7 @@ class DB:
                                       "owner_id": owner["id"], "members": [owner["id"]]}
         return self.data["projects"][pid]
 
-    def op_update_project(self, project_id, name=None, description=None, owner_id=None):
+    def op_update_project(self, project_id: Any, name: Any = None, description: Any = None, owner_id: Any = None) -> dict[str, Any]:
         project = self._get("projects", project_id, "project")
         if owner_id is not None:
             self._get("users", owner_id, "user")
@@ -211,16 +216,16 @@ class DB:
             project["description"] = description
         return project
 
-    def op_archive_project(self, project_id):
+    def op_archive_project(self, project_id: Any) -> dict[str, Any]:
         project = self._get("projects", project_id, "project")
         project["status"] = "archived"
         return project
 
-    def op_list_project_members(self, project_id):
+    def op_list_project_members(self, project_id: Any) -> dict[str, Any]:
         project = self._get("projects", project_id, "project")
         return {"items": [self.data["users"][u] for u in project["members"]]}
 
-    def op_add_project_member(self, project_id, user_id):
+    def op_add_project_member(self, project_id: Any, user_id: Any) -> dict[str, Any]:
         project = self._get("projects", project_id, "project")
         user = self._get("users", user_id, "user")
         if user["id"] not in project["members"]:
@@ -228,7 +233,8 @@ class DB:
         return project
 
     # tasks
-    def op_list_tasks(self, project_id=None, assignee_id=None, status=None, label=None, due_before=None, page=None):
+    def op_list_tasks(self, project_id: Any = None, assignee_id: Any = None, status: Any = None, label: Any = None,
+                      due_before: Any = None, page: Any = None) -> dict[str, Any]:
         self._check(status, STATUSES, "status")
         self._check_date(due_before, "due_before")
         rows = []
@@ -246,10 +252,11 @@ class DB:
             rows.append(t)
         return self._page(rows, page)
 
-    def op_get_task(self, task_id):
+    def op_get_task(self, task_id: Any) -> dict[str, Any]:
         return self._get("tasks", task_id, "task")
 
-    def op_create_task(self, project_id, title, description=None, assignee_id=None, due=None, priority=None):
+    def op_create_task(self, project_id: Any, title: Any, description: Any = None, assignee_id: Any = None,
+                       due: Any = None, priority: Any = None) -> dict[str, Any]:
         project = self._get("projects", project_id, "project")
         if project["status"] == "archived":
             raise ApiError(400, f"project {project_id} is archived")
@@ -264,7 +271,8 @@ class DB:
         }
         return self.data["tasks"][tid]
 
-    def op_update_task(self, task_id, title=None, description=None, status=None, priority=None, due=None):
+    def op_update_task(self, task_id: Any, title: Any = None, description: Any = None, status: Any = None,
+                       priority: Any = None, due: Any = None) -> dict[str, Any]:
         task = self._get("tasks", task_id, "task")
         self._check(status, STATUSES, "status")
         self._check(priority, PRIORITIES, "priority")
@@ -275,21 +283,21 @@ class DB:
         task["updated_at"] = TODAY
         return task
 
-    def op_delete_task(self, task_id):
+    def op_delete_task(self, task_id: Any) -> dict[str, Any]:
         task = self._get("tasks", task_id, "task")
         del self.data["tasks"][task["id"]]
         for cid in [c for c, row in self.data["comments"].items() if row["task_id"] == task["id"]]:
             del self.data["comments"][cid]
         return {"deleted": task["id"]}
 
-    def op_assign_task(self, task_id, assignee_id):
+    def op_assign_task(self, task_id: Any, assignee_id: Any) -> dict[str, Any]:
         task = self._get("tasks", task_id, "task")
         self._assignable(self.data["projects"][task["project_id"]], assignee_id)
         task["assignee_id"] = int(assignee_id) if assignee_id is not None else None
         task["updated_at"] = TODAY
         return task
 
-    def op_add_label(self, task_id, label):
+    def op_add_label(self, task_id: Any, label: Any) -> dict[str, Any]:
         task = self._get("tasks", task_id, "task")
         label = str(label).strip().lower()
         if not label:
@@ -299,7 +307,7 @@ class DB:
             task["updated_at"] = TODAY
         return task
 
-    def op_remove_label(self, task_id, label):
+    def op_remove_label(self, task_id: Any, label: Any) -> dict[str, Any]:
         task = self._get("tasks", task_id, "task")
         if label not in task["labels"]:
             raise ApiError(404, f"task {task_id} has no label {label}")
@@ -308,11 +316,11 @@ class DB:
         return task
 
     # comments
-    def op_list_comments(self, task_id):
+    def op_list_comments(self, task_id: Any) -> dict[str, Any]:
         task = self._get("tasks", task_id, "task")
         return {"items": [c for c in self.data["comments"].values() if c["task_id"] == task["id"]]}
 
-    def op_add_comment(self, task_id, body, author_id):
+    def op_add_comment(self, task_id: Any, body: Any, author_id: Any) -> dict[str, Any]:
         task = self._get("tasks", task_id, "task")
         author = self._get("users", author_id, "user")
         if not str(body).strip():
@@ -321,17 +329,17 @@ class DB:
         self.data["comments"][cid] = {"id": cid, "task_id": task["id"], "author_id": author["id"], "body": body, "created_at": TODAY}
         return self.data["comments"][cid]
 
-    def op_update_comment(self, comment_id, body):
+    def op_update_comment(self, comment_id: Any, body: Any) -> dict[str, Any]:
         comment = self._get("comments", comment_id, "comment")
         comment["body"] = body
         return comment
 
-    def op_delete_comment(self, comment_id):
+    def op_delete_comment(self, comment_id: Any) -> dict[str, Any]:
         comment = self._get("comments", comment_id, "comment")
         del self.data["comments"][comment["id"]]
         return {"deleted": comment["id"]}
 
-    def op_search_tasks(self, query, page=None):
+    def op_search_tasks(self, query: Any, page: Any = None) -> dict[str, Any]:
         q = str(query).lower()
         rows = [t for t in self.data["tasks"].values() if q in t["title"].lower() or q in t["description"].lower()]
         return self._page(rows, page)

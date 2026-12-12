@@ -7,23 +7,24 @@ import re
 import secrets
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any, cast
 from urllib.parse import parse_qs, unquote, urlsplit
 
 from .db import DB, ApiError
-from .ops import OPS, Op
+from .ops import OPS, Op, Param
 
 MAX_BODY = 64 * 1024
 
 
-def _route(op: Op) -> re.Pattern:
+def _route(op: Op) -> re.Pattern[str]:
     pattern = re.sub(r"\{(\w+)\}", r"(?P<\1>[^/]+)", op.path)
     return re.compile("^" + pattern + "$")
 
 
-ROUTES = [(op, _route(op)) for op in OPS]
+ROUTES: list[tuple[Op, re.Pattern[str]]] = [(op, _route(op)) for op in OPS]
 
 
-def _coerce(param, raw):
+def _coerce(param: Param, raw: Any) -> Any:
     if raw is None:
         return None
     if param.type == "integer":
@@ -51,7 +52,7 @@ def _coerce(param, raw):
     return raw
 
 
-def match(method: str, path: str):
+def match(method: str, path: str) -> tuple[Op | None, dict[str, str] | None]:
     for op, rx in ROUTES:
         if op.method != method:
             continue
@@ -61,14 +62,14 @@ def match(method: str, path: str):
     return None, None
 
 
-def bind_args(op: Op, path_args: dict, query: dict, body: dict) -> dict:
+def bind_args(op: Op, path_args: dict[str, str], query: dict[str, str], body: dict[str, Any]) -> dict[str, Any]:
     known = {p.name for p in op.params}
     extra = (set(body) | set(query)) - known
     if extra:
         raise ApiError(400, f"unknown parameter: {', '.join(sorted(extra))}")
-    args = {}
+    args: dict[str, Any] = {}
     for p in op.params:
-        source = {"path": path_args, "query": query, "body": body}[p.where]
+        source: dict[str, Any] = {"path": path_args, "query": query, "body": body}[p.where]
         if p.name not in source or (source[p.name] is None and p.type != "integer_or_null"):
             if p.required:
                 raise ApiError(400, f"missing required parameter {p.name}")
@@ -80,16 +81,16 @@ def bind_args(op: Op, path_args: dict, query: dict, body: dict) -> dict:
 class TaskDeskServer:
     """Runs TaskDesk on 127.0.0.1 in a background thread. Use as a context manager."""
 
-    def __init__(self, seed: int | None = None):
+    def __init__(self, seed: int | None = None) -> None:
         self.db = DB() if seed is None else DB(seed)
         self.admin_token = secrets.token_hex(16)
         server = self
 
         class Handler(BaseHTTPRequestHandler):
-            def log_message(self, *a):  # quiet
+            def log_message(self, *a: Any) -> None:  # quiet
                 pass
 
-            def _send(self, status, payload):
+            def _send(self, status: int, payload: Any) -> None:
                 data = json.dumps(payload).encode()
                 self.send_response(status)
                 self.send_header("Content-Type", "application/json")
@@ -97,7 +98,7 @@ class TaskDeskServer:
                 self.end_headers()
                 self.wfile.write(data)
 
-            def _handle(self, method):
+            def _handle(self, method: str) -> None:
                 url = urlsplit(self.path)
                 try:
                     length = int(self.headers.get("Content-Length") or 0)
@@ -107,7 +108,7 @@ class TaskDeskServer:
                     if url.path.startswith("/_admin/"):
                         return self._admin(method, url.path)
                     op, path_args = match(method, url.path)
-                    if op is None:
+                    if op is None or path_args is None:
                         raise ApiError(404, f"no route for {method} {url.path}")
                     try:
                         body = json.loads(raw) if raw else {}
@@ -116,12 +117,12 @@ class TaskDeskServer:
                     if not isinstance(body, dict):
                         raise ApiError(400, "body must be a JSON object")
                     query = {k: v[-1] for k, v in parse_qs(url.query).items()}
-                    args = bind_args(op, path_args, query, body)
+                    args = bind_args(op, path_args, query, cast(dict[str, Any], body))
                     self._send(200, server.db.call(op.name, args))
                 except ApiError as e:
                     self._send(e.status, {"error": e.message})
 
-            def _admin(self, method, path):
+            def _admin(self, method: str, path: str) -> None:
                 if not secrets.compare_digest(self.headers.get("X-Admin-Token", ""), server.admin_token):
                     raise ApiError(403, "admin token required")
                 if method == "GET" and path == "/_admin/dump":
@@ -132,31 +133,32 @@ class TaskDeskServer:
                     return self._send(200, {"ok": True})
                 raise ApiError(404, "no such admin route")
 
-            def do_GET(self):
+            def do_GET(self) -> None:
                 self._handle("GET")
 
-            def do_POST(self):
+            def do_POST(self) -> None:
                 self._handle("POST")
 
-            def do_PATCH(self):
+            def do_PATCH(self) -> None:
                 self._handle("PATCH")
 
-            def do_DELETE(self):
+            def do_DELETE(self) -> None:
                 self._handle("DELETE")
 
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
         self.httpd.daemon_threads = True
-        self.host, self.port = self.httpd.server_address[:2]
+        self.host = "127.0.0.1"
+        self.port = int(self.httpd.server_address[1])
         self.url = f"http://{self.host}:{self.port}"
         self._thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
 
-    def __enter__(self):
+    def __enter__(self) -> TaskDeskServer:
         self._thread.start()
         return self
 
-    def __exit__(self, *exc):
+    def __exit__(self, *exc: object) -> None:
         self.httpd.shutdown()
         self.httpd.server_close()
 
-    def reset(self):
+    def reset(self) -> None:
         self.db.reset()

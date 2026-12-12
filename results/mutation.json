@@ -1,0 +1,71 @@
+{
+ "all_files": {
+  "killed": 586,
+  "no_tests": 408,
+  "not_checked": 0,
+  "survived": 508,
+  "total": 1502
+ },
+ "killed": 586,
+ "meta": {
+  "date": "2026-12-10",
+  "how": "python scripts/mutation_score.py reads `mutmut results --all true`",
+  "tests": "tests/test_shapes.py, tests/test_shape_d.py, tests/test_sandbox.py",
+  "tool": "mutmut 3.10.0"
+ },
+ "modules": {
+  "toolcut.sandbox": {
+   "killed": 134,
+   "survived": 95
+  },
+  "toolcut.shapes": {
+   "no_tests": 1
+  },
+  "toolcut.shapes.base": {
+   "killed": 41,
+   "survived": 22
+  },
+  "toolcut.shapes.example_grouped": {
+   "no_tests": 96
+  },
+  "toolcut.shapes.shape_a": {
+   "killed": 10,
+   "survived": 6
+  },
+  "toolcut.shapes.shape_b": {
+   "killed": 261,
+   "no_tests": 53,
+   "survived": 298
+  },
+  "toolcut.shapes.shape_c": {
+   "killed": 65,
+   "survived": 75
+  },
+  "toolcut.shapes.shape_d": {
+   "killed": 75,
+   "survived": 12
+  },
+  "toolcut.shapes.spec_shapes": {
+   "no_tests": 258
+  }
+ },
+ "score": 53.6,
+ "survived": 508,
+ "targets": {
+  "sandbox": {
+   "killed": 134,
+   "no_tests": 0,
+   "not_checked": 0,
+   "survived": 95,
+   "total": 229
+  },
+  "shapes": {
+   "killed": 452,
+   "no_tests": 408,
+   "not_checked": 0,
+   "survived": 413,
+   "total": 1273
+  }
+ },
+ "total": 1502
+}

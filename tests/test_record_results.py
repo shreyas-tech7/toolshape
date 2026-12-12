@@ -66,7 +66,9 @@ def test_readme_check_catches_a_hand_edited_real_number(tmp_path, monkeypatch):
     from toolcut.cli import main
 
     repo = build(tmp_path)
-    shutil.copy(ROOT / "README.md", repo / "README.md")
+    (repo / "docs").mkdir(exist_ok=True)
+    for name in ("README.md", "docs/rules.md", "docs/results.md"):
+        shutil.copy(ROOT / name, repo / name)
     for name in ("tool_sizes.json", "oracle.json"):
         shutil.copy(ROOT / "results" / name, repo / "results" / name)
     (repo / "runs" / "scripted").mkdir(parents=True)

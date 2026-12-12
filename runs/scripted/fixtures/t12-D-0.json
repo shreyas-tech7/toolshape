@@ -1,0 +1,98 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "cc801a63b70c08bae2c2abaa81d96bf2adb9a48c04f953076d4fc8fe94b36a63",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Ops\"}",
+          "name": "get_project"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-26",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2182
+    }
+   },
+   "seconds": 0.0069
+  },
+  {
+   "request_sha": "bde6c178fcfec69aff954ef199ad55119534e7e196b245848d7d5ee860bc39be",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 4, \"new_name\": \"Operations\"}",
+          "name": "update_project"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-27",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 49,
+     "prompt_tokens": 2274
+    }
+   },
+   "seconds": 0.0065
+  },
+  {
+   "request_sha": "594b7266ba7fbfa7dbe68d4c8406d290207185d7585f51f20d95dc38ec852a18",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-28",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2374
+    }
+   },
+   "seconds": 0.0099
+  }
+ ],
+ "meta": {
+  "key": "t12|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

@@ -25,7 +25,7 @@ def test_pack_round_trip_keeps_every_fixture(scripted_copy, tmp_path):
     assert bundle.name == "fixtures.json.gz" and not (scripted_copy / "fixtures").exists()
     unpack_fixtures(scripted_copy, tmp_path / "out")
     after = {p.name: json.loads(p.read_text()) for p in (tmp_path / "out" / "fixtures").glob("*.json")}
-    assert after == before and len(before) == 120
+    assert after == before and len(before) == 160  # 40 tasks x 4 shapes
 
 
 def test_replay_reads_a_packed_run(scripted_copy, tmp_path, capsys):
@@ -36,7 +36,7 @@ def test_replay_reads_a_packed_run(scripted_copy, tmp_path, capsys):
 
 def test_unpack_a_folder_copies_it(scripted_copy, tmp_path):
     unpack_fixtures(scripted_copy, tmp_path / "out")
-    assert len(list((tmp_path / "out" / "fixtures").glob("*.json"))) == 120
+    assert len(list((tmp_path / "out" / "fixtures").glob("*.json"))) == 160
 
 
 def test_unpack_without_fixtures_fails(tmp_path):

@@ -1,0 +1,197 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "c4629bbd35f35631a68f312c210cffb769f6a3452f5953a43d18bb356db9b5e1",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Website Relaunch\"}",
+          "name": "get_project"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-103",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2193
+    }
+   },
+   "seconds": 0.0093
+  },
+  {
+   "request_sha": "ea22697fcd2b3c9aeb23224248ece6df846054975e13d1e74e26053de72e28be",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Marco Bellini\"}",
+          "name": "get_user"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-104",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 43,
+     "prompt_tokens": 2290
+    }
+   },
+   "seconds": 0.0098
+  },
+  {
+   "request_sha": "0554f155b0370cc02212956fc623c8e17278338d0141db32492e631d61dfa65b",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 1, \"assignee\": 2}",
+          "name": "find_tasks"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-105",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 44,
+     "prompt_tokens": 2377
+    }
+   },
+   "seconds": 0.0074
+  },
+  {
+   "request_sha": "eb89d00f8b61e606628beebe9e56a5417b2343e1f71d625fa89dc88da345ec31",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Aiko Tanaka\"}",
+          "name": "get_user"
+         },
+         "id": "call_3",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-106",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2555
+    }
+   },
+   "seconds": 0.0103
+  },
+  {
+   "request_sha": "9e5fcc6395c2aba796b278719de151517471303f7d56d7d72aeb671f3b6e3931",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [4, 71], \"assignee\": 3}",
+          "name": "update_tasks"
+         },
+         "id": "call_4",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-107",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 47,
+     "prompt_tokens": 2640
+    }
+   },
+   "seconds": 0.01
+  },
+  {
+   "request_sha": "4eb5a9361eed2670f3309f2aa231239d0aab1542a4ee45293da014bdb78aacc7",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-108",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2818
+    }
+   },
+   "seconds": 0.0111
+  }
+ ],
+ "meta": {
+  "key": "t31|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

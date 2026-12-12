@@ -5,7 +5,8 @@ import json
 
 import pytest
 
-from toolcut.shapes import ShapeA, ShapeB, ShapeC
+from toolcut.oracle import HD
+from toolcut.shapes import ShapeA, ShapeB, ShapeC, ShapeD
 from toolcut.taskdesk.client import TaskDesk, admin_dump
 from toolcut.taskdesk.ops import OPS
 
@@ -62,6 +63,12 @@ def _via(shape_key, url, op_name):
         r = ShapeA(url).call_tool(op_name, direct_args)
     elif shape_key == "B":
         r = ShapeB(url).call_tool(b_tool, b_args)
+    elif shape_key == "D":
+        args = dict(b_args)
+        tool = HD.ACTIONS[b_tool, args.pop("action")] if "action" in args else {"get_task_details": "get_task"}.get(b_tool, b_tool)
+        if tool in ("update_project", "update_user") and "name" in args:
+            args["new_name"] = args.pop("name")
+        r = ShapeD(url).call_tool(tool, args)
     else:
         code = f"import json\nprint(json.dumps(taskdesk.{op_name}(**{direct_args!r})))"
         r = ShapeC(url).call_tool("run_code", {"code": code})
@@ -69,7 +76,7 @@ def _via(shape_key, url, op_name):
     return json.loads(r.text)
 
 
-@pytest.mark.parametrize("shape_key", ["A", "B", "C"])
+@pytest.mark.parametrize("shape_key", ["A", "B", "C", "D"])
 @pytest.mark.parametrize("op_name", sorted(MATRIX))
 def test_same_effect_in_every_shape(api, shape_key, op_name):
     direct = TaskDesk(api.url).call(op_name, MATRIX[op_name][0])

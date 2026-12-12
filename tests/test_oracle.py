@@ -9,7 +9,7 @@ from toolcut.sessions import McpSession, open_session
 from toolcut.tasks import TASKS
 
 
-@pytest.mark.parametrize("shape_key", ["A", "B", "C"])
+@pytest.mark.parametrize("shape_key", ["A", "B", "C", "D"])
 def test_oracle_passes_and_wrong_agents_fail(api, shape_key):
     with open_session(shape_key, api.url) as session:
         for agent, want in (("oracle", True), ("noop", False), ("swap", False)):
@@ -23,7 +23,7 @@ def test_shape_c_scripts_pass_the_sandbox_rules():
         check_script(shape_c_script(t.id))
 
 
-@pytest.mark.parametrize("shape_key", ["A", "B", "C"])
+@pytest.mark.parametrize("shape_key", ["A", "B", "C", "D"])
 def test_oracle_over_real_mcp(api, shape_key):
     with McpSession(shape_key, api.url) as session:
         for t in TASKS[::8]:

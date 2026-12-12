@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKIP = {".venv", ".git", "node_modules", "graphify-out", "logs", ".pytest_cache", ".ruff_cache", "out", "data"}
+SKIP = {".venv", ".git", "node_modules", "graphify-out", "logs", ".pytest_cache", ".ruff_cache", "out", "data", "_site"}
 # The build prompt is a verbatim copy, so it is not held to the placeholder rule.
 # Its relative links are still checked.
 PLACEHOLDER_EXEMPT = {"docs/build/BUILD_PROMPT.md"}

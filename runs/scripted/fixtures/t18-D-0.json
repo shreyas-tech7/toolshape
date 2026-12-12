@@ -1,0 +1,131 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "decdda918717fd14435dcfe8df9bc346de01f62d95c0168e357fc6759546dc49",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Sam Okafor\"}",
+          "name": "get_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-49",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2205
+    }
+   },
+   "seconds": 0.0102
+  },
+  {
+   "request_sha": "9a52455ab67c8d087e2fe70d4349499202c33e1c6dc7bbbee92fb0ff5ea2aac7",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"name\": \"Security Review\", \"owner\": 4}",
+          "name": "create_project"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-50",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 48,
+     "prompt_tokens": 2289
+    }
+   },
+   "seconds": 0.0067
+  },
+  {
+   "request_sha": "aa13cdf9da86bdfc9e0d9003e564434194e7d49ba0d5113a42e66cd53dbb3290",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 7, \"title\": \"Threat model\", \"assignee\": 4}",
+          "name": "create_task"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-51",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 52,
+     "prompt_tokens": 2380
+    }
+   },
+   "seconds": 0.007
+  },
+  {
+   "request_sha": "f4adca43803e8ccbad55056de3f66ffaeee9ace84963a158f4560bb984594a5c",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-52",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2498
+    }
+   },
+   "seconds": 0.0069
+  }
+ ],
+ "meta": {
+  "key": "t18|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

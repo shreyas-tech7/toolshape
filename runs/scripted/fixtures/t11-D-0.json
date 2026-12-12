@@ -1,0 +1,65 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "ff83bd8f82e0a2cbe133848cb68ca0c3b2dcebe06b5b8f9b540cba5612c176e4",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"name\": \"Ivy Chen\", \"email\": \"ivy.chen@taskdesk.test\", \"role\": \"member\"}",
+          "name": "create_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-24",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 58,
+     "prompt_tokens": 2193
+    }
+   },
+   "seconds": 0.0069
+  },
+  {
+   "request_sha": "b31c1ea3323f7a30204ee4341b0ac08e87bbee73ace80880b6a88f41781194dd",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-25",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2292
+    }
+   },
+   "seconds": 0.0092
+  }
+ ],
+ "meta": {
+  "key": "t11|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

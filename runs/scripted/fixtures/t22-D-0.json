@@ -1,0 +1,98 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "d8f8e0de31200c01f768f04a7eba349ee21a7eaf62c456cc66f13bf76107b0a0",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Billing Revamp\"}",
+          "name": "get_project"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-66",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2179
+    }
+   },
+   "seconds": 0.01
+  },
+  {
+   "request_sha": "586ef2fe4384b3e9970f1b570ab481dcb55aa07abaac7a6d11b07e377ef5be3a",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 3}",
+          "name": "archive_project"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-67",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 41,
+     "prompt_tokens": 2279
+    }
+   },
+   "seconds": 0.0099
+  },
+  {
+   "request_sha": "12871f080a7b1e420c6974ce7830ec8b66d799e6c9a6598ca7b39630c033a69e",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-68",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2376
+    }
+   },
+   "seconds": 0.0101
+  }
+ ],
+ "meta": {
+  "key": "t22|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

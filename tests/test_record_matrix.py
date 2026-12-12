@@ -90,3 +90,21 @@ def test_record_needs_a_key_env_except_for_the_ollama_lane(tmp_path):
     assert rc == 0
     meta = json.loads((tmp_path / "b" / "state.json").read_text())["meta"]
     assert (meta["seed"], meta["lane"], meta["provider"]) == (4, "ollama", "ollama on the runner")
+
+
+def test_a_run_id_that_already_has_results_is_refused(tmp_path, capsys):
+    """After a merge to main the same request.json started full-1 again and the bot pushed new results to main."""
+    good = tmp_path / "req.json"
+    good.write_text(json.dumps(req(run_id="done-1")))
+    results = tmp_path / "results" / "record"
+    assert main(["--request", str(good), "--results", str(results)]) == 0
+    (results / "done-1").mkdir(parents=True)
+    capsys.readouterr()
+    assert main(["--request", str(good), "--results", str(results)]) == 2
+    assert "already" in capsys.readouterr().err
+
+
+def test_record_workflow_never_runs_on_main():
+    text = (ROOT / ".github" / "workflows" / "record.yml").read_text()
+    assert "branches-ignore:" in text and '- "main"' in text
+    assert "--results results/record" in text

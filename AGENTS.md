@@ -23,7 +23,7 @@ AGENT-RULES END
 
 Put rules that are only for this project below this line. The installer keeps them.
 
-- Read PROJECT_CONTEXT.md next, then PROGRESS.md, feature_list.json and DECISIONS.md.
+- Read docs/build/v1/PROJECT_CONTEXT.md next, then docs/build/v2/PROGRESS.md, docs/build/v2/feature_list.json and docs/build/v2/DECISIONS.md. The v1 build files are in docs/build/v1/. Decisions go in docs/build/v2/DECISIONS.md.
 - The repo is named `toolshape`. The package and the command are `toolcut`.
 - Run `./init.sh` before and after any change. It makes `.venv`, installs, runs ruff and every test offline. The MCP tests make it take a few minutes.
 - Never type numbers into README.md. Run `.venv/bin/toolcut readme` to write them from `results/`.

@@ -1,0 +1,98 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "12938569fc6cf0af1c0d13b87bb37301cc9d640da059dcff560c3c0f57ce1f4b",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Data Platform\"}",
+          "name": "get_project"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-21",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 44,
+     "prompt_tokens": 2194
+    }
+   },
+   "seconds": 0.0066
+  },
+  {
+   "request_sha": "daf163d7503da0db5615ea0997c7cea8c60f7237c8c70b9defea5efb0f17780c",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 5, \"title\": \"Write API changelog\", \"priority\": \"high\"}",
+          "name": "create_task"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-22",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 55,
+     "prompt_tokens": 2292
+    }
+   },
+   "seconds": 0.0067
+  },
+  {
+   "request_sha": "30e3bca9a6309f3bad703112fa506c493a7c2d79a956cf402efbc6487909904b",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-23",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2412
+    }
+   },
+   "seconds": 0.0067
+  }
+ ],
+ "meta": {
+  "key": "t10|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

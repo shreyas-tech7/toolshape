@@ -1,0 +1,164 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "48c2aba8f9d04b00715d9240f29ad38dc2500a90cde3c0d8e84eea769c6b64ac",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Marco Bellini\"}",
+          "name": "get_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-73",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 43,
+     "prompt_tokens": 2199
+    }
+   },
+   "seconds": 0.0105
+  },
+  {
+   "request_sha": "387a349ccf50066c3ef903d4809853c25ed6131a3e35dfa676588e81a53bc7dc",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [9], \"assignee\": 2}",
+          "name": "update_tasks"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-74",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 46,
+     "prompt_tokens": 2286
+    }
+   },
+   "seconds": 0.01
+  },
+  {
+   "request_sha": "924705214ef48e7f10da8caadfe749d2d4ab7e2bf269bea17905843127603dda",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Diego Alvarez\"}",
+          "name": "get_user"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-75",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 43,
+     "prompt_tokens": 2409
+    }
+   },
+   "seconds": 0.008
+  },
+  {
+   "request_sha": "dde531d3a20c7d02edd98bdad8abd162753d63cc8b283f8303f1b56f1155e6ba",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_id\": 9, \"body\": \"Reassigned to Marco.\", \"author\": 6}",
+          "name": "add_comment"
+         },
+         "id": "call_3",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-76",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 53,
+     "prompt_tokens": 2495
+    }
+   },
+   "seconds": 0.0097
+  },
+  {
+   "request_sha": "ee6e2047c9c989b86c0ca0345b25366dc67ac42f07cd1e7134bbc35e8c9e997a",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-77",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2589
+    }
+   },
+   "seconds": 0.0099
+  }
+ ],
+ "meta": {
+  "key": "t24|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

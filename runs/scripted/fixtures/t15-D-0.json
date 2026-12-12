@@ -1,0 +1,131 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "78497d4367667e43776e3b2d2b97f27fb22b5b9d063cc9f5ede4b65866a016f0",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Mobile App\"}",
+          "name": "get_project"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-35",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 44,
+     "prompt_tokens": 2183
+    }
+   },
+   "seconds": 0.0091
+  },
+  {
+   "request_sha": "61b8bcf1b6f379472ab6e97d3894ca91ce81508ee4bf9b101099bc3bab01afb3",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Grace Liu\"}",
+          "name": "get_user"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-36",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2277
+    }
+   },
+   "seconds": 0.0078
+  },
+  {
+   "request_sha": "ab9088862955aa823b8356090b615487c64478deabe1fd32f9b7b3ccd7a53d08",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 2, \"user\": 9}",
+          "name": "add_project_member"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-37",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2360
+    }
+   },
+   "seconds": 0.0071
+  },
+  {
+   "request_sha": "2d41a88ffa331265c7b2665bbf62be9fbb1eedb0397784d77b6bc73b2315ed7f",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-38",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2456
+    }
+   },
+   "seconds": 0.0071
+  }
+ ],
+ "meta": {
+  "key": "t15|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "f27d6ca815a10c17fb961a7b1f314b6613b7450a05636731899076acea984c0e",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": \"Website Relaunch\"}",
+          "name": "get_project"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-99",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2189
+    }
+   },
+   "seconds": 0.0181
+  },
+  {
+   "request_sha": "f1e2cd5bb52d59e223f9d77cddc852d7f8f0c50d7d96445cc48ce187d6073a83",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"project\": 1, \"label\": \"docs\"}",
+          "name": "find_tasks"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-100",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 45,
+     "prompt_tokens": 2286
+    }
+   },
+   "seconds": 0.0106
+  },
+  {
+   "request_sha": "dbf3d92a61d60354637b16b30f3f06663405a0133a82969cef5f956135a35f69",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [4, 19, 36, 56], \"remove_labels\": [\"docs\"]}",
+          "name": "update_tasks"
+         },
+         "id": "call_2",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-101",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 52,
+     "prompt_tokens": 2585
+    }
+   },
+   "seconds": 0.0102
+  },
+  {
+   "request_sha": "7455fcd26a4945e219813ce0c770572a0be121ab5ae7b095cc0ddf3f4354e48f",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-102",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2881
+    }
+   },
+   "seconds": 0.0108
+  }
+ ],
+ "meta": {
+  "key": "t30|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

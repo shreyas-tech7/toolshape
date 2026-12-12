@@ -9,12 +9,15 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from typing import Any, cast
 
 from .taskdesk.db import TODAY
 
-World = dict  # table name -> {id: row}
+Row = dict[str, Any]
+World = dict[str, dict[int, Row]]  # table name -> {id: row}
+FieldRules = Mapping[str, Any] | str  # field name -> checker, or ANY for every field
 
 PREAMBLE = (
     f"Today is {TODAY}. A task is overdue when it has a due date before today and its status is not done. "
@@ -28,29 +31,30 @@ class Task:
     category: str
     prompt: str
     check: Callable[[World, World], list[str]]
-    touch: Callable[[World], dict] = field(default=lambda before: {})
+    touch: Callable[[World], dict[str, set[int]]] = field(default=lambda before: {})
     create: tuple[str, ...] = ()
+    fields: Mapping[str, FieldRules] | None = None  # field rules for touched rows. TaskDesk tasks keep theirs in FIELDS below.
 
 
-def world(dump_data: dict) -> World:
+def world(dump_data: dict[str, list[Row]]) -> World:
     """Turn the admin dump (table -> list of rows) into table -> {id: row}."""
     return {t: {row["id"]: row for row in rows} for t, rows in dump_data.items()}
 
 
 # small helpers for checks
-def overdue(t: dict) -> bool:
+def overdue(t: Row) -> bool:
     return t["due"] is not None and t["due"] < TODAY and t["status"] != "done"
 
 
 def uid(w: World, name: str) -> int:
-    return next(u["id"] for u in w["users"].values() if u["name"] == name)
+    return cast(int, next(u["id"] for u in w["users"].values() if u["name"] == name))
 
 
 def pid(w: World, name: str) -> int:
-    return next(p["id"] for p in w["projects"].values() if p["name"] == name)
+    return cast(int, next(p["id"] for p in w["projects"].values() if p["name"] == name))
 
 
-def new_rows(after: World, before: World, table: str) -> list[dict]:
+def new_rows(after: World, before: World, table: str) -> list[Row]:
     return [r for i, r in after[table].items() if i not in before[table]]
 
 
@@ -58,8 +62,8 @@ def expect(cond: bool, msg: str) -> list[str]:
     return [] if cond else [msg]
 
 
-def field_is(table: str, row_id: int, key: str, value) -> Callable[[World, World], list[str]]:
-    def check(after, before):
+def field_is(table: str, row_id: int, key: str, value: Any) -> Callable[[World, World], list[str]]:
+    def check(after: World, before: World) -> list[str]:
         row = after[table].get(row_id)
         if row is None:
             return [f"{table} {row_id} is missing"]
@@ -67,17 +71,17 @@ def field_is(table: str, row_id: int, key: str, value) -> Callable[[World, World
     return check
 
 
-def all_of(*checks) -> Callable[[World, World], list[str]]:
-    def check(after, before):
-        out = []
+def all_of(*checks: Callable[[World, World], list[str]]) -> Callable[[World, World], list[str]]:
+    def check(after: World, before: World) -> list[str]:
+        out: list[str] = []
         for c in checks:
             out += c(after, before)
         return out
     return check
 
 
-def one_new_comment(task_id: int, author: str, body_ok: Callable[[str, World], bool], what: str):
-    def check(after, before):
+def one_new_comment(task_id: int, author: str, body_ok: Callable[[str, World], bool], what: str) -> Callable[[World, World], list[str]]:
+    def check(after: World, before: World) -> list[str]:
         rows = [c for c in new_rows(after, before, "comments") if c["task_id"] == task_id]
         if len(rows) != 1:
             return [f"expected exactly one new comment on task {task_id}, found {len(rows)}"]
@@ -87,8 +91,8 @@ def one_new_comment(task_id: int, author: str, body_ok: Callable[[str, World], b
     return check
 
 
-def one_new_task(project: str, title: str, **fields):
-    def check(after, before):
+def one_new_task(project: str, title: str, **fields: Any) -> Callable[[World, World], list[str]]:
+    def check(after: World, before: World) -> list[str]:
         rows = [t for t in new_rows(after, before, "tasks") if t["project_id"] == pid(before, project)]
         if len(rows) != 1:
             return [f"expected exactly one new task in {project}, found {len(rows)}"]
@@ -105,13 +109,13 @@ def one_new_task(project: str, title: str, **fields):
     return check
 
 
-def tasks_where(before: World, pred) -> set[int]:
+def tasks_where(before: World, pred: Callable[[Row], bool]) -> set[int]:
     return {t["id"] for t in before["tasks"].values() if pred(t)}
 
 
-def every(ids_fn, key: str, value) -> Callable[[World, World], list[str]]:
-    def check(after, before):
-        out = []
+def every(ids_fn: Callable[[World], set[int]], key: str, value: Any) -> Callable[[World, World], list[str]]:
+    def check(after: World, before: World) -> list[str]:
+        out: list[str] = []
         for i in sorted(ids_fn(before)):
             t = after["tasks"].get(i)
             if t is None:
@@ -145,21 +149,21 @@ def _top_commenter(before: World) -> int:
     (top, n), (_, m) = Counter(c["author_id"] for c in before["comments"].values()).most_common(2)
     if n <= m:
         raise RuntimeError("seed must have a unique top commenter")
-    return top
+    return cast(int, top)
 
 
 def _busiest_project(before: World) -> str:
     (top, n), (_, m) = Counter(t["project_id"] for t in before["tasks"].values() if t["status"] != "done").most_common(2)
     if n <= m:
         raise RuntimeError("seed must have a unique busiest project")
-    return before["projects"][top]["name"]
+    return cast(str, before["projects"][top]["name"])
 
 
 def _earliest_open(before: World) -> int:
     rows = sorted((t["due"], t["id"]) for t in before["tasks"].values() if t["due"] and t["status"] != "done")
     if rows[0][0] == rows[1][0]:
         raise RuntimeError("seed must have a unique earliest due date")
-    return rows[0][1]
+    return cast(int, rows[0][1])
 
 
 T = Task
@@ -281,15 +285,15 @@ TASKS: list[Task] = [
 TASKS_BY_ID = {t.id: t for t in TASKS}
 
 
-def _labels(*names):
+def _labels(*names: str) -> Callable[[World, World], set[str]]:
     return lambda b, a: set(names)
 
 
-def _users(*names):
+def _users(*names: str) -> Callable[[World, World], set[int]]:
     return lambda b, a: {uid(b, n) for n in names}
 
 
-def _new_users(b, a):
+def _new_users(b: World, a: World) -> set[int]:
     return set(a["users"]) - set(b["users"])
 
 
@@ -297,7 +301,7 @@ ANY = "*"
 # Which fields each task may change on the rows its touch() allows. A list field (labels, members)
 # maps to a function that gives the items that may be added or removed. "updated_at" may always change.
 # A task that is not listed may change only what touch() allows, and touch() allows nothing by default.
-FIELDS: dict[str, dict] = {
+FIELDS: dict[str, dict[str, FieldRules]] = {
     "t01": {"tasks": {"status": None}}, "t02": {"tasks": {"priority": None}}, "t03": {"tasks": {"due": None}},
     "t04": {"tasks": {"labels": _labels("security")}}, "t05": {"tasks": {"labels": _labels("design")}},
     "t07": {"tasks": ANY, "comments": ANY}, "t08": {"tasks": {"assignee_id": None}}, "t09": {"tasks": {"assignee_id": None}},

@@ -1,0 +1,1585 @@
+{
+ "items": {
+  "p01|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 28,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 50,
+     "model_seconds": 36.5742,
+     "prompt_tokens": 3115,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 14 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 58,
+    "seconds": 36.5815,
+    "shape": "A",
+    "task": "p01",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p01|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 64,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 69,
+     "model_seconds": 16.5668,
+     "prompt_tokens": 955,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 568,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 14 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 85,
+    "seconds": 16.6612,
+    "shape": "C",
+    "task": "p01",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p02|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 30,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 66,
+     "model_seconds": 6.8554,
+     "prompt_tokens": 3116,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 19 name is 'Sunny', expected 'Sunshine'"
+    ],
+    "result_bytes": 58,
+    "seconds": 6.8613,
+    "shape": "A",
+    "task": "p02",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p02|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 38,
+     "model_seconds": 2.9172,
+     "prompt_tokens": 439,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "pets 19 name is 'Sunny', expected 'Sunshine'"
+    ],
+    "result_bytes": 0,
+    "seconds": 2.9201,
+    "shape": "C",
+    "task": "p02",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p03|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 14,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 30,
+     "model_seconds": 3.7106,
+     "prompt_tokens": 3098,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 30,
+    "seconds": 3.718,
+    "shape": "A",
+    "task": "p03",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p03|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 21,
+     "model_seconds": 1.7608,
+     "prompt_tokens": 437,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "orders 13 still exists"
+    ],
+    "result_bytes": 0,
+    "seconds": 1.7633,
+    "shape": "C",
+    "task": "p03",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p04|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 12,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 36,
+     "model_seconds": 4.2434,
+     "prompt_tokens": 3105,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 28,
+    "seconds": 4.2499,
+    "shape": "A",
+    "task": "p04",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p04|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 12,
+     "model_seconds": 1.2063,
+     "prompt_tokens": 440,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "pets 23 still exists"
+    ],
+    "result_bytes": 0,
+    "seconds": 1.2089,
+    "shape": "C",
+    "task": "p04",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p05|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 36,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 50,
+     "model_seconds": 6.2842,
+     "prompt_tokens": 3168,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 148,
+    "seconds": 6.2907,
+    "shape": "A",
+    "task": "p05",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p05|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 36,
+     "model_seconds": 2.8459,
+     "prompt_tokens": 447,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "users 13 phone is '55503', expected '55599'"
+    ],
+    "result_bytes": 0,
+    "seconds": 2.8483,
+    "shape": "C",
+    "task": "p05",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p06|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 165,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 295,
+     "model_seconds": 28.2753,
+     "prompt_tokens": 10124,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 10350,
+     "turns": 6
+    },
+    "passed": false,
+    "reasons": [
+     "pets 15 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 302,
+    "seconds": 28.2898,
+    "shape": "A",
+    "task": "p06",
+    "tool_calls": 5,
+    "tool_errors": 5
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p06|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 465,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 233,
+     "model_seconds": 19.0716,
+     "prompt_tokens": 1642,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 852,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "pets 15 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 110,
+    "seconds": 19.0797,
+    "shape": "C",
+    "task": "p06",
+    "tool_calls": 2,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p07|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 98,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 94,
+     "model_seconds": 9.33,
+     "prompt_tokens": 3165,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pet 11 tags are ['large', 'trained'], expected the old tags plus 'vaccinated'"
+    ],
+    "result_bytes": 76,
+    "seconds": 9.3353,
+    "shape": "A",
+    "task": "p07",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p07|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 1314,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 496,
+     "model_seconds": 40.3964,
+     "prompt_tokens": 2979,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 1136,
+     "turns": 4
+    },
+    "passed": false,
+    "reasons": [
+     "pet 11 tags are ['large', 'trained'], expected the old tags plus 'vaccinated'"
+    ],
+    "result_bytes": 282,
+    "seconds": 40.4078,
+    "shape": "C",
+    "task": "p07",
+    "tool_calls": 3,
+    "tool_errors": 3
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p08|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 22,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 41,
+     "model_seconds": 4.6624,
+     "prompt_tokens": 3115,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 34,
+    "seconds": 4.6688,
+    "shape": "A",
+    "task": "p08",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p08|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 31,
+     "model_seconds": 2.5165,
+     "prompt_tokens": 445,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "users 14 still exists"
+    ],
+    "result_bytes": 0,
+    "seconds": 2.5188,
+    "shape": "C",
+    "task": "p08",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p09|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 66,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 72,
+     "model_seconds": 7.8457,
+     "prompt_tokens": 3145,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "expected exactly one new order, found 0"
+    ],
+    "result_bytes": 43,
+    "seconds": 7.8521,
+    "shape": "A",
+    "task": "p09",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p09|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 384,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 167,
+     "model_seconds": 14.8473,
+     "prompt_tokens": 1081,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 568,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "expected exactly one new order, found 0"
+    ],
+    "result_bytes": 140,
+    "seconds": 14.8531,
+    "shape": "C",
+    "task": "p09",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p10|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 51,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 50,
+     "model_seconds": 6.6711,
+     "prompt_tokens": 3190,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 144,
+    "seconds": 6.6776,
+    "shape": "A",
+    "task": "p10",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p10|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 96,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 72,
+     "model_seconds": 7.0553,
+     "prompt_tokens": 1003,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 568,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "users 12 email is 'ben@petstore.test', expected 'ben.koh@petstore.test'"
+    ],
+    "result_bytes": 140,
+    "seconds": 7.0602,
+    "shape": "C",
+    "task": "p10",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p11|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 135,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 81,
+     "model_seconds": 8.9406,
+     "prompt_tokens": 3204,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 144,
+    "seconds": 8.9471,
+    "shape": "A",
+    "task": "p11",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p11|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 1491,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 725,
+     "model_seconds": 56.5107,
+     "prompt_tokens": 5023,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 1988,
+     "turns": 7
+    },
+    "passed": false,
+    "reasons": [
+     "expected exactly one new pet, found 0"
+    ],
+    "result_bytes": 360,
+    "seconds": 56.528,
+    "shape": "C",
+    "task": "p11",
+    "tool_calls": 6,
+    "tool_errors": 6
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p12|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 2,
+    "arg_bytes": 56,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 73,
+     "model_seconds": 8.7826,
+     "prompt_tokens": 3218,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 12 status is 'pending', expected 'sold'",
+     "side effect: pets 13 changed (name)"
+    ],
+    "result_bytes": 185,
+    "seconds": 8.7905,
+    "shape": "A",
+    "task": "p12",
+    "tool_calls": 2,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p12|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 1024,
+     "model_seconds": 73.0314,
+     "prompt_tokens": 452,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "pets 12 status is 'pending', expected 'sold'",
+     "orders 13 still exists"
+    ],
+    "result_bytes": 0,
+    "seconds": 73.0339,
+    "shape": "C",
+    "task": "p12",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p13|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 130,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 76,
+     "model_seconds": 8.8809,
+     "prompt_tokens": 3209,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 152,
+    "seconds": 8.8882,
+    "shape": "A",
+    "task": "p13",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p13|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 38,
+     "model_seconds": 3.307,
+     "prompt_tokens": 457,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "expected 1 new users, found 0",
+     "no new user fpatel"
+    ],
+    "result_bytes": 0,
+    "seconds": 3.3096,
+    "shape": "C",
+    "task": "p13",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p14|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 46,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 60,
+     "model_seconds": 6.4821,
+     "prompt_tokens": 3129,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 22 name is 'Dory', expected 'Marlin'",
+     "pets 22 status is 'available', expected 'pending'"
+    ],
+    "result_bytes": 58,
+    "seconds": 6.4876,
+    "shape": "A",
+    "task": "p14",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p14|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 294,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 134,
+     "model_seconds": 12.1645,
+     "prompt_tokens": 1048,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 568,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 22 name is 'Dory', expected 'Marlin'",
+     "pets 22 status is 'available', expected 'pending'"
+    ],
+    "result_bytes": 140,
+    "seconds": 12.1697,
+    "shape": "C",
+    "task": "p14",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p15|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 2,
+    "arg_bytes": 47,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 81,
+     "model_seconds": 9.3639,
+     "prompt_tokens": 3225,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 23 status is 'pending', expected 'available'"
+    ],
+    "result_bytes": 216,
+    "seconds": 9.3723,
+    "shape": "A",
+    "task": "p15",
+    "tool_calls": 2,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p15|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 1150,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 413,
+     "model_seconds": 34.7945,
+     "prompt_tokens": 2076,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 852,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "orders 15 still exists",
+     "pets 23 status is 'pending', expected 'available'"
+    ],
+    "result_bytes": 280,
+    "seconds": 34.804,
+    "shape": "C",
+    "task": "p15",
+    "tool_calls": 2,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p16|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 49,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 65,
+     "model_seconds": 6.7329,
+     "prompt_tokens": 3120,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 12 status is 'pending', expected 'available'",
+     "pets 17 status is 'pending', expected 'available'",
+     "pets 23 status is 'pending', expected 'available'",
+     "pets 27 status is 'pending', expected 'available'",
+     "pets 29 status is 'pending', expected 'available'"
+    ],
+    "result_bytes": 67,
+    "seconds": 6.7383,
+    "shape": "A",
+    "task": "p16",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p16|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 13,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 38,
+     "model_seconds": 8.7281,
+     "prompt_tokens": 1202,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 568,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 12 status is 'pending', expected 'available'",
+     "pets 17 status is 'pending', expected 'available'",
+     "pets 23 status is 'pending', expected 'available'",
+     "pets 27 status is 'pending', expected 'available'",
+     "pets 29 status is 'pending', expected 'available'"
+    ],
+    "result_bytes": 1234,
+    "seconds": 8.7328,
+    "shape": "C",
+    "task": "p16",
+    "tool_calls": 1,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p17|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 64,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 52,
+     "model_seconds": 6.0837,
+     "prompt_tokens": 3126,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pets 21 status is 'available', expected 'sold'",
+     "pets 22 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 58,
+    "seconds": 6.0895,
+    "shape": "A",
+    "task": "p17",
+    "tool_calls": 1,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p17|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 166,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 165,
+     "model_seconds": 13.6821,
+     "prompt_tokens": 1529,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 852,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "pets 21 status is 'available', expected 'sold'",
+     "pets 22 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 120,
+    "seconds": 13.6896,
+    "shape": "C",
+    "task": "p17",
+    "tool_calls": 2,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p18|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 8,
+    "arg_bytes": 112,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 181,
+     "model_seconds": 20.345,
+     "prompt_tokens": 3392,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "side effect: orders 10 was deleted",
+     "side effect: orders 13 was deleted",
+     "side effect: orders 14 was deleted",
+     "side effect: orders 15 was deleted",
+     "side effect: orders 17 was deleted"
+    ],
+    "result_bytes": 240,
+    "seconds": 20.364,
+    "shape": "A",
+    "task": "p18",
+    "tool_calls": 8,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p18|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 62,
+     "model_seconds": 4.6846,
+     "prompt_tokens": 451,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "orders 11 still exists",
+     "orders 12 still exists",
+     "orders 16 still exists"
+    ],
+    "result_bytes": 0,
+    "seconds": 4.687,
+    "shape": "C",
+    "task": "p18",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p19|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 161,
+     "model_seconds": 12.6188,
+     "prompt_tokens": 1551,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 1725,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "expected 2 new users, found 0",
+     "no new user gwu",
+     "no new user hkim"
+    ],
+    "result_bytes": 0,
+    "seconds": 12.6218,
+    "shape": "A",
+    "task": "p19",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p19|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 13,
+     "model_seconds": 1.6686,
+     "prompt_tokens": 462,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 284,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "expected 2 new users, found 0",
+     "no new user gwu",
+     "no new user hkim"
+    ],
+    "result_bytes": 0,
+    "seconds": 1.6708,
+    "shape": "C",
+    "task": "p19",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p20|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 157,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 151,
+     "model_seconds": 18.5997,
+     "prompt_tokens": 5136,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 5175,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "pets 14 status is 'available', expected 'sold'",
+     "pets 15 status is 'available', expected 'sold'",
+     "pets 26 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 629,
+    "seconds": 18.6112,
+    "shape": "A",
+    "task": "p20",
+    "tool_calls": 3,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p20|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 441,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 328,
+     "model_seconds": 26.1298,
+     "prompt_tokens": 1680,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 852,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "pets 14 status is 'available', expected 'sold'",
+     "pets 15 status is 'available', expected 'sold'",
+     "pets 26 status is 'available', expected 'sold'"
+    ],
+    "result_bytes": 200,
+    "seconds": 26.1379,
+    "shape": "C",
+    "task": "p20",
+    "tool_calls": 2,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p21|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 2,
+    "arg_bytes": 28,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 67,
+     "model_seconds": 8.7148,
+     "prompt_tokens": 4803,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 5175,
+     "turns": 3
+    },
+    "passed": true,
+    "reasons": [],
+    "result_bytes": 123,
+    "seconds": 8.7242,
+    "shape": "A",
+    "task": "p21",
+    "tool_calls": 2,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p21|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 445,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 301,
+     "model_seconds": 38.5384,
+     "prompt_tokens": 3464,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 1136,
+     "turns": 4
+    },
+    "passed": false,
+    "reasons": [
+     "expected exactly one new order, found 0"
+    ],
+    "result_bytes": 2769,
+    "seconds": 38.755,
+    "shape": "C",
+    "task": "p21",
+    "tool_calls": 6,
+    "tool_errors": 3
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p22|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 1,
+    "arg_bytes": 42,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 113,
+     "model_seconds": 11.9705,
+     "prompt_tokens": 4842,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 5175,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "pets 17 status is 'pending', expected 'sold'"
+    ],
+    "result_bytes": 162,
+    "seconds": 11.9793,
+    "shape": "A",
+    "task": "p22",
+    "tool_calls": 2,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p22|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 279,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 144,
+     "model_seconds": 18.0167,
+     "prompt_tokens": 2750,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 1136,
+     "turns": 4
+    },
+    "passed": false,
+    "reasons": [
+     "pets 17 status is 'pending', expected 'sold'"
+    ],
+    "result_bytes": 1045,
+    "seconds": 18.0278,
+    "shape": "C",
+    "task": "p22",
+    "tool_calls": 3,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p23|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 2,
+    "arg_bytes": 88,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 115,
+     "model_seconds": 11.5813,
+     "prompt_tokens": 3210,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "pet 16 tags are ['outdoor'], expected the old tags plus 'adopted'",
+     "pet 20 tags are ['talking'], expected the old tags plus 'adopted'"
+    ],
+    "result_bytes": 86,
+    "seconds": 11.5894,
+    "shape": "A",
+    "task": "p23",
+    "tool_calls": 2,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p23|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 732,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 389,
+     "model_seconds": 31.1476,
+     "prompt_tokens": 1713,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 852,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "pet 16 tags are ['outdoor'], expected the old tags plus 'adopted'",
+     "pet 20 tags are ['talking'], expected the old tags plus 'adopted'"
+    ],
+    "result_bytes": 120,
+    "seconds": 31.1559,
+    "shape": "C",
+    "task": "p23",
+    "tool_calls": 2,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p24|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 5,
+    "arg_bytes": 168,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 206,
+     "model_seconds": 36.6925,
+     "prompt_tokens": 4009,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 3450,
+     "turns": 2
+    },
+    "passed": false,
+    "reasons": [
+     "expected exactly one new order, found 0"
+    ],
+    "result_bytes": 2334,
+    "seconds": 36.7066,
+    "shape": "A",
+    "task": "p24",
+    "tool_calls": 5,
+    "tool_errors": 3
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p24|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 409,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 202,
+     "model_seconds": 24.6062,
+     "prompt_tokens": 3130,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 1136,
+     "turns": 4
+    },
+    "passed": false,
+    "reasons": [
+     "expected exactly one new order, found 0"
+    ],
+    "result_bytes": 1514,
+    "seconds": 24.6174,
+    "shape": "C",
+    "task": "p24",
+    "tool_calls": 3,
+    "tool_errors": 2
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p25|A|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 0,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 33,
+     "model_seconds": 3.5603,
+     "prompt_tokens": 1551,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 1725,
+     "turns": 1
+    },
+    "passed": false,
+    "reasons": [
+     "orders 15 still exists"
+    ],
+    "result_bytes": 0,
+    "seconds": 3.5636,
+    "shape": "A",
+    "task": "p25",
+    "tool_calls": 0,
+    "tool_errors": 0
+   },
+   "error": null,
+   "status": "done"
+  },
+  "p25|C|0": {
+   "attempts": 1,
+   "episode": {
+    "agent": "model",
+    "api_calls": 0,
+    "arg_bytes": 416,
+    "error": null,
+    "extra": {
+     "bad_tool_calls": 0,
+     "completion_tokens": 171,
+     "model_seconds": 24.2003,
+     "prompt_tokens": 2373,
+     "stop": "done",
+     "token_source": "provider",
+     "tool_def_tokens": 852,
+     "turns": 3
+    },
+    "passed": false,
+    "reasons": [
+     "orders 15 still exists"
+    ],
+    "result_bytes": 1516,
+    "seconds": 24.2094,
+    "shape": "C",
+    "task": "p25",
+    "tool_calls": 2,
+    "tool_errors": 1
+   },
+   "error": null,
+   "status": "done"
+  }
+ },
+ "meta": {
+  "api": "petstore",
+  "created": "2026-12-08",
+  "lane": "ollama",
+  "max_tokens": 1024,
+  "max_turns": 30,
+  "mode": "record",
+  "model": "qwen2.5:3b",
+  "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "num_ctx": 32768,
+  "provider": "ollama on the runner",
+  "seed": 2,
+  "temperature": 0.0,
+  "transport": "mcp"
+ }
+}

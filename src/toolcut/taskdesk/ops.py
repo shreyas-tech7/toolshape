@@ -6,7 +6,9 @@ must reach every operation in it (see tests/test_capability_matrix.py).
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass, field
+from typing import Any
 
 PAGE_SIZE = 20
 STATUSES = ["todo", "in_progress", "done"]
@@ -34,7 +36,8 @@ class Op:
     writes: bool = False
 
 
-def P(name, type_, where, required=False, description="", enum=()):
+def P(name: str, type_: str, where: str, required: bool = False, description: str = "",
+      enum: Iterable[str] = ()) -> Param:
     return Param(name, type_, where, required, description, tuple(enum))
 
 
@@ -99,9 +102,9 @@ OPS: tuple[Op, ...] = (
         P("query", "string", "query", True, "Text to look for."), _PAGE)),
 )
 
-OPS_BY_NAME = {op.name: op for op in OPS}
+OPS_BY_NAME: dict[str, Op] = {op.name: op for op in OPS}
 
-_JSON_TYPES = {
+_JSON_TYPES: dict[str, dict[str, Any]] = {
     "integer": {"type": "integer"},
     "string": {"type": "string"},
     "boolean": {"type": "boolean"},
@@ -110,7 +113,7 @@ _JSON_TYPES = {
 }
 
 
-def param_schema(p: Param) -> dict:
+def param_schema(p: Param) -> dict[str, Any]:
     s = dict(_JSON_TYPES[p.type])
     if p.description:
         s["description"] = p.description
@@ -119,7 +122,7 @@ def param_schema(p: Param) -> dict:
     return s
 
 
-def input_schema(op: Op) -> dict:
+def input_schema(op: Op) -> dict[str, Any]:
     return {
         "type": "object",
         "properties": {p.name: param_schema(p) for p in op.params},

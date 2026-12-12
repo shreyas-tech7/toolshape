@@ -24,3 +24,9 @@ The "before" side of the before and after table. Measured on 2026-12-07 on the f
 | Real-model results | none | no model had run |
 
 Every headline number comes from a fake or scripted source. That is the problem v0.2.0 fixes.
+
+## The v0.2.0 side
+
+The after column of the before and after table is measured on branch `upgrade/v2` and written to `results/engineering.json` by `scripts/measure_engineering.py`. It covers the same five measures as the table above: the test suite, line coverage on `src/toolcut`, the ruff result, `mypy --strict src/` and the mutmut score on the shape generator and the sandbox policy. The README renders that file with `toolcut readme`, so the numbers on the page are never typed by hand.
+
+The headline numbers move from a fake endpoint to real open models in GitHub Actions. `results/record/full-1/`, `full-2/` and `pet-2/` hold those runs, and the README headline is built from them with `toolcut readme`.

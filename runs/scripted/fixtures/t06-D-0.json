@@ -1,0 +1,98 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "07f888d4e7e1e3e2e9e32e0ca75f40f7398e7f03ac264f7e55e6704b2fd40780",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"user\": \"Sam Okafor\"}",
+          "name": "get_user"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-11",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 42,
+     "prompt_tokens": 2188
+    }
+   },
+   "seconds": 0.01
+  },
+  {
+   "request_sha": "bc0989cc8a42c98a36c4f874bb1965dd5531a0e16ce0b2086e61482fd4bb3bec",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_id\": 31, \"body\": \"Starting today.\", \"author\": 4}",
+          "name": "add_comment"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-12",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 52,
+     "prompt_tokens": 2272
+    }
+   },
+   "seconds": 0.0093
+  },
+  {
+   "request_sha": "9c6e97e37d73e708f74551e2c2f91c1ff651473a7f06ef1ff2a05838de5f6f0a",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-13",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2364
+    }
+   },
+   "seconds": 0.0072
+  }
+ ],
+ "meta": {
+  "key": "t06|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

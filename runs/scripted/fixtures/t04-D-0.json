@@ -1,0 +1,65 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "004ac149b6280ab981bffa6b5a0d3c000a52acf3aec3bdeb410fccd3e37d7183",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [24], \"add_labels\": [\"security\"]}",
+          "name": "update_tasks"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-7",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 50,
+     "prompt_tokens": 2180
+    }
+   },
+   "seconds": 0.0072
+  },
+  {
+   "request_sha": "ee6bbb9924f8077ed59c30f7cda5e941e302b5c9c70a613ebf66d364b46420fd",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-8",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2309
+    }
+   },
+   "seconds": 0.0094
+  }
+ ],
+ "meta": {
+  "key": "t04|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}

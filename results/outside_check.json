@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "read": "2026-12-08",
+    "how": "Each page was read on the date above. Numbers are copied from the page by hand. No text from the pages is stored beyond the short claim.",
+    "compare": "Shape C (search_api and run_code) against shape A (one tool per endpoint) in this repo. Their 'before' is the one tool per endpoint or plain MCP design and their 'after' is the code execution design."
+  },
+  "references": [
+    {
+      "id": "anthropic",
+      "who": "Anthropic",
+      "title": "Code execution with MCP",
+      "url": "https://www.anthropic.com/engineering/code-execution-with-mcp",
+      "published": "2025-11-04",
+      "measure": "tokens for one workflow",
+      "before": 150000,
+      "after": 2000,
+      "kind": "illustrative",
+      "setting": "One example workflow (copy a meeting transcript from Google Drive into a Salesforce lead). The page gives no measured baseline or model.",
+      "ours": "real_input"
+    },
+    {
+      "id": "cloudflare",
+      "who": "Cloudflare",
+      "title": "Code Mode: give agents an entire API in 1,000 tokens",
+      "url": "https://blog.cloudflare.com/code-mode-mcp/",
+      "published": "2026-02-20",
+      "measure": "tool definition tokens",
+      "before": 2000000,
+      "after": 1000,
+      "kind": "tool list size",
+      "setting": "The Cloudflare API with over 2,500 endpoints. The page summary says one tool per endpoint would take over 2 million tokens and Code Mode takes about 1,000. The page body may give a lower baseline, so the reduction is at least 99.9% either way.",
+      "ours": "tool_list",
+      "endpoints": 2500
+    },
+    {
+      "id": "aimultiple",
+      "who": "AIMultiple",
+      "title": "Code execution with MCP benchmark",
+      "url": "https://aimultiple.com/code-execution-with-mcp",
+      "published": "2025-12-18",
+      "measure": "input tokens over 100 runs",
+      "before": 770852,
+      "after": 165496,
+      "kind": "measured",
+      "setting": "GPT-4.1 with a 63 tool MCP server, 2 tasks run 50 times each per design. Both designs passed 100% of runs.",
+      "pass_before": 1.0,
+      "pass_after": 1.0,
+      "ours": "real_input"
+    }
+  ]
+}

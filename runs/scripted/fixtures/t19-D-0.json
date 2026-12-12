@@ -1,0 +1,98 @@
+{
+ "exchanges": [
+  {
+   "request_sha": "c02ce0d01f3276eebc70855e554dc28419efb926ce3d65a38d19c47c9fc91fd1",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"text\": \"Plan Q2 roadmap\"}",
+          "name": "find_tasks"
+         },
+         "id": "call_0",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-53",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 44,
+     "prompt_tokens": 2193
+    }
+   },
+   "seconds": 0.0077
+  },
+  {
+   "request_sha": "b345ca24e973e32a2da69823f10fda30e9c87613a35ee2d0aa8514c74c9c3d77",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+       "content": "",
+       "role": "assistant",
+       "tool_calls": [
+        {
+         "function": {
+          "arguments": "{\"task_ids\": [71], \"status\": \"in_progress\"}",
+          "name": "update_tasks"
+         },
+         "id": "call_1",
+         "type": "function"
+        }
+       ]
+      }
+     }
+    ],
+    "id": "fake-54",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 49,
+     "prompt_tokens": 2312
+    }
+   },
+   "seconds": 0.0071
+  },
+  {
+   "request_sha": "e1aeb805fb7d92e8a00ba8fda841da29926fa24bd30b10795b35facac6e52aa7",
+   "response": {
+    "choices": [
+     {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+       "content": "Done.",
+       "role": "assistant"
+      }
+     }
+    ],
+    "id": "fake-55",
+    "model": "fake-oracle-replay",
+    "object": "chat.completion",
+    "usage": {
+     "completion_tokens": 11,
+     "prompt_tokens": 2435
+    }
+   },
+   "seconds": 0.0069
+  }
+ ],
+ "meta": {
+  "key": "t19|D|0",
+  "model": "fake-oracle-replay",
+  "provider": "local fake endpoint"
+ }
+}
