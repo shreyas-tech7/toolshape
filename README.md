@@ -1,4 +1,4 @@
-# toolcut
+# toolshape (toolcut)
 
 [![CI](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml/badge.svg)](https://github.com/shreyas-tech7/toolshape/actions/workflows/ci.yml)
 
@@ -6,7 +6,29 @@
 **Status:** v0.1.0-rc1, a release candidate. Real open models ran over MCP in GitHub Actions on 2026-12-08. `llama3.2:3b` passes A 18% [9%, 32%], B 15% [7%, 29%], C 0% [0%, 9%]. `qwen2.5:3b` passes A 21% [11%, 36%], B 30% [18%, 45%], C 0% [0%, 9%]. `qwen2.5:7b` passes A 20% [10%, 35%], B 60% [45%, 74%], C 2% [0%, 13%]. The scripted oracle solves 40 of 40 tasks in every shape and the wrong agents solve 0 of 240. Shape C's tool list is 1,136 bytes against 8,265 for shape A. 
 <!-- toolcut:status:end -->
 
-toolcut holds one API fixed and changes only the shape of the MCP tools that an agent uses to reach it. Then it measures what each shape costs. Every number on this page is written by `toolcut readme` from a file in `results/` or `runs/`. Real model numbers come only from `results/record/`. The scripted numbers have their own tables. Read the Limits part before you quote a number.
+toolcut holds one API fixed and changes only the shape of the MCP tools that an agent uses to reach it. Then it measures what each shape costs. It is for people who design or review MCP servers and want to measure what a tool design costs in tokens, tool calls and success. The package and the command are `toolcut`. The repo is `toolshape`. Every number on this page is written by `toolcut readme` from a file in `results/` or `runs/`. Real model numbers come only from `results/record/`. The scripted numbers have their own tables. Read the Limits part before you quote a number.
+
+## Quick Start
+
+You need Python 3.11 or newer, `git` and network access once so the install can fetch dependencies. `uv` is optional, `./init.sh` falls back to `python3 -m venv`. No key is needed and nothing goes online after install. On Linux or macOS run:
+
+```bash
+git clone https://github.com/shreyas-tech7/toolshape.git
+cd toolshape
+./init.sh
+.venv/bin/toolcut demo --task t07
+.venv/bin/toolcut readme --check
+```
+
+`.venv/bin/toolcut demo --task t07` solves one task in each of the three shapes over MCP, prints `PASS` for each shape and exits with code 0. A full transcript is in [docs/DEMO.md](docs/DEMO.md). The last command prints:
+
+```console
+README matches the results files
+```
+
+That confirms the README tables match the files in `results/`. `./init.sh` makes `.venv`, installs `toolcut` with its dev tools, runs ruff and runs every test offline. It takes several minutes (the MCP tests are the slow part) and ends with `init.sh: all checks passed`.
+
+The rest of the commands, from the oracle run to the report, are in the [10-minute run guide](#10-minute-run-guide) below.
 
 ## The problem
 
@@ -132,7 +154,7 @@ Shape A resends every endpoint's definition on every turn, and its results pile 
 
 ## 10-minute run guide
 
-You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). Nothing here needs a key or the network after install.
+You need Python 3.11 or newer. [uv](https://docs.astral.sh/uv/) is optional, because `./init.sh` falls back to `python3 -m venv`. Nothing here needs a key or the network after install.
 
 ```bash
 git clone https://github.com/shreyas-tech7/toolshape.git
