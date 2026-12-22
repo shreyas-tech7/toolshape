@@ -8,6 +8,8 @@ The commits after the release commit only record this SHA and the hand-off notes
 
 ## 1. Create main on GitHub, if it is missing
 
+Done: `main` exists and is the default branch.
+
 The GitHub repo was empty when the build started, and the build was told never to create `main`. So `claude/build-toolshape` starts from a fresh first commit, `953ef1691311d67b9f0c97abff589fbb4ce70d0a`. If `main` is still missing, create it from that commit before you open the pull request:
 
 ```bash
@@ -19,9 +21,13 @@ Then set `main` as the default branch in Settings, General.
 
 ## 2. Check that CI runs
 
+Done: the `CI` workflow runs on `main` and on pull requests.
+
 Open the Actions tab. The `CI` workflow should finish green on `claude/build-toolshape` in under five minutes. The build session also ran every CI step locally and all passed.
 
 ## 3. Open and merge the pull request
+
+Done: `claude/build-toolshape` was merged to `main`.
 
 1. Open a pull request from `claude/build-toolshape` into `main`, unless one is already merged.
 2. Read the diff.
@@ -47,7 +53,7 @@ The build ran it on the full history with no findings.
 
 ## 6. Record a run with a free model
 
-This is the step the build could not do. There was no key, and the proxy refused every model host (`BLOCKERS.md`). Until it is done, the README has no model numbers.
+Done 2026-12-08: the `record` workflow ran three open models on Ollama and committed `results/record/full-1/`. The README model block is written from it. To add another model, use the steps below.
 
 1. Create a free key at Groq (https://console.groq.com/keys) or OpenRouter. Check the free limits first. Only the synthetic TaskDesk data is sent.
 2. Run locally:
