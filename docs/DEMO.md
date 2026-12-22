@@ -1,6 +1,6 @@
 # Demo
 
-A real terminal session, written by `scripts/make_demo.sh` on 2026-11-20. Each block shows the exit code. No model and no network.
+A real terminal session, written by `scripts/make_demo.sh` on 2026-12-22. Each block shows the exit code. No model and no network.
 
 ## One task in each shape, over MCP
 
