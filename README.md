@@ -31,16 +31,21 @@ A task passes only when the fake API's end state is right and nothing else chang
 ```mermaid
 flowchart LR
   T[Task prompt] --> L[Agent loop<br>OpenAI-compatible]
+  L <-->|record and replay| F[(Fixtures)]
   L -->|tool calls| S{Shape}
   S --> A[A: one tool<br>per endpoint]
   S --> B[B: task-sized tools]
   S --> C[C: search_api<br>+ run_code]
+  S --> D[D: task tools,<br>one job each]
+  O[openapi.py reads the<br>Swagger Petstore spec] -. generates .-> A
+  O -. generates .-> C
   C --> X[Sandbox<br>rlimits, audit hook,<br>AST allowlist]
-  A --> API[TaskDesk fake API<br>127.0.0.1, fixed clock, seed]
+  A --> API[Fake API on 127.0.0.1<br>TaskDesk: shapes A to D<br>Petstore: shapes A and C]
   B --> API
+  D --> API
   X --> API
-  API --> D[End state dump]
-  D --> SC[Scorer<br>task check + nothing else changed]
+  API --> E[End state dump]
+  E --> SC[Scorer<br>task check + nothing else changed]
   SC --> R[results/ and runs/]
   R --> RD[toolcut readme<br>and toolcut report]
 ```
@@ -189,6 +194,10 @@ Shape A resends every endpoint's definition on every turn, so its cost grows wit
 ## 10-minute run guide
 
 You need Python 3.11 or newer and [uv](https://docs.astral.sh/uv/). Nothing here needs a key or the network after install.
+
+![Terminal recording of real output: one task solved in shapes A to D, the tool list sizes, and the README check](docs/demo.gif)
+
+The picture above is drawn by `scripts/make_demo_gif.py`, which runs the commands and draws what they print.
 
 ```bash
 git clone https://github.com/shreyas-tech7/toolshape.git
